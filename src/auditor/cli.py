@@ -1,0 +1,107 @@
+"""Unified command adapter: build | infer | annotate | iterate | evaluate  (+ ops helpers)."""
+import argparse
+import json
+import os
+import sys
+
+from . import PROTOCOL_VERSION
+
+
+def main(argv=None):
+    p = argparse.ArgumentParser(prog="run.sh", description=f"AI 商品审核官 (protocol {PROTOCOL_VERSION})")
+    sp = p.add_subparsers(dest="command", required=True)
+    b = sp.add_parser("build")
+    b.add_argument("--rules", required=True)
+    b.add_argument("--config", required=True)
+    b.add_argument("--out", required=True)
+    b.add_argument("--only", default=None, help="comma separated rule ids or rule@version (single-rule build)")
+    b.add_argument("--reuse", default=None, help="previous BUILD_DIR for selective rebuild/impact accounting")
+    i = sp.add_parser("infer")
+    i.add_argument("--input", required=True)
+    i.add_argument("--artifacts", required=True)
+    i.add_argument("--out", required=True)
+    i.add_argument("--no-resume", action="store_true")
+    i.add_argument("--no-cache", action="store_true")
+    a = sp.add_parser("annotate")
+    a.add_argument("--input", required=True)
+    a.add_argument("--targets", required=True)
+    a.add_argument("--artifacts", required=True)
+    a.add_argument("--out", required=True)
+    it = sp.add_parser("iterate")
+    it.add_argument("--base", required=True)
+    it.add_argument("--feedback", required=True)
+    it.add_argument("--input", required=True)
+    it.add_argument("--out", required=True)
+    e = sp.add_parser("evaluate")
+    e.add_argument("--plugin", required=True)
+    e.add_argument("--inputs", required=True)
+    e.add_argument("--outputs", required=True)
+    e.add_argument("--references", required=True)
+    e.add_argument("--out", required=True)
+    e.add_argument("--baseline-outputs", default=None, help="optional second prediction file for version comparison")
+    e.add_argument("--plugins-config", default=None)
+    im = sp.add_parser("impact", help="change analysis between two builds")
+    im.add_argument("--old", required=True)
+    im.add_argument("--new", required=True)
+    vd = sp.add_parser("version-diff", help="compare two versions of a rule in one build")
+    vd.add_argument("--artifacts", required=True)
+    vd.add_argument("--rule", default="B001")
+    vd.add_argument("--from", dest="v1", default="3.0")
+    vd.add_argument("--to", dest="v2", default="3.1")
+    rg = sp.add_parser("registry", help="version registry: list | register | activate | rollback")
+    rg.add_argument("action", choices=["list", "register", "activate", "rollback"])
+    rg.add_argument("--dir", default=None)
+    rg.add_argument("--name", default=None)
+    rg.add_argument("--parent", default=None)
+    sv = sp.add_parser("serve", help="start the operator console")
+    sv.add_argument("--port", type=int, default=int(os.environ.get("AUDIT_PORT", 8765)))
+    sv.add_argument("--host", default="127.0.0.1")
+    args = p.parse_args(argv)
+
+    if args.command == "build":
+        from .build import run_build
+        only = set(args.only.split(",")) if args.only else None
+        meta = run_build(args.rules, args.config, args.out, only=only, reuse=args.reuse)
+        print(json.dumps(meta["counts"], ensure_ascii=False))
+        return 0 if meta["counts"]["error"] == 0 else 2
+    if args.command == "infer":
+        from .infer import run_infer
+        res, meta = run_infer(args.input, args.artifacts, args.out, resume=not args.no_resume, use_cache=not args.no_cache)
+        print(json.dumps(meta["stats"], ensure_ascii=False))
+        return 0
+    if args.command == "annotate":
+        from .annotate import run_annotate
+        out = run_annotate(args.input, args.targets, args.artifacts, args.out)
+        print(json.dumps({"annotations": len(out)}, ensure_ascii=False))
+        return 0
+    if args.command == "iterate":
+        from .iterate import run_iterate
+        rep = run_iterate(args.base, args.feedback, args.input, args.out)
+        print(json.dumps({"action": rep["action"], "decisions": len(rep["decisions"])}, ensure_ascii=False))
+        return 0
+    if args.command == "evaluate":
+        from .evaluate import run_evaluate
+        rep = run_evaluate(args.plugin, args.inputs, args.outputs, args.references, args.out,
+                           baseline_outputs=args.baseline_outputs, plugins_config=args.plugins_config)
+        print(json.dumps({"plugin_id": rep.get("plugin_id"), "errors": len(rep.get("errors", []))}, ensure_ascii=False))
+        return 0
+    if args.command == "impact":
+        from .build import impact
+        print(json.dumps(impact(args.old, args.new), ensure_ascii=False, indent=2))
+        return 0
+    if args.command == "version-diff":
+        from .build import version_diff
+        print(json.dumps(version_diff(args.artifacts, args.rule, args.v1, args.v2), ensure_ascii=False, indent=2))
+        return 0
+    if args.command == "registry":
+        from . import registry
+        print(json.dumps(registry.cli(args), ensure_ascii=False, indent=2))
+        return 0
+    if args.command == "serve":
+        from .product.server import serve
+        serve(args.host, args.port)
+        return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

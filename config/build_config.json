@@ -1,0 +1,14 @@
+{
+  "artifact_label": "sa1",
+  "model": null,
+  "policy": {
+    "data_requirements": ["公开开发集64单元（仅开发评估，不进入build/infer）", "自建合成夹具：每条规则≥4个单元覆盖pass/reject/ambiguous/not_applicable"],
+    "labeling_plan": {"annotation": "字段行级bbox，NFKC值；不可读填null+unreadable；格式违规invalid_value"},
+    "evaluation_plugins": ["quality", "grounding", "compare"],
+    "quality_gates": {"dev_quality_min": 0.9, "invalid_max": 0, "missing_max": 0, "synthetic_rule_accuracy_min": 0.75},
+    "resource_budget": {"model_calls": 0, "ocr": "local rapidocr", "note": "无外部付费调用，费用未知记null"},
+    "promotion_conditions": ["保护集无新增联合错误", "反馈集联合准确率不下降", "无新增error/invalid/missing", "对照输出完整"],
+    "rollback_conditions": ["候选门槛未通过", "活动指针与运行依赖hash不一致", "任一插件报告新增执行失败"]
+  },
+  "manual_edit_count": {}
+}
