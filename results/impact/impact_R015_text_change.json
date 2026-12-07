@@ -1,0 +1,566 @@
+{
+  "changed_engine_files": [],
+  "rules": [
+    {
+      "rule": "B001@3.0",
+      "old_sha256": "74d1dcce99fcb9b38793b44dddcea61d2688eb664ac77c54e4081cb0e5ea2b88",
+      "new_sha256": "74d1dcce99fcb9b38793b44dddcea61d2688eb664ac77c54e4081cb0e5ea2b88",
+      "param_changes": {},
+      "rule_text_changed": false,
+      "affected_by_engine": [],
+      "status": "reused"
+    },
+    {
+      "rule": "B001@3.1",
+      "old_sha256": "0cfb0e24611bd87a65a12b5b13ce58c75da9dfcf65acbf5c3cca60f7454c84b4",
+      "new_sha256": "0cfb0e24611bd87a65a12b5b13ce58c75da9dfcf65acbf5c3cca60f7454c84b4",
+      "param_changes": {},
+      "rule_text_changed": false,
+      "affected_by_engine": [],
+      "status": "reused"
+    },
+    {
+      "rule": "R001@3.0",
+      "old_sha256": "1f9b1c43a2d57b4d7a90e7f46f80621e9ba3fb8cbaa9f05710ccbc44fdea292a",
+      "new_sha256": "1f9b1c43a2d57b4d7a90e7f46f80621e9ba3fb8cbaa9f05710ccbc44fdea292a",
+      "param_changes": {},
+      "rule_text_changed": false,
+      "affected_by_engine": [],
+      "status": "reused"
+    },
+    {
+      "rule": "R002@3.0",
+      "old_sha256": "e9598b2f52a27794b321e78397fc13202342c1728012a9c5341fb6117a6eeea0",
+      "new_sha256": "e9598b2f52a27794b321e78397fc13202342c1728012a9c5341fb6117a6eeea0",
+      "param_changes": {},
+      "rule_text_changed": false,
+      "affected_by_engine": [],
+      "status": "reused"
+    },
+    {
+      "rule": "R003@3.0",
+      "old_sha256": "1348a56991eb35034097fafc7120bf9f284162678b5bc04c590e4fb667879586",
+      "new_sha256": "1348a56991eb35034097fafc7120bf9f284162678b5bc04c590e4fb667879586",
+      "param_changes": {},
+      "rule_text_changed": false,
+      "affected_by_engine": [],
+      "status": "reused"
+    },
+    {
+      "rule": "R004@3.0",
+      "old_sha256": "2006bb8d856176409b0004b99209f2a3a2ad338171280eaeeb16c72601bbfdee",
+      "new_sha256": "2006bb8d856176409b0004b99209f2a3a2ad338171280eaeeb16c72601bbfdee",
+      "param_changes": {},
+      "rule_text_changed": false,
+      "affected_by_engine": [],
+      "status": "reused"
+    },
+    {
+      "rule": "R005@3.0",
+      "old_sha256": "36e07e6d22f27c72cf748986d78d1ff2931f46db53d617554296ece661211e20",
+      "new_sha256": "36e07e6d22f27c72cf748986d78d1ff2931f46db53d617554296ece661211e20",
+      "param_changes": {},
+      "rule_text_changed": false,
+      "affected_by_engine": [],
+      "status": "reused"
+    },
+    {
+      "rule": "R006@3.0",
+      "old_sha256": "3c19dc4ff38bc0f50ab680d1952a6fa1565627d3bbdaca7972ead63204942a96",
+      "new_sha256": "3c19dc4ff38bc0f50ab680d1952a6fa1565627d3bbdaca7972ead63204942a96",
+      "param_changes": {},
+      "rule_text_changed": false,
+      "affected_by_engine": [],
+      "status": "reused"
+    },
+    {
+      "rule": "R007@3.0",
+      "old_sha256": "eb40d197cf2c93b70b2d365698bb392b90b393e9750ea9e1cae70ffc766febbd",
+      "new_sha256": "eb40d197cf2c93b70b2d365698bb392b90b393e9750ea9e1cae70ffc766febbd",
+      "param_changes": {},
+      "rule_text_changed": false,
+      "affected_by_engine": [],
+      "status": "reused"
+    },
+    {
+      "rule": "R008@3.0",
+      "old_sha256": "0cab6f5ae8274eb3a662f4a0b5e42643aad1844b037abe4af1519af8687da56b",
+      "new_sha256": "0cab6f5ae8274eb3a662f4a0b5e42643aad1844b037abe4af1519af8687da56b",
+      "param_changes": {},
+      "rule_text_changed": false,
+      "affected_by_engine": [],
+      "status": "reused"
+    },
+    {
+      "rule": "R009@3.0",
+      "old_sha256": "9d3ae07a2db9af75a832434178bdebdd2e4aca0561e41e168be33d9b8edf2f64",
+      "new_sha256": "9d3ae07a2db9af75a832434178bdebdd2e4aca0561e41e168be33d9b8edf2f64",
+      "param_changes": {},
+      "rule_text_changed": false,
+      "affected_by_engine": [],
+      "status": "reused"
+    },
+    {
+      "rule": "R010@3.0",
+      "old_sha256": "f9e76213fc9629c3355dc6b3b41c4a4b6056d3eb2e1f3175afba4099bd755a24",
+      "new_sha256": "f9e76213fc9629c3355dc6b3b41c4a4b6056d3eb2e1f3175afba4099bd755a24",
+      "param_changes": {},
+      "rule_text_changed": false,
+      "affected_by_engine": [],
+      "status": "reused"
+    },
+    {
+      "rule": "R011@3.0",
+      "old_sha256": "508c83d480c25709332be66c73ae2033cb79713e677db84fb9942723b487a00b",
+      "new_sha256": "508c83d480c25709332be66c73ae2033cb79713e677db84fb9942723b487a00b",
+      "param_changes": {},
+      "rule_text_changed": false,
+      "affected_by_engine": [],
+      "status": "reused"
+    },
+    {
+      "rule": "R012@3.0",
+      "old_sha256": "13133e7092caa6fb6d9455f0a7fee4ed96e0ef7137411eae89578686eacec525",
+      "new_sha256": "13133e7092caa6fb6d9455f0a7fee4ed96e0ef7137411eae89578686eacec525",
+      "param_changes": {},
+      "rule_text_changed": false,
+      "affected_by_engine": [],
+      "status": "reused"
+    },
+    {
+      "rule": "R013@3.0",
+      "old_sha256": "2a2f3328918fb367873589439cea9f0d4d4a5e6f6a4359fbc7bdfebe6170f4e4",
+      "new_sha256": "2a2f3328918fb367873589439cea9f0d4d4a5e6f6a4359fbc7bdfebe6170f4e4",
+      "param_changes": {},
+      "rule_text_changed": false,
+      "affected_by_engine": [],
+      "status": "reused"
+    },
+    {
+      "rule": "R014@3.0",
+      "old_sha256": "b079d332cd668369d1d1b65bb176766236d27d2698b6ed7d912dea1d07ba242e",
+      "new_sha256": "b079d332cd668369d1d1b65bb176766236d27d2698b6ed7d912dea1d07ba242e",
+      "param_changes": {},
+      "rule_text_changed": false,
+      "affected_by_engine": [],
+      "status": "reused"
+    },
+    {
+      "rule": "R015@3.0",
+      "old_sha256": "fff0f37aec2265b560361da8420230811a9eb9a79fabbd6776124179d0bddfde",
+      "new_sha256": "4f65b234d5d4f2141fcaff75a2d9b250801b5f21d49b04fd8115bab756964744",
+      "param_changes": {},
+      "rule_text_changed": true,
+      "affected_by_engine": [],
+      "status": "rebuilt"
+    },
+    {
+      "rule": "R016@3.0",
+      "old_sha256": "8878f9fae0c0d842977908def250be125ffd5544a0576ea751e3118fad5ef6af",
+      "new_sha256": "8878f9fae0c0d842977908def250be125ffd5544a0576ea751e3118fad5ef6af",
+      "param_changes": {},
+      "rule_text_changed": false,
+      "affected_by_engine": [],
+      "status": "reused"
+    },
+    {
+      "rule": "R017@3.0",
+      "old_sha256": "378132d4c1439c3afe288183fa9b1fe9288a04307b07c88945b9aefc870007a7",
+      "new_sha256": "378132d4c1439c3afe288183fa9b1fe9288a04307b07c88945b9aefc870007a7",
+      "param_changes": {},
+      "rule_text_changed": false,
+      "affected_by_engine": [],
+      "status": "reused"
+    },
+    {
+      "rule": "R018@3.0",
+      "old_sha256": "7779046575d1f933d84f70e9525c425286d106d30eb4b5c66c8f8d54996aadbf",
+      "new_sha256": "7779046575d1f933d84f70e9525c425286d106d30eb4b5c66c8f8d54996aadbf",
+      "param_changes": {},
+      "rule_text_changed": false,
+      "affected_by_engine": [],
+      "status": "reused"
+    },
+    {
+      "rule": "R019@3.0",
+      "old_sha256": "4c663ac316d060006d99aa26dc823fa682667c952e7d0fe66511419a272049e7",
+      "new_sha256": "4c663ac316d060006d99aa26dc823fa682667c952e7d0fe66511419a272049e7",
+      "param_changes": {},
+      "rule_text_changed": false,
+      "affected_by_engine": [],
+      "status": "reused"
+    },
+    {
+      "rule": "R020@3.0",
+      "old_sha256": "3be57d0b662a6be82db66fd62ac0087b7b319586464f3e05243cca54e0fb9f89",
+      "new_sha256": "3be57d0b662a6be82db66fd62ac0087b7b319586464f3e05243cca54e0fb9f89",
+      "param_changes": {},
+      "rule_text_changed": false,
+      "affected_by_engine": [],
+      "status": "reused"
+    },
+    {
+      "rule": "R021@3.0",
+      "old_sha256": "610fcca9673fa6dd365b1a8d9eb0b8829c49a84a69b7da4b97c05b4669493522",
+      "new_sha256": "610fcca9673fa6dd365b1a8d9eb0b8829c49a84a69b7da4b97c05b4669493522",
+      "param_changes": {},
+      "rule_text_changed": false,
+      "affected_by_engine": [],
+      "status": "reused"
+    },
+    {
+      "rule": "R022@3.0",
+      "old_sha256": "0c27d99d0565a1894d4667b980b1c0fff4ae2dba723b6a5533d6aead1be37fd3",
+      "new_sha256": "0c27d99d0565a1894d4667b980b1c0fff4ae2dba723b6a5533d6aead1be37fd3",
+      "param_changes": {},
+      "rule_text_changed": false,
+      "affected_by_engine": [],
+      "status": "reused"
+    },
+    {
+      "rule": "R023@3.0",
+      "old_sha256": "4131a0af3d5771058fdd8c81d910236fd9820e7a9d8924fcd5fde550b047bfe6",
+      "new_sha256": "4131a0af3d5771058fdd8c81d910236fd9820e7a9d8924fcd5fde550b047bfe6",
+      "param_changes": {},
+      "rule_text_changed": false,
+      "affected_by_engine": [],
+      "status": "reused"
+    },
+    {
+      "rule": "R024@3.0",
+      "old_sha256": "df55389ecaec1aea4ff3444d28c8c9aadbdbc8967101dde0319a95970bf51217",
+      "new_sha256": "df55389ecaec1aea4ff3444d28c8c9aadbdbc8967101dde0319a95970bf51217",
+      "param_changes": {},
+      "rule_text_changed": false,
+      "affected_by_engine": [],
+      "status": "reused"
+    },
+    {
+      "rule": "R025@3.0",
+      "old_sha256": "54181d5955e6bb7657f141930f2a536834c66d72602475ebfff6970ce9f7624b",
+      "new_sha256": "54181d5955e6bb7657f141930f2a536834c66d72602475ebfff6970ce9f7624b",
+      "param_changes": {},
+      "rule_text_changed": false,
+      "affected_by_engine": [],
+      "status": "reused"
+    },
+    {
+      "rule": "R026@3.0",
+      "old_sha256": "78f7e79645460b28a8ce7c052aad53294c3cc737da8912b9fa485c9f3c7a06b6",
+      "new_sha256": "78f7e79645460b28a8ce7c052aad53294c3cc737da8912b9fa485c9f3c7a06b6",
+      "param_changes": {},
+      "rule_text_changed": false,
+      "affected_by_engine": [],
+      "status": "reused"
+    },
+    {
+      "rule": "R027@3.0",
+      "old_sha256": "bfc78dfcd19735827c979b27540d327c03f5382936b1ba524bf3722ad41d268e",
+      "new_sha256": "bfc78dfcd19735827c979b27540d327c03f5382936b1ba524bf3722ad41d268e",
+      "param_changes": {},
+      "rule_text_changed": false,
+      "affected_by_engine": [],
+      "status": "reused"
+    },
+    {
+      "rule": "R028@3.0",
+      "old_sha256": "2a7cf65c478217589407c6f33caec04b5a7cec32966471317427c10b3569a063",
+      "new_sha256": "2a7cf65c478217589407c6f33caec04b5a7cec32966471317427c10b3569a063",
+      "param_changes": {},
+      "rule_text_changed": false,
+      "affected_by_engine": [],
+      "status": "reused"
+    },
+    {
+      "rule": "R029@3.0",
+      "old_sha256": "47cb4dadb8274b2acd6d91f3b4b282a8111f087cb32bf2b4636918fc52b96408",
+      "new_sha256": "47cb4dadb8274b2acd6d91f3b4b282a8111f087cb32bf2b4636918fc52b96408",
+      "param_changes": {},
+      "rule_text_changed": false,
+      "affected_by_engine": [],
+      "status": "reused"
+    },
+    {
+      "rule": "R030@3.0",
+      "old_sha256": "e5f8b2a5c94cb2044b76ba4c51468e89007ad7d919af8b5ee7d47644b2fbfe81",
+      "new_sha256": "e5f8b2a5c94cb2044b76ba4c51468e89007ad7d919af8b5ee7d47644b2fbfe81",
+      "param_changes": {},
+      "rule_text_changed": false,
+      "affected_by_engine": [],
+      "status": "reused"
+    },
+    {
+      "rule": "R031@3.0",
+      "old_sha256": "211fb1c9679ea202d0e5744a5bde6459eec24eb7804010bfc3c6936325dd8810",
+      "new_sha256": "211fb1c9679ea202d0e5744a5bde6459eec24eb7804010bfc3c6936325dd8810",
+      "param_changes": {},
+      "rule_text_changed": false,
+      "affected_by_engine": [],
+      "status": "reused"
+    },
+    {
+      "rule": "R032@3.0",
+      "old_sha256": "f00c818d91b091ab6765d434efe11a0b61afdc281bec21725af82f6647032931",
+      "new_sha256": "f00c818d91b091ab6765d434efe11a0b61afdc281bec21725af82f6647032931",
+      "param_changes": {},
+      "rule_text_changed": false,
+      "affected_by_engine": [],
+      "status": "reused"
+    },
+    {
+      "rule": "R033@3.0",
+      "old_sha256": "ee47d7e361562ce08adf2920f5c452a52e6186d0f9fe2e23f5dab32249f6617c",
+      "new_sha256": "ee47d7e361562ce08adf2920f5c452a52e6186d0f9fe2e23f5dab32249f6617c",
+      "param_changes": {},
+      "rule_text_changed": false,
+      "affected_by_engine": [],
+      "status": "reused"
+    },
+    {
+      "rule": "R034@3.0",
+      "old_sha256": "b5e995b983fc3c238c469e14c5af2f7f072f405e924b1304d807e1fdd70ad058",
+      "new_sha256": "b5e995b983fc3c238c469e14c5af2f7f072f405e924b1304d807e1fdd70ad058",
+      "param_changes": {},
+      "rule_text_changed": false,
+      "affected_by_engine": [],
+      "status": "reused"
+    },
+    {
+      "rule": "R035@3.0",
+      "old_sha256": "eb9c55a68f0b6ec185ebc6bed847b8c97d97ad6a09f09bfc79c078ac56572868",
+      "new_sha256": "eb9c55a68f0b6ec185ebc6bed847b8c97d97ad6a09f09bfc79c078ac56572868",
+      "param_changes": {},
+      "rule_text_changed": false,
+      "affected_by_engine": [],
+      "status": "reused"
+    },
+    {
+      "rule": "R036@3.0",
+      "old_sha256": "132703fae3fb48ea80c69fad5d4fdb05278540b8e461a568f601e1fd61c5b3fb",
+      "new_sha256": "132703fae3fb48ea80c69fad5d4fdb05278540b8e461a568f601e1fd61c5b3fb",
+      "param_changes": {},
+      "rule_text_changed": false,
+      "affected_by_engine": [],
+      "status": "reused"
+    },
+    {
+      "rule": "R037@3.0",
+      "old_sha256": "417769a5a7ba4b79fdd6dd7cccf3f59bd5a520fe161ec845210809b1a3733a72",
+      "new_sha256": "417769a5a7ba4b79fdd6dd7cccf3f59bd5a520fe161ec845210809b1a3733a72",
+      "param_changes": {},
+      "rule_text_changed": false,
+      "affected_by_engine": [],
+      "status": "reused"
+    },
+    {
+      "rule": "R038@3.0",
+      "old_sha256": "e6141f4c8e1436f5bc26c0472a535f3b355ea6a11c718a06b80e655d167bf6f3",
+      "new_sha256": "e6141f4c8e1436f5bc26c0472a535f3b355ea6a11c718a06b80e655d167bf6f3",
+      "param_changes": {},
+      "rule_text_changed": false,
+      "affected_by_engine": [],
+      "status": "reused"
+    },
+    {
+      "rule": "R039@3.0",
+      "old_sha256": "2385e06931dca0982e0dac5a7588c8c8c3b46a3c71654404686f8dbdd9d86519",
+      "new_sha256": "2385e06931dca0982e0dac5a7588c8c8c3b46a3c71654404686f8dbdd9d86519",
+      "param_changes": {},
+      "rule_text_changed": false,
+      "affected_by_engine": [],
+      "status": "reused"
+    },
+    {
+      "rule": "R040@3.0",
+      "old_sha256": "871ef339c66ab87bc0718d61297472178ee93ec558bf014468a5bdad1490c28f",
+      "new_sha256": "871ef339c66ab87bc0718d61297472178ee93ec558bf014468a5bdad1490c28f",
+      "param_changes": {},
+      "rule_text_changed": false,
+      "affected_by_engine": [],
+      "status": "reused"
+    },
+    {
+      "rule": "R041@3.0",
+      "old_sha256": "c09787a2586242b2ef6314f2d1e051bebe1de95f8054da78b7140ca8e8fcea68",
+      "new_sha256": "c09787a2586242b2ef6314f2d1e051bebe1de95f8054da78b7140ca8e8fcea68",
+      "param_changes": {},
+      "rule_text_changed": false,
+      "affected_by_engine": [],
+      "status": "reused"
+    },
+    {
+      "rule": "R042@3.0",
+      "old_sha256": "554fb6d2d66db2321b315a2f0ce9dd25f97e0e0c5ba108c8c647e84d423a4f43",
+      "new_sha256": "554fb6d2d66db2321b315a2f0ce9dd25f97e0e0c5ba108c8c647e84d423a4f43",
+      "param_changes": {},
+      "rule_text_changed": false,
+      "affected_by_engine": [],
+      "status": "reused"
+    },
+    {
+      "rule": "R043@3.0",
+      "old_sha256": "42789f14f36636dc391c10a2fa76bfe0bf7c95368763e62178fe6a998600684f",
+      "new_sha256": "42789f14f36636dc391c10a2fa76bfe0bf7c95368763e62178fe6a998600684f",
+      "param_changes": {},
+      "rule_text_changed": false,
+      "affected_by_engine": [],
+      "status": "reused"
+    },
+    {
+      "rule": "R044@3.0",
+      "old_sha256": "14245b548925b983abefd986c200eefb7587eb0b129eb5f8cbdac4c5295dac36",
+      "new_sha256": "14245b548925b983abefd986c200eefb7587eb0b129eb5f8cbdac4c5295dac36",
+      "param_changes": {},
+      "rule_text_changed": false,
+      "affected_by_engine": [],
+      "status": "reused"
+    },
+    {
+      "rule": "R045@3.0",
+      "old_sha256": "a730195845ffd1f918129aa9793011e2ee574472df2dff3329f7154fc765819f",
+      "new_sha256": "a730195845ffd1f918129aa9793011e2ee574472df2dff3329f7154fc765819f",
+      "param_changes": {},
+      "rule_text_changed": false,
+      "affected_by_engine": [],
+      "status": "reused"
+    },
+    {
+      "rule": "R046@3.0",
+      "old_sha256": "b0e4e4851d6787b2ec623eab370bef1fefaf123ac733c377451528fa47273aee",
+      "new_sha256": "b0e4e4851d6787b2ec623eab370bef1fefaf123ac733c377451528fa47273aee",
+      "param_changes": {},
+      "rule_text_changed": false,
+      "affected_by_engine": [],
+      "status": "reused"
+    },
+    {
+      "rule": "R047@3.0",
+      "old_sha256": "521e4d930d952e2101f9709ca83c2b7aa5956afc53d23ce206d1bcc29316ee3f",
+      "new_sha256": "521e4d930d952e2101f9709ca83c2b7aa5956afc53d23ce206d1bcc29316ee3f",
+      "param_changes": {},
+      "rule_text_changed": false,
+      "affected_by_engine": [],
+      "status": "reused"
+    },
+    {
+      "rule": "R048@3.0",
+      "old_sha256": "26c185e24663cace6fbb228cb40f9deb0716e153b4657b3c00bb4704074250b7",
+      "new_sha256": "26c185e24663cace6fbb228cb40f9deb0716e153b4657b3c00bb4704074250b7",
+      "param_changes": {},
+      "rule_text_changed": false,
+      "affected_by_engine": [],
+      "status": "reused"
+    },
+    {
+      "rule": "R049@3.0",
+      "old_sha256": "de18f2173cdc2dc2192c00c710f3ee74095a2d8b8ba517612dc086bef7ee8849",
+      "new_sha256": "de18f2173cdc2dc2192c00c710f3ee74095a2d8b8ba517612dc086bef7ee8849",
+      "param_changes": {},
+      "rule_text_changed": false,
+      "affected_by_engine": [],
+      "status": "reused"
+    },
+    {
+      "rule": "R050@3.0",
+      "old_sha256": "92428383d27f71b4fe688e3b66bbf7805a547d15ce9fbef930cc005897d39ca5",
+      "new_sha256": "92428383d27f71b4fe688e3b66bbf7805a547d15ce9fbef930cc005897d39ca5",
+      "param_changes": {},
+      "rule_text_changed": false,
+      "affected_by_engine": [],
+      "status": "reused"
+    },
+    {
+      "rule": "R051@3.0",
+      "old_sha256": "0f43cc8aaac2f1cb8409a5bf1b1baf0ffb9e7b1878e3ddfa2bea3a7eb788e004",
+      "new_sha256": "0f43cc8aaac2f1cb8409a5bf1b1baf0ffb9e7b1878e3ddfa2bea3a7eb788e004",
+      "param_changes": {},
+      "rule_text_changed": false,
+      "affected_by_engine": [],
+      "status": "reused"
+    },
+    {
+      "rule": "R052@3.0",
+      "old_sha256": "91244f7bb260ca8ce3c1a2c73dcb5eb79617948f2dc0c9d38ba0080c7b89058d",
+      "new_sha256": "91244f7bb260ca8ce3c1a2c73dcb5eb79617948f2dc0c9d38ba0080c7b89058d",
+      "param_changes": {},
+      "rule_text_changed": false,
+      "affected_by_engine": [],
+      "status": "reused"
+    },
+    {
+      "rule": "R053@3.0",
+      "old_sha256": "ecb26f762ed6e351aabe22ddb450ee6c675aea120a5adf889caaa6c9112c01d9",
+      "new_sha256": "ecb26f762ed6e351aabe22ddb450ee6c675aea120a5adf889caaa6c9112c01d9",
+      "param_changes": {},
+      "rule_text_changed": false,
+      "affected_by_engine": [],
+      "status": "reused"
+    },
+    {
+      "rule": "R054@3.0",
+      "old_sha256": "ecc33c99eb95c2c1c3e78aa54033a3086e6a70a588b5f2e1fe26cdfaa7c45455",
+      "new_sha256": "ecc33c99eb95c2c1c3e78aa54033a3086e6a70a588b5f2e1fe26cdfaa7c45455",
+      "param_changes": {},
+      "rule_text_changed": false,
+      "affected_by_engine": [],
+      "status": "reused"
+    },
+    {
+      "rule": "R055@3.0",
+      "old_sha256": "19b7684f0cf063beed45a838375aa78b8a9dc08d27d72ac8a9dd813fa3ff74d9",
+      "new_sha256": "19b7684f0cf063beed45a838375aa78b8a9dc08d27d72ac8a9dd813fa3ff74d9",
+      "param_changes": {},
+      "rule_text_changed": false,
+      "affected_by_engine": [],
+      "status": "reused"
+    },
+    {
+      "rule": "R056@3.0",
+      "old_sha256": "2aeb27d2953303e5e49ecd6df854ccd49cca77a1954552622306be707abc3130",
+      "new_sha256": "2aeb27d2953303e5e49ecd6df854ccd49cca77a1954552622306be707abc3130",
+      "param_changes": {},
+      "rule_text_changed": false,
+      "affected_by_engine": [],
+      "status": "reused"
+    },
+    {
+      "rule": "R057@3.0",
+      "old_sha256": "b79ee5af7c6200b0525fda584bc2e897c8c22284845588d82f572edbf05154ee",
+      "new_sha256": "b79ee5af7c6200b0525fda584bc2e897c8c22284845588d82f572edbf05154ee",
+      "param_changes": {},
+      "rule_text_changed": false,
+      "affected_by_engine": [],
+      "status": "reused"
+    },
+    {
+      "rule": "R058@3.0",
+      "old_sha256": "0fb584229e2bfbed48c0379ba4e7f632e72db77eb1db69642ac462a8c40c484a",
+      "new_sha256": "0fb584229e2bfbed48c0379ba4e7f632e72db77eb1db69642ac462a8c40c484a",
+      "param_changes": {},
+      "rule_text_changed": false,
+      "affected_by_engine": [],
+      "status": "reused"
+    },
+    {
+      "rule": "R059@3.0",
+      "old_sha256": "c60cbeaec91cdee99bfa191dfe9bd69480645f5e38cb4aa99eeb05223198a3df",
+      "new_sha256": "c60cbeaec91cdee99bfa191dfe9bd69480645f5e38cb4aa99eeb05223198a3df",
+      "param_changes": {},
+      "rule_text_changed": false,
+      "affected_by_engine": [],
+      "status": "reused"
+    },
+    {
+      "rule": "R060@3.0",
+      "old_sha256": "7d8125128690e908e6c5322a3c5c9e0352b229d5c3abd111b98815fa70a839d1",
+      "new_sha256": "7d8125128690e908e6c5322a3c5c9e0352b229d5c3abd111b98815fa70a839d1",
+      "param_changes": {},
+      "rule_text_changed": false,
+      "affected_by_engine": [],
+      "status": "reused"
+    }
+  ],
+  "affected": [
+    "R015@3.0"
+  ]
+}

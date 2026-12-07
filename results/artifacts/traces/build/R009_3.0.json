@@ -1,0 +1,21 @@
+{
+  "rule": "R009@3.0",
+  "steps": [
+    {
+      "step": "validate_record",
+      "ok": true
+    },
+    {
+      "step": "extract_params_and_quotes",
+      "ok": true,
+      "capability": "serial_unique"
+    },
+    {
+      "step": "seal",
+      "ok": true,
+      "sha256": "9d3ae07a2db9af75a832434178bdebdd2e4aca0561e41e168be33d9b8edf2f64",
+      "action": "built",
+      "previous_sha256": null
+    }
+  ]
+}

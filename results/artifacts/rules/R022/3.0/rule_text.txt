@@ -1,0 +1,1 @@
+package_longest_edge_mm 小于 80 时，材料编号可位于固定附签；大于或等于 80 时须在外包装。尺寸缺失判为 ambiguous，不从照片估计。

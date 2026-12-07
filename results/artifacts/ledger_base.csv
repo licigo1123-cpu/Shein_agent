@@ -1,0 +1,3 @@
+rule_id,rule_version,build_status,artifact_version,artifact_sha256,trace_path,shared_capabilities,build_seconds,manual_edit_count,accuracy,machine_review_rate
+B001,3.0,built,sa1-74d1dcce99fc,74d1dcce99fcb9b38793b44dddcea61d2688eb664ac77c54e4081cb0e5ea2b88,traces/build/B001_3.0.json,common;dates;decision;fieldcheck;layout;perception;runner;text;units;views,0.0015,0,,
+B001,3.1,built,sa1-0cfb0e24611b,0cfb0e24611bd87a65a12b5b13ce58c75da9dfcf65acbf5c3cca60f7454c84b4,traces/build/B001_3.1.json,common;dates;decision;fieldcheck;layout;perception;runner;text;units;views,0.004,0,,

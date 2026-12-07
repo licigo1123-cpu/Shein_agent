@@ -1,0 +1,1 @@
+declared_quantity 大于 1 时包装须有“内含物”清单；等于 1 时不适用（label=pass，applicability=not_applicable）。数量缺失或不是正整数时判为 ambiguous。

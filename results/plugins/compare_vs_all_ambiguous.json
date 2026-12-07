@@ -1,0 +1,187 @@
+{
+  "plugin_id": "compare",
+  "plugin_version": "1.0.0",
+  "input_schema_version": "1.3.1",
+  "metrics": {
+    "fixed": 52,
+    "new_errors": 0,
+    "unchanged_correct": 12,
+    "unchanged_wrong": 0,
+    "unchanged": 12
+  },
+  "sets": {
+    "B001@3.0": {
+      "fixed": [
+        "u1e7f62eb7d9f05912ca7a05a2b4beed8",
+        "u3311ff1c32feb6a14602486a5184b104",
+        "u43262e78e45325ad844bb28d7b4613dd",
+        "u463143f504a9b3bb8fb5fb712fd216b5",
+        "u6e8bf232b71ff6e70e628944fbad51ab",
+        "u906c2da6d594aad38b8b41b9974af698",
+        "u9408e5d18fcf94aae8fe74c3b696eaba",
+        "ua9df5148546838d9e1ba5e1f51fd00de",
+        "uc9368235c802004c3277e4efe11a701b"
+      ],
+      "new_errors": [],
+      "unchanged_correct": [
+        "uf2a3e6a350a73203392741fcddc25a7d"
+      ],
+      "unchanged_wrong": []
+    },
+    "B001@3.1": {
+      "fixed": [
+        "u154c743f7e20ad7ca7366c608b058d0d",
+        "u30afcc842eaf7f1127eeb334cf9962ce",
+        "u35a1478f37c0fa360b9c52dc0bffd9ec",
+        "u3a3d5fd62ff5da3a356dc0298488938e",
+        "u589f46ba447ce26938d368c87122871a",
+        "uacad3509c7458635ad08e059c417da11",
+        "uc6adebe94d8dd1bbe360263760a4bdd0",
+        "ud5b9c34d79020154ed1df6b10b81b388",
+        "udd7ef1fe4f683a85bcfdff9fc74a0074"
+      ],
+      "new_errors": [],
+      "unchanged_correct": [
+        "u5efbbe5106e7225571ac6ab3c4d0664a"
+      ],
+      "unchanged_wrong": []
+    },
+    "R005@3.0": {
+      "fixed": [
+        "u17f44a82b05c59f1e26fa8ae1db5b87f",
+        "uad647940352aa145a21fec18265ee486",
+        "ubfa553dc2c4eb24d4f195c2972b49170"
+      ],
+      "new_errors": [],
+      "unchanged_correct": [
+        "ud5a5b7e7c8fe4345b4e76ce590fc3f62"
+      ],
+      "unchanged_wrong": []
+    },
+    "R010@3.0": {
+      "fixed": [
+        "u724a4c3ba490ef18dce8647e3d42fa37",
+        "ub2a2b7b15a46b368219594909aac5ea2",
+        "ube0f8028a8a1ed021d3023191d788147"
+      ],
+      "new_errors": [],
+      "unchanged_correct": [
+        "u452af85c10b6584f281516541ded4d30"
+      ],
+      "unchanged_wrong": []
+    },
+    "R014@3.0": {
+      "fixed": [
+        "u5af0e1a688b053c4f078352d1960a948",
+        "ub8012080624938a19fe689f64c975e5d",
+        "uc1beaa46aee4a579ee599c37f462f014"
+      ],
+      "new_errors": [],
+      "unchanged_correct": [
+        "ud9f5b911e66ece0b5752ee5f207d4a05"
+      ],
+      "unchanged_wrong": []
+    },
+    "R021@3.0": {
+      "fixed": [
+        "u20b847565a02d85f3e61ab7f22cb3bdf",
+        "u5795173a64dcbc749884037b2221ed52",
+        "udf8f1afde39ab803cc45b8e03023e683"
+      ],
+      "new_errors": [],
+      "unchanged_correct": [
+        "u15856353b26e87c3765190d08c92d882"
+      ],
+      "unchanged_wrong": []
+    },
+    "R026@3.0": {
+      "fixed": [
+        "u0327676440894e14d6e7b8d7642f0d09",
+        "u05baefb3f13f58475eb734209e13dcf2",
+        "ub526b028f8c28232cec2cbf65898f5bc",
+        "uc7dd7e3b7d027feb69d162603fed912e"
+      ],
+      "new_errors": [],
+      "unchanged_correct": [],
+      "unchanged_wrong": []
+    },
+    "R035@3.0": {
+      "fixed": [
+        "u4481c34e4e563def6794532f4893549c",
+        "u4681920aca631b890823a1ccc9cf268d",
+        "u73820032c6461475b019c9557333a540",
+        "uc919f737cae5c83ee99e5ddbb153c63c"
+      ],
+      "new_errors": [],
+      "unchanged_correct": [],
+      "unchanged_wrong": []
+    },
+    "R041@3.0": {
+      "fixed": [
+        "u14129f61966bfaacbad5c11c46f15163",
+        "ub99c3fe0483bf8ca9b08912458ccd3f5",
+        "udc1b39756f5dd468b881948fb7aa8692"
+      ],
+      "new_errors": [],
+      "unchanged_correct": [
+        "u408a4f8dea25cc64000d16aaea9e149f"
+      ],
+      "unchanged_wrong": []
+    },
+    "R048@3.0": {
+      "fixed": [
+        "u0980ddae209822e375a91ecad75386e9",
+        "u5c3f07605bcf130f5e7c7b910dba8682",
+        "u8aa22e0319ec0e0363c3c319e031fd06"
+      ],
+      "new_errors": [],
+      "unchanged_correct": [
+        "ud94d8c1699a60961607fbbdc81df68a5"
+      ],
+      "unchanged_wrong": []
+    },
+    "R050@3.0": {
+      "fixed": [
+        "u32a765f6440a3403303a0b145b6dc3a6",
+        "u39d21b031bea2aff8149b77526419171",
+        "u68bac81b7ba652fe53b6874064c2fb3a",
+        "u6e21a72241891c3527cfd935c5333af2",
+        "uac91f4ce0dc62737d577c5fd11a7404d",
+        "uf5ae3e503008d3547346b90c12b2fe15"
+      ],
+      "new_errors": [],
+      "unchanged_correct": [
+        "u46f4eef4925130c6033afa097059bf3a",
+        "ufc0dd6b9b6bbe78e80956bf9029fa692"
+      ],
+      "unchanged_wrong": []
+    },
+    "R060@3.0": {
+      "fixed": [
+        "ub47be305bbb79d76267c663ac4492091",
+        "udb77849a47a9fb5b8717a3c06cd7c62e"
+      ],
+      "new_errors": [],
+      "unchanged_correct": [
+        "u7f60ca8a1b2e6fa9fcd015fb26fe37ab",
+        "uec9d90d134e7bd39a0d3416c9d0628f1"
+      ],
+      "unchanged_wrong": []
+    }
+  },
+  "diagnostics": [],
+  "errors": [],
+  "framework": {
+    "invoked": true,
+    "elapsed_ms": 67.426041001454,
+    "timeout_seconds": 120,
+    "isolation": "subprocess+serialized copies",
+    "input_sha256": {
+      "inputs": "96ef0116ad40d1e8303c6da4249cbdeebef571ad3ecc1ba49b82daafcac081e5",
+      "outputs": "29f0f4e6802b2411ca6488961a56b00b3a40a1cd72b768150a5a0208f7205caf",
+      "references": "c1cc05e80d5a9833de21a9dbad016881f75244f32de0fcd8eb85f54c0fbe887f",
+      "baseline": "232f02a29ad501b8efd5d0ccb62117ff5e66812c7b372d5616d95e024d40c756"
+    },
+    "config": "plugins.json"
+  }
+}

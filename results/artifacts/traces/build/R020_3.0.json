@@ -1,0 +1,21 @@
+{
+  "rule": "R020@3.0",
+  "steps": [
+    {
+      "step": "validate_record",
+      "ok": true
+    },
+    {
+      "step": "extract_params_and_quotes",
+      "ok": true,
+      "capability": "mark_on_body"
+    },
+    {
+      "step": "seal",
+      "ok": true,
+      "sha256": "3be57d0b662a6be82db66fd62ac0087b7b319586464f3e05243cca54e0fb9f89",
+      "action": "built",
+      "previous_sha256": null
+    }
+  ]
+}

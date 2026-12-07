@@ -1,0 +1,67 @@
+"""Capability registry: name -> (callable, module version).  Rule specs reference these names."""
+from . import common, fieldcheck, layout, marks, phrases
+
+REGISTRY = {
+    # field / document / cross-source
+    "field_match_declared": fieldcheck.field_match_declared,
+    "primary_vs_compatible": fieldcheck.primary_vs_compatible,
+    "field_format": fieldcheck.field_format,
+    "date_pair_order": fieldcheck.date_pair_order,
+    "fields_nonempty": fieldcheck.fields_nonempty,
+    "cert_validity": fieldcheck.cert_validity,
+    "coverage_list": fieldcheck.coverage_list,
+    "cert_void": fieldcheck.cert_void,
+    "doc_version": fieldcheck.doc_version,
+    "withdrawal_boundary": fieldcheck.withdrawal_boundary,
+    "cross_code_three_way": fieldcheck.cross_code_three_way,
+    "cert_first_page_field": fieldcheck.cert_first_page_field,
+    "batch_in_range": fieldcheck.batch_in_range,
+    "spec_by_model": fieldcheck.spec_by_model,
+    "anchor_match": fieldcheck.anchor_match,
+    "same_code_party_conflict": fieldcheck.same_code_party_conflict,
+    "production_window": fieldcheck.production_window,
+    "prefix_by_date": fieldcheck.prefix_by_date,
+    "serial_unique": fieldcheck.serial_unique,
+    "component_set": fieldcheck.component_set,
+    "component_mapping": fieldcheck.component_mapping,
+    "old_model_mapping": fieldcheck.old_model_mapping,
+    "quantity_equals": fieldcheck.quantity_equals,
+    "ordered_pair": fieldcheck.ordered_pair,
+    "range_contains": fieldcheck.range_contains,
+    "percent_sum": fieldcheck.percent_sum,
+    "two_face_tolerance": fieldcheck.two_face_tolerance,
+    # layout / carriers / completeness
+    "same_label": layout.same_label,
+    "carrier_threshold": layout.carrier_threshold,
+    "tag_connection": layout.tag_connection,
+    "either_carrier": layout.either_carrier,
+    "undefined_threshold": layout.undefined_threshold,
+    "main_view_bounds": layout.main_view_bounds,
+    "face_coverage": layout.face_coverage,
+    "page_coverage": layout.page_coverage,
+    "occlusion_supplement": layout.occlusion_supplement,
+    "source_type": layout.source_type,
+    "label_on_face": layout.label_on_face,
+    "mark_on_body": layout.mark_on_body,
+    "cut_line": layout.cut_line,
+    "mark_upper_half": layout.mark_upper_half,
+    "relative_height": layout.relative_height,
+    "package_cert_composite": layout.package_cert_composite,
+    # marks
+    "hollow_circle": marks.hollow_circle,
+    "triangle_dot": marks.triangle_dot,
+    "pair_order": marks.pair_order,
+    "color_dot": marks.color_dot,
+    "star_count": marks.star_count,
+    "clause_conflict": marks.clause_conflict,
+    # phrases
+    "phrase_required": phrases.phrase_required,
+    "phrase_conflict": phrases.phrase_conflict,
+    "steps_order": phrases.steps_order,
+    "paired_phrases": phrases.paired_phrases,
+    "language_sentences": phrases.language_sentences,
+    "negation_phrase": phrases.negation_phrase,
+}
+
+MODULE_OF = {name: fn.__module__.rsplit(".", 1)[-1] for name, fn in REGISTRY.items()}
+VERSIONS = {m.__name__.rsplit(".", 1)[-1]: m.VERSION for m in (common, fieldcheck, layout, marks, phrases)}

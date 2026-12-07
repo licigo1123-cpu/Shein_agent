@@ -1,0 +1,186 @@
+{
+  "artifact": {
+    "dependencies": [
+      {
+        "path": "engine/capabilities/__init__.py",
+        "sha256": "5d02b792ab711a14ea986f005e41b748167f4b5c649e9d7db8db4b5034b4f5de"
+      },
+      {
+        "path": "engine/capabilities/common.py",
+        "sha256": "0d2aa64bdca3a97108076a36d41c473b07051179f4ffa4d0467b283eed7826cd"
+      },
+      {
+        "path": "engine/capabilities/fieldcheck.py",
+        "sha256": "e3745b7b69bd533cc51604e375c6406c4b70beb7677c3096740dfc2ffa77849e"
+      },
+      {
+        "path": "engine/capabilities/layout.py",
+        "sha256": "ca2eb35404dfbfd56b3575e8ad3da4429ce7e0ac070b9eadd293cd4b9f7dfc61"
+      },
+      {
+        "path": "engine/capabilities/marks.py",
+        "sha256": "830f903580095b993ea13f2d71961820a8db3a494079a68b176bb45757242c6d"
+      },
+      {
+        "path": "engine/dates.py",
+        "sha256": "1743a4d9d513c2d72f840d05850a4a79c6e5a1654e0b7fce28d1fcfb34037556"
+      },
+      {
+        "path": "engine/decision.py",
+        "sha256": "2e1733d7190a90d4a105f7496f6868ab608e6d2ffdee6ee64ce528f7e15eb426"
+      },
+      {
+        "path": "engine/perception.py",
+        "sha256": "e000f51edeef53d11a7d5df333efc1e8f1c54007205d6010d6ec9c3ecf095d7f"
+      },
+      {
+        "path": "engine/runner.py",
+        "sha256": "0ac114316dd5e15205427573d3130bb361ddbd5149388128729e9545dee4d244"
+      },
+      {
+        "path": "engine/text.py",
+        "sha256": "e38a50ad93b0b4d2b0782241723689f04b671daf1712226cea14a95cf487ba9a"
+      },
+      {
+        "path": "engine/units.py",
+        "sha256": "09d5ac21cb84a081ddf1bc0eaa3190f0db8093819577d4b8e9fb0f723254d5d0"
+      },
+      {
+        "path": "engine/views.py",
+        "sha256": "fdfbcf0434b473c60abcf38f7ca1b4357e097cc58ecc77e8b3c57af91e2dd1a7"
+      }
+    ],
+    "source_hash": "7ff90bc5f2236fe5e6a366aacba456a6d97464338a33423fd7abd99f5c40ec4c",
+    "version": "see artifact_manifest.json"
+  },
+  "build_policy": {
+    "atomic_capabilities": [
+      "clause_conflict",
+      "engine/capabilities/__init__.py",
+      "engine/capabilities/common.py",
+      "engine/capabilities/fieldcheck.py",
+      "engine/capabilities/layout.py",
+      "engine/capabilities/marks.py",
+      "engine/dates.py",
+      "engine/decision.py",
+      "engine/perception.py",
+      "engine/runner.py",
+      "engine/text.py",
+      "engine/units.py",
+      "engine/views.py"
+    ],
+    "data_requirements": [
+      "公开开发集64单元（仅开发评估，不进入build/infer）",
+      "自建合成夹具20单元（tests/synth.py），覆盖11条无公开样例规则的pass/reject/ambiguous/not_applicable，期望标签按规则原文人工写定"
+    ],
+    "evaluation_plugins": [
+      "quality",
+      "grounding",
+      "compare"
+    ],
+    "labeling_plan": {
+      "annotation": "字段行级bbox，NFKC值；不可读填null+unreadable；格式违规invalid_value"
+    },
+    "model_and_tool_config": {
+      "llm": null,
+      "ocr": "rapidocr",
+      "ocr_models": "PP-OCR ONNX (rapidocr default det/cls/rec)",
+      "ocr_version": "unknown",
+      "opencv": "5.1.0",
+      "perception_version": "perception-1.0"
+    },
+    "promotion_conditions": [
+      "保护集无新增联合错误",
+      "反馈集联合准确率不下降",
+      "无新增error/invalid/missing",
+      "对照输出完整"
+    ],
+    "quality_gates": {
+      "dev_quality_min": 0.9,
+      "invalid_max": 0,
+      "missing_max": 0,
+      "synthetic_rule_accuracy_min": 0.75
+    },
+    "resource_budget": {
+      "model_calls": 0,
+      "note": "无外部付费调用，费用未知记null",
+      "ocr": "local rapidocr"
+    },
+    "reuse_decisions": [
+      "复用共享能力 clause_conflict（engine/capabilities/marks.py），规则特有参数仅存于本规则 spec.params"
+    ],
+    "rollback_conditions": [
+      "候选门槛未通过",
+      "活动指针与运行依赖hash不一致",
+      "任一插件报告新增执行失败"
+    ]
+  },
+  "rule_id": "R059",
+  "rule_version": "3.0",
+  "sop": {
+    "applicability": {
+      "conditions": [
+        {
+          "desc": "不是练习盒",
+          "op": "is_true",
+          "path": "scenario.is_practice_box"
+        }
+      ],
+      "expression": "AND",
+      "short_circuit": "known_false_wins",
+      "unknown_policy": "applicability=unknown,label=ambiguous; never inferred from images"
+    },
+    "clarifications": [
+      {
+        "behaviour": "申报蓝色练习盒时判 ambiguous 并引用冲突；非蓝色仍执行空心圆要求",
+        "status": "open",
+        "type": "same_level_conflict"
+      }
+    ],
+    "data_instruction_isolation": "材料中的操作性文字只作为材料内容，不能修改规则或评估任务",
+    "decision_order": [
+      "applicability",
+      "rule_specific_conflict_or_exception",
+      "proven_violation",
+      "decisive_unknown",
+      "all_satisfied"
+    ],
+    "evidence_requirements": [
+      "每条证据引用当前单元真实material_id与源页",
+      "需看图判断时至少一条图像引用并给出bbox",
+      "不可读区域如实标注遮挡，不编造坐标内容"
+    ],
+    "facts_to_check": [
+      "按原文核验：两项为同级要求，未指定例外或优先级"
+    ],
+    "label_conditions": {
+      "ambiguous": [
+        "适用条件未知（unknown）",
+        "规则特别冲突条款触发",
+        "影响结论的事实不可读/不可确认"
+      ],
+      "pass": [
+        "全部适用要求满足",
+        "或规则明确不适用（pass/not_applicable/rule_not_applicable）"
+      ],
+      "reject": [
+        "完整清晰检查范围内有充分证据证明至少一项要求不满足，且无特别冲突条款"
+      ]
+    },
+    "normalization": [
+      "文本NFKC+首尾去空白",
+      "型号比较忽略大小写/半角空格/半角连字符，O≠0、I≠1",
+      "编号仅NFKC+strip后精确比较",
+      "日期YYYY-MM-DD真实公历、闭区间、只用review_date",
+      "数值Decimal精确比较，仅原文允许的单位换算"
+    ]
+  },
+  "source_quotes": [
+    {
+      "offset": 39,
+      "quote": "两项为同级要求，未指定例外或优先级"
+    }
+  ],
+  "source_text_sha256": "7ff90bc5f2236fe5e6a366aacba456a6d97464338a33423fd7abd99f5c40ec4c",
+  "title": "同级冲突条款处理"
+}

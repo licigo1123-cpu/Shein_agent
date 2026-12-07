@@ -1,0 +1,106 @@
+{
+  "capability": "package_cert_composite",
+  "capability_module": "engine/capabilities/layout.py",
+  "clarifications": [],
+  "decision_order": [
+    "applicability",
+    "rule_specific_conflict_or_exception",
+    "proven_violation",
+    "decisive_unknown",
+    "all_satisfied"
+  ],
+  "dependencies": [
+    {
+      "path": "engine/capabilities/__init__.py",
+      "sha256": "5d02b792ab711a14ea986f005e41b748167f4b5c649e9d7db8db4b5034b4f5de"
+    },
+    {
+      "path": "engine/capabilities/common.py",
+      "sha256": "0d2aa64bdca3a97108076a36d41c473b07051179f4ffa4d0467b283eed7826cd"
+    },
+    {
+      "path": "engine/capabilities/fieldcheck.py",
+      "sha256": "e3745b7b69bd533cc51604e375c6406c4b70beb7677c3096740dfc2ffa77849e"
+    },
+    {
+      "path": "engine/capabilities/layout.py",
+      "sha256": "ca2eb35404dfbfd56b3575e8ad3da4429ce7e0ac070b9eadd293cd4b9f7dfc61"
+    },
+    {
+      "path": "engine/dates.py",
+      "sha256": "1743a4d9d513c2d72f840d05850a4a79c6e5a1654e0b7fce28d1fcfb34037556"
+    },
+    {
+      "path": "engine/decision.py",
+      "sha256": "2e1733d7190a90d4a105f7496f6868ab608e6d2ffdee6ee64ce528f7e15eb426"
+    },
+    {
+      "path": "engine/perception.py",
+      "sha256": "e000f51edeef53d11a7d5df333efc1e8f1c54007205d6010d6ec9c3ecf095d7f"
+    },
+    {
+      "path": "engine/runner.py",
+      "sha256": "0ac114316dd5e15205427573d3130bb361ddbd5149388128729e9545dee4d244"
+    },
+    {
+      "path": "engine/text.py",
+      "sha256": "e38a50ad93b0b4d2b0782241723689f04b671daf1712226cea14a95cf487ba9a"
+    },
+    {
+      "path": "engine/units.py",
+      "sha256": "09d5ac21cb84a081ddf1bc0eaa3190f0db8093819577d4b8e9fb0f723254d5d0"
+    },
+    {
+      "path": "engine/views.py",
+      "sha256": "fdfbcf0434b473c60abcf38f7ca1b4357e097cc58ecc77e8b3c57af91e2dd1a7"
+    }
+  ],
+  "family": null,
+  "general_policy_version": "3.0",
+  "model_config": {
+    "llm": null,
+    "ocr": "rapidocr",
+    "ocr_models": "PP-OCR ONNX (rapidocr default det/cls/rec)",
+    "ocr_version": "unknown",
+    "opencv": "5.1.0",
+    "perception_version": "perception-1.0"
+  },
+  "params": {
+    "applicability": {
+      "all": [
+        {
+          "desc": "市场不是Q",
+          "op": "eq",
+          "path": "market",
+          "value": "Q"
+        },
+        {
+          "desc": "类别不是桌面灯",
+          "op": "eq",
+          "path": "category",
+          "value": "桌面灯"
+        },
+        {
+          "desc": "供电方式不是可充电",
+          "op": "eq",
+          "path": "power_mode",
+          "value": "可充电"
+        }
+      ]
+    },
+    "code_field": "材料编号",
+    "code_regex": "QLAB-[0-9]{6}",
+    "coverage_field": "覆盖型号",
+    "declared_model": "declared_model",
+    "end_field": "有效截止日",
+    "model_field": "型号",
+    "size_field": "package_longest_edge_mm",
+    "start_field": "有效起始日",
+    "threshold_mm": 80
+  },
+  "rule_id": "B001",
+  "rule_text_excerpt": "在练习市场 Q，申报类别为“桌面灯”且供电方式为“可充电”的单件商品，应按以下要求提交包装实拍图和一份关联证明文件。商品申报信息明确给出市场、类别、供电方式、申报型号、包装最长边毫米数及审核基准日期。适用性无法确定时，判为 ambiguous 并列出缺失条件，不得依据图片猜测。\n\n1. 包装上应清晰展示一个“型号”字段和一个“材料编号”字段。型号经总则规定的型号归一化后，应与商品申报型号一致。材料编号应采用 QLAB- 后接 6 位十进制数字的形式，前缀必须大写；不得缺位、多位或使用相似字母代替数字。\n2. 上述两个字段应出现在同一张标签上。包装最长边不小于 80 毫米时，标签应印制或粘贴在外包装上。包装最长边小于 80 毫米时，可使用固定在包装上的附签；实拍图必须同时显示附签与该包装的连接关系。不能仅凭单独附签照片确认符合。包装尺寸只读取申报值，不从照片测量。\n3. 证明文件应具有“材料",
+  "rule_text_sha256": "42ceaff58e295838d378e4df844d4ec597e0308f1bef9a9b7e4726e5327770d0",
+  "rule_version": "3.1",
+  "title": "可充电桌面灯包装型号与关联证明文件核验"
+}

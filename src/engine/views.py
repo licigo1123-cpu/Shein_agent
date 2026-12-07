@@ -38,6 +38,11 @@ def _union(a, b):
 KEY_ALIASES = {}  # candidate-policy overlay (iterate) may add verified synonyms
 
 
+# OCR sometimes returns a traditional/variant glyph for a simplified key character
+KEY_GLYPH_FOLD = str.maketrans({"凈": "净", "淨": "净", "總": "总", "號": "号", "標": "标", "簽": "签", "數": "数", "產": "产",
+                                "廠": "厂", "說": "说", "書": "书", "證": "证", "編": "编", "碼": "码"})
+
+
 def parse_key(line):
     t = T.nfkc(line)
     k, v = T.split_field(t)
@@ -48,7 +53,7 @@ def parse_key(line):
                 break
     if k is None:
         return None, t
-    k = re.sub(r"\s+", " ", k).strip()
+    k = re.sub(r"\s+", " ", k).strip().translate(KEY_GLYPH_FOLD)
     return KEY_ALIASES.get(k, k), v
 
 

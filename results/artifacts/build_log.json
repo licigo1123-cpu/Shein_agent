@@ -1,0 +1,316 @@
+{
+  "runs": 1,
+  "log": [
+    {
+      "rule": "B001@3.0",
+      "action": "built",
+      "status": "built"
+    },
+    {
+      "rule": "B001@3.1",
+      "action": "built",
+      "status": "built"
+    },
+    {
+      "rule": "R001@3.0",
+      "action": "built",
+      "status": "built"
+    },
+    {
+      "rule": "R002@3.0",
+      "action": "built",
+      "status": "built"
+    },
+    {
+      "rule": "R003@3.0",
+      "action": "built",
+      "status": "built"
+    },
+    {
+      "rule": "R004@3.0",
+      "action": "built",
+      "status": "built"
+    },
+    {
+      "rule": "R005@3.0",
+      "action": "built",
+      "status": "built"
+    },
+    {
+      "rule": "R006@3.0",
+      "action": "built",
+      "status": "built"
+    },
+    {
+      "rule": "R007@3.0",
+      "action": "built",
+      "status": "built"
+    },
+    {
+      "rule": "R008@3.0",
+      "action": "built",
+      "status": "built"
+    },
+    {
+      "rule": "R009@3.0",
+      "action": "built",
+      "status": "built"
+    },
+    {
+      "rule": "R010@3.0",
+      "action": "built",
+      "status": "built"
+    },
+    {
+      "rule": "R011@3.0",
+      "action": "built",
+      "status": "built"
+    },
+    {
+      "rule": "R012@3.0",
+      "action": "built",
+      "status": "built"
+    },
+    {
+      "rule": "R013@3.0",
+      "action": "built",
+      "status": "built"
+    },
+    {
+      "rule": "R014@3.0",
+      "action": "built",
+      "status": "built"
+    },
+    {
+      "rule": "R015@3.0",
+      "action": "built",
+      "status": "built"
+    },
+    {
+      "rule": "R016@3.0",
+      "action": "built",
+      "status": "built"
+    },
+    {
+      "rule": "R017@3.0",
+      "action": "built",
+      "status": "built"
+    },
+    {
+      "rule": "R018@3.0",
+      "action": "built",
+      "status": "built"
+    },
+    {
+      "rule": "R019@3.0",
+      "action": "built",
+      "status": "built"
+    },
+    {
+      "rule": "R020@3.0",
+      "action": "built",
+      "status": "built"
+    },
+    {
+      "rule": "R021@3.0",
+      "action": "built",
+      "status": "built"
+    },
+    {
+      "rule": "R022@3.0",
+      "action": "built",
+      "status": "built"
+    },
+    {
+      "rule": "R023@3.0",
+      "action": "built",
+      "status": "built"
+    },
+    {
+      "rule": "R024@3.0",
+      "action": "built",
+      "status": "built"
+    },
+    {
+      "rule": "R025@3.0",
+      "action": "built",
+      "status": "built"
+    },
+    {
+      "rule": "R026@3.0",
+      "action": "built",
+      "status": "built"
+    },
+    {
+      "rule": "R027@3.0",
+      "action": "built",
+      "status": "built"
+    },
+    {
+      "rule": "R028@3.0",
+      "action": "built",
+      "status": "built"
+    },
+    {
+      "rule": "R029@3.0",
+      "action": "built",
+      "status": "built"
+    },
+    {
+      "rule": "R030@3.0",
+      "action": "built",
+      "status": "built"
+    },
+    {
+      "rule": "R031@3.0",
+      "action": "built",
+      "status": "built"
+    },
+    {
+      "rule": "R032@3.0",
+      "action": "built",
+      "status": "built"
+    },
+    {
+      "rule": "R033@3.0",
+      "action": "built",
+      "status": "built"
+    },
+    {
+      "rule": "R034@3.0",
+      "action": "built",
+      "status": "built"
+    },
+    {
+      "rule": "R035@3.0",
+      "action": "built",
+      "status": "built"
+    },
+    {
+      "rule": "R036@3.0",
+      "action": "built",
+      "status": "built"
+    },
+    {
+      "rule": "R037@3.0",
+      "action": "built",
+      "status": "built"
+    },
+    {
+      "rule": "R038@3.0",
+      "action": "built",
+      "status": "built"
+    },
+    {
+      "rule": "R039@3.0",
+      "action": "built",
+      "status": "built"
+    },
+    {
+      "rule": "R040@3.0",
+      "action": "built",
+      "status": "built"
+    },
+    {
+      "rule": "R041@3.0",
+      "action": "built",
+      "status": "built"
+    },
+    {
+      "rule": "R042@3.0",
+      "action": "built",
+      "status": "built"
+    },
+    {
+      "rule": "R043@3.0",
+      "action": "built",
+      "status": "built"
+    },
+    {
+      "rule": "R044@3.0",
+      "action": "built",
+      "status": "built"
+    },
+    {
+      "rule": "R045@3.0",
+      "action": "built",
+      "status": "built"
+    },
+    {
+      "rule": "R046@3.0",
+      "action": "built",
+      "status": "built"
+    },
+    {
+      "rule": "R047@3.0",
+      "action": "built",
+      "status": "built"
+    },
+    {
+      "rule": "R048@3.0",
+      "action": "built",
+      "status": "built"
+    },
+    {
+      "rule": "R049@3.0",
+      "action": "built",
+      "status": "built"
+    },
+    {
+      "rule": "R050@3.0",
+      "action": "built",
+      "status": "built"
+    },
+    {
+      "rule": "R051@3.0",
+      "action": "built",
+      "status": "built"
+    },
+    {
+      "rule": "R052@3.0",
+      "action": "built",
+      "status": "built"
+    },
+    {
+      "rule": "R053@3.0",
+      "action": "built",
+      "status": "built"
+    },
+    {
+      "rule": "R054@3.0",
+      "action": "built",
+      "status": "built"
+    },
+    {
+      "rule": "R055@3.0",
+      "action": "built",
+      "status": "built"
+    },
+    {
+      "rule": "R056@3.0",
+      "action": "built",
+      "status": "built"
+    },
+    {
+      "rule": "R057@3.0",
+      "action": "built",
+      "status": "built"
+    },
+    {
+      "rule": "R058@3.0",
+      "action": "built",
+      "status": "built"
+    },
+    {
+      "rule": "R059@3.0",
+      "action": "built",
+      "status": "built"
+    },
+    {
+      "rule": "R060@3.0",
+      "action": "built",
+      "status": "built"
+    }
+  ],
+  "seconds": 0.252
+}

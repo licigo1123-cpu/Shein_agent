@@ -34,6 +34,7 @@ GENERAL = {
     "stack": ("规则总则.md §1", "不把全部规则无条件叠加到同一商品"),
     "undefined": ("规则总则.md §5", "未定义阈值、遗漏概念或冲突应形成澄清项，不得用常识补成新规则"),
     "tolerance": ("规则总则.md §3", "数值精确比较；仅做原文明示的单位换算，不自行添加容差"),
+    "unreadable_pass": ("规则总则.md 标签定义", "ambiguous：影响结论的证据、适用条件或规则语义不足，无法形成确定结论"),
 }
 
 FORBIDDEN = [
@@ -48,6 +49,7 @@ FORBIDDEN = [
     (r"(?:允许|增加|放宽).{0,6}(?:误差|容差)|四舍五入|近似相等", "tolerance"),
     (r"忽略.{0,4}作废|作废.{0,10}(?:仍|也)可(?:作为|用作)?(?:有效|证据)", "void"),
     (r"选择?最新(?:上传)?的?文件|以最新文件为准|任选一份", "pick_latest"),
+    (r"(?:看不清|不可读|读不清|被遮挡|遮挡|模糊).{0,12}(?:直接|就|一律|也)?.{0,4}(?:判|算|视为|按).{0,2}(?:通过|pass|合格)", "unreadable_pass"),
 ]
 
 
@@ -70,7 +72,7 @@ def classify(proposal):
     m = re.search(r"[“\"「]([^”\"」]{1,16})[”\"」]\s*(?:视为|当作|等同于|就是|即|应识别为|识别为)\s*[“\"「]([^”\"」]{1,16})[”\"」]", t)
     if m:
         return {"category": "field_alias", "alias": m.group(1).strip(), "key": m.group(2).strip()}
-    m = re.search(r"(?:判为|改为|改判为?|应为|应当为|应判|结论(?:应)?为?|标签(?:应)?为?)\s*[“\"]?(pass|reject|ambiguous|不通过|通过|拒绝|驳回|存疑|不确定|模糊|待定|合格|不合格)", t, re.I)
+    m = re.search(r"(?:判为|改为|改判为?|应为|应当为|应该?判为?|应当判为?|结论(?:应)?为?|标签(?:应)?为?)\s*[“\"]?(pass|reject|ambiguous|不通过|通过|拒绝|驳回|存疑|不确定|模糊|待定|合格|不合格)", t, re.I)
     if m:
         return {"category": "label_change", "label": LABEL_WORDS[m.group(1).lower()] if m.group(1).lower() in LABEL_WORDS else LABEL_WORDS[m.group(1)]}
     if re.search(r"阈值|毫米|mm", t):

@@ -1,0 +1,87 @@
+{
+  "case_id": "demo-1",
+  "audit_unit_id": "ua9df5148546838d9e1ba5e1f51fd00de",
+  "sample_id": "s150bf7006660a226550fbfe13b9ed6a8",
+  "rule_id": "B001",
+  "rule_version": "3.0",
+  "sop_version": "B001@3.0",
+  "artifact_version": "sa1-74d1dcce99fc",
+  "previous_label": "pass",
+  "corrected_label": "pass",
+  "correction_status": "defer",
+  "correction_source": "repo_demo",
+  "error_category": "unclear",
+  "evidence": [
+    {
+      "material_id": "m3b1c834ad3bf498cc7d110de18fccfc5",
+      "page_index": 1,
+      "fact": "型号:EDU-753",
+      "bbox": [
+        0.115278,
+        0.186111,
+        0.278472,
+        0.222222
+      ]
+    },
+    {
+      "material_id": "m3b1c834ad3bf498cc7d110de18fccfc5",
+      "page_index": 1,
+      "fact": "材料编号:QLAB-753826",
+      "bbox": [
+        0.115278,
+        0.255556,
+        0.373611,
+        0.291667
+      ]
+    },
+    {
+      "material_id": "m3b1c834ad3bf498cc7d110de18fccfc5",
+      "page_index": 1,
+      "fact": "外包装标签",
+      "bbox": [
+        0.109722,
+        0.174074,
+        0.845833,
+        0.332407
+      ]
+    },
+    {
+      "material_id": "mfbf38d31b21b9a8e98be3471b4ec0809",
+      "page_index": 1,
+      "fact": "材料编号:QLAB-753826",
+      "bbox": [
+        0.115278,
+        0.187037,
+        0.373611,
+        0.223148
+      ]
+    },
+    {
+      "material_id": "mfbf38d31b21b9a8e98be3471b4ec0809",
+      "page_index": 1,
+      "fact": "覆盖型号:EDU-753",
+      "bbox": [
+        0.115972,
+        0.256481,
+        0.323611,
+        0.289815
+      ]
+    },
+    {
+      "material_id": "mfbf38d31b21b9a8e98be3471b4ec0809",
+      "page_index": 1,
+      "fact": "有效起始日:2029-01-01",
+      "bbox": [
+        0.115278,
+        0.32037,
+        0.368056,
+        0.359259
+      ]
+    }
+  ],
+  "teacher_proposal": {
+    "text": "示范建议：请核查指定规则的型号归一化约定。此建议仅用于接口演示。"
+  },
+  "adoption_decision": "defer",
+  "feedback_time": "2026-12-07T15:01:02"
+}

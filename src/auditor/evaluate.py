@@ -62,6 +62,8 @@ def run_plugin_process(entry, inputs, outputs, references, context, timeout=None
     ms = (time.monotonic() - t0) * 1000
     if r.returncode == 3:
         return None, {"code": "plugin_mutated_input", "detail": r.stderr[-500:]}, ms
+    if r.returncode == 4:
+        return None, {"code": "plugin_invalid_output", "detail": r.stderr[-500:]}, ms
     if r.returncode:
         return None, {"code": "plugin_failed", "detail": r.stderr[-1000:]}, ms
     try:

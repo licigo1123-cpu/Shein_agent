@@ -1,0 +1,1 @@
+包装中标为“型号”的字段须与 declared_model 按总则型号规则一致。完整型号区域内明确缺失或不一致判为 reject；读不清判为 ambiguous。

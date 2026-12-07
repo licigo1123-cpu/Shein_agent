@@ -1,0 +1,21 @@
+{
+  "rule": "R021@3.0",
+  "steps": [
+    {
+      "step": "validate_record",
+      "ok": true
+    },
+    {
+      "step": "extract_params_and_quotes",
+      "ok": true,
+      "capability": "same_label"
+    },
+    {
+      "step": "seal",
+      "ok": true,
+      "sha256": "610fcca9673fa6dd365b1a8d9eb0b8829c49a84a69b7da4b97c05b4669493522",
+      "action": "built",
+      "previous_sha256": null
+    }
+  ]
+}

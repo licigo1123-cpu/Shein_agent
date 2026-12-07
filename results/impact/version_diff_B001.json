@@ -1,0 +1,32 @@
+{
+  "rule_id": "B001",
+  "from": "3.0",
+  "to": "3.1",
+  "param_changes": {
+    "threshold_mm": [
+      100,
+      80
+    ]
+  },
+  "shared_capabilities_reused": true,
+  "reused_dependencies": [
+    "engine/capabilities/__init__.py",
+    "engine/capabilities/common.py",
+    "engine/capabilities/fieldcheck.py",
+    "engine/capabilities/layout.py",
+    "engine/dates.py",
+    "engine/decision.py",
+    "engine/perception.py",
+    "engine/runner.py",
+    "engine/text.py",
+    "engine/units.py",
+    "engine/views.py"
+  ],
+  "capability": [
+    "package_cert_composite",
+    "package_cert_composite"
+  ],
+  "affected_decision_items": [
+    "载体与阈值（第2项）"
+  ]
+}

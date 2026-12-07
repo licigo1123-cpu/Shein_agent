@@ -1,0 +1,43 @@
+{
+  "case_id": "demo-5",
+  "audit_unit_id": "uec9d90d134e7bd39a0d3416c9d0628f1",
+  "sample_id": "s1a8b804293bcb447db2cfc5fa05669bb",
+  "rule_id": "R060",
+  "rule_version": "3.0",
+  "sop_version": "R060@3.0",
+  "artifact_version": "sa1-7d8125128690",
+  "previous_label": "ambiguous",
+  "corrected_label": "ambiguous",
+  "correction_status": "accept",
+  "correction_source": "repo_demo",
+  "error_category": "label_change",
+  "evidence": [
+    {
+      "material_id": "m727a06ed1482867c3f55b2c19c124e74",
+      "page_index": 1,
+      "fact": "型号:EDU-753",
+      "bbox": [
+        0.472222,
+        0.299074,
+        0.636806,
+        0.334259
+      ]
+    },
+    {
+      "material_id": "m727a06ed1482867c3f55b2c19c124e74",
+      "page_index": 1,
+      "fact": "附签",
+      "bbox": [
+        0.467361,
+        0.285185,
+        0.908333,
+        0.375926
+      ]
+    }
+  ],
+  "teacher_proposal": {
+    "text": "这个样本应判为 ambiguous。"
+  },
+  "adoption_decision": "accept",
+  "feedback_time": "2026-12-07T15:01:02"
+}

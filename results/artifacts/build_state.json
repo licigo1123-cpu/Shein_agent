@@ -1,0 +1,1196 @@
+{
+  "rules": {
+    "B001@3.0": {
+      "status": "built",
+      "sha256": "74d1dcce99fcb9b38793b44dddcea61d2688eb664ac77c54e4081cb0e5ea2b88",
+      "rule_text_sha256": "8633de02123ef0fa38892a7b073d7ff9e0e1f4ebe39a736f75bdf1ee6247ce49",
+      "capability": "package_cert_composite",
+      "seconds": 0.0015,
+      "action": "built",
+      "shared_capabilities": [
+        "common",
+        "dates",
+        "decision",
+        "fieldcheck",
+        "layout",
+        "perception",
+        "runner",
+        "text",
+        "units",
+        "views"
+      ]
+    },
+    "B001@3.1": {
+      "status": "built",
+      "sha256": "0cfb0e24611bd87a65a12b5b13ce58c75da9dfcf65acbf5c3cca60f7454c84b4",
+      "rule_text_sha256": "42ceaff58e295838d378e4df844d4ec597e0308f1bef9a9b7e4726e5327770d0",
+      "capability": "package_cert_composite",
+      "seconds": 0.004,
+      "action": "built",
+      "shared_capabilities": [
+        "common",
+        "dates",
+        "decision",
+        "fieldcheck",
+        "layout",
+        "perception",
+        "runner",
+        "text",
+        "units",
+        "views"
+      ]
+    },
+    "R001@3.0": {
+      "status": "built",
+      "sha256": "1f9b1c43a2d57b4d7a90e7f46f80621e9ba3fb8cbaa9f05710ccbc44fdea292a",
+      "rule_text_sha256": "b0ccc1845c17d0fe31d1a32473274c1c96c96c4be919a784eac90b610496c6b9",
+      "capability": "main_view_bounds",
+      "seconds": 0.0009,
+      "action": "built",
+      "shared_capabilities": [
+        "common",
+        "dates",
+        "decision",
+        "fieldcheck",
+        "layout",
+        "perception",
+        "runner",
+        "text",
+        "units",
+        "views"
+      ]
+    },
+    "R002@3.0": {
+      "status": "built",
+      "sha256": "e9598b2f52a27794b321e78397fc13202342c1728012a9c5341fb6117a6eeea0",
+      "rule_text_sha256": "d8982265ca5594eebbad71ba9af3e598e4585d75a9c8d0b75c3377aec9811661",
+      "capability": "face_coverage",
+      "seconds": 0.0009,
+      "action": "built",
+      "shared_capabilities": [
+        "common",
+        "dates",
+        "decision",
+        "fieldcheck",
+        "layout",
+        "perception",
+        "runner",
+        "text",
+        "units",
+        "views"
+      ]
+    },
+    "R003@3.0": {
+      "status": "built",
+      "sha256": "1348a56991eb35034097fafc7120bf9f284162678b5bc04c590e4fb667879586",
+      "rule_text_sha256": "9eb5b1f5024d9f3474c54d88e4daff86f0d834200dca0033eb8601fecd09c13a",
+      "capability": "page_coverage",
+      "seconds": 0.0009,
+      "action": "built",
+      "shared_capabilities": [
+        "common",
+        "dates",
+        "decision",
+        "fieldcheck",
+        "layout",
+        "perception",
+        "runner",
+        "text",
+        "units",
+        "views"
+      ]
+    },
+    "R004@3.0": {
+      "status": "built",
+      "sha256": "2006bb8d856176409b0004b99209f2a3a2ad338171280eaeeb16c72601bbfdee",
+      "rule_text_sha256": "e77e3cb6cc89200132e933f99113d5667ce6413c6ea140aa87fba9cb85e41322",
+      "capability": "tag_connection",
+      "seconds": 0.0009,
+      "action": "built",
+      "shared_capabilities": [
+        "common",
+        "dates",
+        "decision",
+        "fieldcheck",
+        "layout",
+        "perception",
+        "runner",
+        "text",
+        "units",
+        "views"
+      ]
+    },
+    "R005@3.0": {
+      "status": "built",
+      "sha256": "36e07e6d22f27c72cf748986d78d1ff2931f46db53d617554296ece661211e20",
+      "rule_text_sha256": "b858d84d56f3e52b86a74b173e285cb0e22ca68327be305b1f39335cd4d134ae",
+      "capability": "occlusion_supplement",
+      "seconds": 0.0009,
+      "action": "built",
+      "shared_capabilities": [
+        "common",
+        "dates",
+        "decision",
+        "fieldcheck",
+        "layout",
+        "perception",
+        "runner",
+        "text",
+        "units",
+        "views"
+      ]
+    },
+    "R006@3.0": {
+      "status": "built",
+      "sha256": "3c19dc4ff38bc0f50ab680d1952a6fa1565627d3bbdaca7972ead63204942a96",
+      "rule_text_sha256": "102a7a4234a45a6d5913c64b07ec76eae85ff297c88fe32cd369450f18840ad1",
+      "capability": "source_type",
+      "seconds": 0.001,
+      "action": "built",
+      "shared_capabilities": [
+        "common",
+        "dates",
+        "decision",
+        "fieldcheck",
+        "layout",
+        "perception",
+        "runner",
+        "text",
+        "units",
+        "views"
+      ]
+    },
+    "R007@3.0": {
+      "status": "built",
+      "sha256": "eb40d197cf2c93b70b2d365698bb392b90b393e9750ea9e1cae70ffc766febbd",
+      "rule_text_sha256": "3a405376ae92e2f74c3b4cfbdbc31ce6910be71c380bd1bac975a490e82abe0c",
+      "capability": "field_match_declared",
+      "seconds": 0.0009,
+      "action": "built",
+      "shared_capabilities": [
+        "common",
+        "dates",
+        "decision",
+        "fieldcheck",
+        "perception",
+        "runner",
+        "text",
+        "units",
+        "views"
+      ]
+    },
+    "R008@3.0": {
+      "status": "built",
+      "sha256": "0cab6f5ae8274eb3a662f4a0b5e42643aad1844b037abe4af1519af8687da56b",
+      "rule_text_sha256": "b92f2e665bb9a9bddd87f64fe6f548cef5077ae0f9451a87f4c3ae316ec3982c",
+      "capability": "component_set",
+      "seconds": 0.0008,
+      "action": "built",
+      "shared_capabilities": [
+        "common",
+        "dates",
+        "decision",
+        "fieldcheck",
+        "perception",
+        "runner",
+        "text",
+        "units",
+        "views"
+      ]
+    },
+    "R009@3.0": {
+      "status": "built",
+      "sha256": "9d3ae07a2db9af75a832434178bdebdd2e4aca0561e41e168be33d9b8edf2f64",
+      "rule_text_sha256": "0bea41492fc9da854b53dbcc6f74db5d72a4a1f623cfa4510a61f0b2921c909a",
+      "capability": "serial_unique",
+      "seconds": 0.001,
+      "action": "built",
+      "shared_capabilities": [
+        "common",
+        "dates",
+        "decision",
+        "fieldcheck",
+        "perception",
+        "runner",
+        "text",
+        "units",
+        "views"
+      ]
+    },
+    "R010@3.0": {
+      "status": "built",
+      "sha256": "f9e76213fc9629c3355dc6b3b41c4a4b6056d3eb2e1f3175afba4099bd755a24",
+      "rule_text_sha256": "5a2681927139b3c25d1ad78d7f43499fc9ded03da4992079969ce17d3e52708e",
+      "capability": "primary_vs_compatible",
+      "seconds": 0.0008,
+      "action": "built",
+      "shared_capabilities": [
+        "common",
+        "dates",
+        "decision",
+        "fieldcheck",
+        "perception",
+        "runner",
+        "text",
+        "units",
+        "views"
+      ]
+    },
+    "R011@3.0": {
+      "status": "built",
+      "sha256": "508c83d480c25709332be66c73ae2033cb79713e677db84fb9942723b487a00b",
+      "rule_text_sha256": "770d639d6ae7663816dbf8a1768052ddd44a541884b6c66924a237ff09cc77bd",
+      "capability": "old_model_mapping",
+      "seconds": 0.0008,
+      "action": "built",
+      "shared_capabilities": [
+        "common",
+        "dates",
+        "decision",
+        "fieldcheck",
+        "perception",
+        "runner",
+        "text",
+        "units",
+        "views"
+      ]
+    },
+    "R012@3.0": {
+      "status": "built",
+      "sha256": "13133e7092caa6fb6d9455f0a7fee4ed96e0ef7137411eae89578686eacec525",
+      "rule_text_sha256": "2defebffe3fbb1592ccdccdff06949e9eccd5b84de494d20292f8d2f31c2411d",
+      "capability": "field_match_declared",
+      "seconds": 0.0008,
+      "action": "built",
+      "shared_capabilities": [
+        "common",
+        "dates",
+        "decision",
+        "fieldcheck",
+        "perception",
+        "runner",
+        "text",
+        "units",
+        "views"
+      ]
+    },
+    "R013@3.0": {
+      "status": "built",
+      "sha256": "2a2f3328918fb367873589439cea9f0d4d4a5e6f6a4359fbc7bdfebe6170f4e4",
+      "rule_text_sha256": "f6f96aad468dce5ee2ad4ed434332d4fe4055dda38788701ebc7bceb24cb3212",
+      "capability": "field_format",
+      "seconds": 0.0008,
+      "action": "built",
+      "shared_capabilities": [
+        "common",
+        "dates",
+        "decision",
+        "fieldcheck",
+        "perception",
+        "runner",
+        "text",
+        "units",
+        "views"
+      ]
+    },
+    "R014@3.0": {
+      "status": "built",
+      "sha256": "b079d332cd668369d1d1b65bb176766236d27d2698b6ed7d912dea1d07ba242e",
+      "rule_text_sha256": "7ec380b6471a3a7cf80092b34f44f94c1bb2c6fef86753e03f71436043d9307c",
+      "capability": "field_format",
+      "seconds": 0.001,
+      "action": "built",
+      "shared_capabilities": [
+        "common",
+        "dates",
+        "decision",
+        "fieldcheck",
+        "perception",
+        "runner",
+        "text",
+        "units",
+        "views"
+      ]
+    },
+    "R015@3.0": {
+      "status": "built",
+      "sha256": "fff0f37aec2265b560361da8420230811a9eb9a79fabbd6776124179d0bddfde",
+      "rule_text_sha256": "aaab1b4ae7e27bc27eaada302a8613ad051ab17de7ddaa779d972093755be340",
+      "capability": "field_format",
+      "seconds": 0.001,
+      "action": "built",
+      "shared_capabilities": [
+        "common",
+        "dates",
+        "decision",
+        "fieldcheck",
+        "perception",
+        "runner",
+        "text",
+        "units",
+        "views"
+      ]
+    },
+    "R016@3.0": {
+      "status": "built",
+      "sha256": "8878f9fae0c0d842977908def250be125ffd5544a0576ea751e3118fad5ef6af",
+      "rule_text_sha256": "219d5f17183af3301335021df6bc6d8ddc70d0d9dcdea7892f1572828c9906a9",
+      "capability": "field_format",
+      "seconds": 0.001,
+      "action": "built",
+      "shared_capabilities": [
+        "common",
+        "dates",
+        "decision",
+        "fieldcheck",
+        "perception",
+        "runner",
+        "text",
+        "units",
+        "views"
+      ]
+    },
+    "R017@3.0": {
+      "status": "built",
+      "sha256": "378132d4c1439c3afe288183fa9b1fe9288a04307b07c88945b9aefc870007a7",
+      "rule_text_sha256": "f3fce8286fe2e0853076f3d161b8a0e2ad44264ed6b9c5b36df52b75e525d6d1",
+      "capability": "date_pair_order",
+      "seconds": 0.0009,
+      "action": "built",
+      "shared_capabilities": [
+        "common",
+        "dates",
+        "decision",
+        "fieldcheck",
+        "perception",
+        "runner",
+        "text",
+        "units",
+        "views"
+      ]
+    },
+    "R018@3.0": {
+      "status": "built",
+      "sha256": "7779046575d1f933d84f70e9525c425286d106d30eb4b5c66c8f8d54996aadbf",
+      "rule_text_sha256": "17da9fd57ffe29a92c3edcd7a2d5b1d2b2fe0e145da104d2bf6230535679d021",
+      "capability": "fields_nonempty",
+      "seconds": 0.0009,
+      "action": "built",
+      "shared_capabilities": [
+        "common",
+        "dates",
+        "decision",
+        "fieldcheck",
+        "perception",
+        "runner",
+        "text",
+        "units",
+        "views"
+      ]
+    },
+    "R019@3.0": {
+      "status": "built",
+      "sha256": "4c663ac316d060006d99aa26dc823fa682667c952e7d0fe66511419a272049e7",
+      "rule_text_sha256": "7112e252c45361ed75d0c64b04f9645a6ebb8b6e86c93a998f796b9acd2b2072",
+      "capability": "label_on_face",
+      "seconds": 0.001,
+      "action": "built",
+      "shared_capabilities": [
+        "common",
+        "dates",
+        "decision",
+        "fieldcheck",
+        "layout",
+        "perception",
+        "runner",
+        "text",
+        "units",
+        "views"
+      ]
+    },
+    "R020@3.0": {
+      "status": "built",
+      "sha256": "3be57d0b662a6be82db66fd62ac0087b7b319586464f3e05243cca54e0fb9f89",
+      "rule_text_sha256": "076189781e9b198af2443ab95731bfccb1a22079d582ae06b0d234d8525334a3",
+      "capability": "mark_on_body",
+      "seconds": 0.0009,
+      "action": "built",
+      "shared_capabilities": [
+        "common",
+        "dates",
+        "decision",
+        "fieldcheck",
+        "layout",
+        "perception",
+        "runner",
+        "text",
+        "units",
+        "views"
+      ]
+    },
+    "R021@3.0": {
+      "status": "built",
+      "sha256": "610fcca9673fa6dd365b1a8d9eb0b8829c49a84a69b7da4b97c05b4669493522",
+      "rule_text_sha256": "5a44cbd4ca2ca81ceca3e1a6130d7324d597b1e8cc0a36adae3e8c84ebe565ca",
+      "capability": "same_label",
+      "seconds": 0.0008,
+      "action": "built",
+      "shared_capabilities": [
+        "common",
+        "dates",
+        "decision",
+        "fieldcheck",
+        "layout",
+        "perception",
+        "runner",
+        "text",
+        "units",
+        "views"
+      ]
+    },
+    "R022@3.0": {
+      "status": "built",
+      "sha256": "0c27d99d0565a1894d4667b980b1c0fff4ae2dba723b6a5533d6aead1be37fd3",
+      "rule_text_sha256": "ecdff595b0643ece01f09f72de2fa467e63190204e132957f74756afe611dd17",
+      "capability": "carrier_threshold",
+      "seconds": 0.0009,
+      "action": "built",
+      "shared_capabilities": [
+        "common",
+        "dates",
+        "decision",
+        "fieldcheck",
+        "layout",
+        "perception",
+        "runner",
+        "text",
+        "units",
+        "views"
+      ]
+    },
+    "R023@3.0": {
+      "status": "built",
+      "sha256": "4131a0af3d5771058fdd8c81d910236fd9820e7a9d8924fcd5fde550b047bfe6",
+      "rule_text_sha256": "76847d4eda6b5c41f884202c66b2044d2b70acde63c913c609ec091e44e75587",
+      "capability": "cut_line",
+      "seconds": 0.0008,
+      "action": "built",
+      "shared_capabilities": [
+        "common",
+        "dates",
+        "decision",
+        "fieldcheck",
+        "layout",
+        "perception",
+        "runner",
+        "text",
+        "units",
+        "views"
+      ]
+    },
+    "R024@3.0": {
+      "status": "built",
+      "sha256": "df55389ecaec1aea4ff3444d28c8c9aadbdbc8967101dde0319a95970bf51217",
+      "rule_text_sha256": "a5b299f771f9c19a0e5b76ab7ef0327b315bab2e03c1342278ddf860b4b207fe",
+      "capability": "mark_upper_half",
+      "seconds": 0.0008,
+      "action": "built",
+      "shared_capabilities": [
+        "common",
+        "dates",
+        "decision",
+        "fieldcheck",
+        "layout",
+        "perception",
+        "runner",
+        "text",
+        "units",
+        "views"
+      ]
+    },
+    "R025@3.0": {
+      "status": "built",
+      "sha256": "54181d5955e6bb7657f141930f2a536834c66d72602475ebfff6970ce9f7624b",
+      "rule_text_sha256": "1bcb9bf289788923816b51cc7d201a14cf0a1ee92013079d5b7781e0fd4076e0",
+      "capability": "hollow_circle",
+      "seconds": 0.0008,
+      "action": "built",
+      "shared_capabilities": [
+        "common",
+        "dates",
+        "decision",
+        "fieldcheck",
+        "layout",
+        "marks",
+        "perception",
+        "runner",
+        "text",
+        "units",
+        "views"
+      ]
+    },
+    "R026@3.0": {
+      "status": "built",
+      "sha256": "78f7e79645460b28a8ce7c052aad53294c3cc737da8912b9fa485c9f3c7a06b6",
+      "rule_text_sha256": "2a57d61744e2b0c9112712d32972d3c750bbcedbc1ee95a7ff33619cd2f54ed3",
+      "capability": "triangle_dot",
+      "seconds": 0.0008,
+      "action": "built",
+      "shared_capabilities": [
+        "common",
+        "dates",
+        "decision",
+        "fieldcheck",
+        "layout",
+        "marks",
+        "perception",
+        "runner",
+        "text",
+        "units",
+        "views"
+      ]
+    },
+    "R027@3.0": {
+      "status": "built",
+      "sha256": "bfc78dfcd19735827c979b27540d327c03f5382936b1ba524bf3722ad41d268e",
+      "rule_text_sha256": "210c00fd57f13ca99f5ff1cc682c5e0e942d0647e86022008679326fe7be2ad9",
+      "capability": "pair_order",
+      "seconds": 0.0008,
+      "action": "built",
+      "shared_capabilities": [
+        "common",
+        "dates",
+        "decision",
+        "fieldcheck",
+        "layout",
+        "marks",
+        "perception",
+        "runner",
+        "text",
+        "units",
+        "views"
+      ]
+    },
+    "R028@3.0": {
+      "status": "built",
+      "sha256": "2a7cf65c478217589407c6f33caec04b5a7cec32966471317427c10b3569a063",
+      "rule_text_sha256": "caa4c1d6221960fe3c1a5adb747de0285c9687cd5601abc2dce5a5e7f131c2de",
+      "capability": "color_dot",
+      "seconds": 0.0009,
+      "action": "built",
+      "shared_capabilities": [
+        "common",
+        "dates",
+        "decision",
+        "fieldcheck",
+        "layout",
+        "marks",
+        "perception",
+        "runner",
+        "text",
+        "units",
+        "views"
+      ]
+    },
+    "R029@3.0": {
+      "status": "built",
+      "sha256": "47cb4dadb8274b2acd6d91f3b4b282a8111f087cb32bf2b4636918fc52b96408",
+      "rule_text_sha256": "7de9a28d03df67e241f66c4d1188545faedd81e633de8d06b2cdbfd633e4b8dc",
+      "capability": "star_count",
+      "seconds": 0.0008,
+      "action": "built",
+      "shared_capabilities": [
+        "common",
+        "dates",
+        "decision",
+        "fieldcheck",
+        "layout",
+        "marks",
+        "perception",
+        "runner",
+        "text",
+        "units",
+        "views"
+      ]
+    },
+    "R030@3.0": {
+      "status": "built",
+      "sha256": "e5f8b2a5c94cb2044b76ba4c51468e89007ad7d919af8b5ee7d47644b2fbfe81",
+      "rule_text_sha256": "da1eaad199e1f955a6565b3988f17ed622f46f346f08e566a3c3c5718ce924b7",
+      "capability": "relative_height",
+      "seconds": 0.0008,
+      "action": "built",
+      "shared_capabilities": [
+        "common",
+        "dates",
+        "decision",
+        "fieldcheck",
+        "layout",
+        "perception",
+        "runner",
+        "text",
+        "units",
+        "views"
+      ]
+    },
+    "R031@3.0": {
+      "status": "built",
+      "sha256": "211fb1c9679ea202d0e5744a5bde6459eec24eb7804010bfc3c6936325dd8810",
+      "rule_text_sha256": "bdde9f5d8d67acdffdf6326176556694dc0085923ce5e04c3f447e16d46cdc1a",
+      "capability": "phrase_required",
+      "seconds": 0.0008,
+      "action": "built",
+      "shared_capabilities": [
+        "common",
+        "decision",
+        "perception",
+        "phrases",
+        "runner",
+        "text",
+        "views"
+      ]
+    },
+    "R032@3.0": {
+      "status": "built",
+      "sha256": "f00c818d91b091ab6765d434efe11a0b61afdc281bec21725af82f6647032931",
+      "rule_text_sha256": "2a9b5e9bd8348ad1cfd15fec0332f69814426c64ef15d08b93e64a8dd4fdfd03",
+      "capability": "phrase_conflict",
+      "seconds": 0.0008,
+      "action": "built",
+      "shared_capabilities": [
+        "common",
+        "decision",
+        "perception",
+        "phrases",
+        "runner",
+        "text",
+        "views"
+      ]
+    },
+    "R033@3.0": {
+      "status": "built",
+      "sha256": "ee47d7e361562ce08adf2920f5c452a52e6186d0f9fe2e23f5dab32249f6617c",
+      "rule_text_sha256": "28b5674c936d9041b30cf4402afdd453efc89cc89f77b1b806c518933297db19",
+      "capability": "steps_order",
+      "seconds": 0.0008,
+      "action": "built",
+      "shared_capabilities": [
+        "common",
+        "decision",
+        "perception",
+        "phrases",
+        "runner",
+        "text",
+        "views"
+      ]
+    },
+    "R034@3.0": {
+      "status": "built",
+      "sha256": "b5e995b983fc3c238c469e14c5af2f7f072f405e924b1304d807e1fdd70ad058",
+      "rule_text_sha256": "9b014993e212b2cb23c521ef55b1950e8b49bc1e6483a4a80884b641ae759f4a",
+      "capability": "paired_phrases",
+      "seconds": 0.0008,
+      "action": "built",
+      "shared_capabilities": [
+        "common",
+        "decision",
+        "perception",
+        "phrases",
+        "runner",
+        "text",
+        "views"
+      ]
+    },
+    "R035@3.0": {
+      "status": "built",
+      "sha256": "eb9c55a68f0b6ec185ebc6bed847b8c97d97ad6a09f09bfc79c078ac56572868",
+      "rule_text_sha256": "9fe865549a5b9fea1f6371873829aa9f7990e9389de7019dcfb56fee7cc6d692",
+      "capability": "language_sentences",
+      "seconds": 0.0008,
+      "action": "built",
+      "shared_capabilities": [
+        "common",
+        "decision",
+        "perception",
+        "phrases",
+        "runner",
+        "text",
+        "views"
+      ]
+    },
+    "R036@3.0": {
+      "status": "built",
+      "sha256": "132703fae3fb48ea80c69fad5d4fdb05278540b8e461a568f601e1fd61c5b3fb",
+      "rule_text_sha256": "65ce78a70bfd9f6dc9b28769bdd96cafbd84068bc023fbfa7bbee63889e14218",
+      "capability": "negation_phrase",
+      "seconds": 0.0008,
+      "action": "built",
+      "shared_capabilities": [
+        "common",
+        "decision",
+        "perception",
+        "phrases",
+        "runner",
+        "text",
+        "views"
+      ]
+    },
+    "R037@3.0": {
+      "status": "built",
+      "sha256": "417769a5a7ba4b79fdd6dd7cccf3f59bd5a520fe161ec845210809b1a3733a72",
+      "rule_text_sha256": "19913fa1abe3248110ca8e042c745fae0f9b92357f415f7628bdb90b22e334ee",
+      "capability": "quantity_equals",
+      "seconds": 0.0008,
+      "action": "built",
+      "shared_capabilities": [
+        "common",
+        "dates",
+        "decision",
+        "fieldcheck",
+        "perception",
+        "runner",
+        "text",
+        "units",
+        "views"
+      ]
+    },
+    "R038@3.0": {
+      "status": "built",
+      "sha256": "e6141f4c8e1436f5bc26c0472a535f3b355ea6a11c718a06b80e655d167bf6f3",
+      "rule_text_sha256": "f8c73691a7a3dc4ad6f79cea477167762a6d3dfd265828e7634a3b05fa17d0dc",
+      "capability": "ordered_pair",
+      "seconds": 0.0008,
+      "action": "built",
+      "shared_capabilities": [
+        "common",
+        "dates",
+        "decision",
+        "fieldcheck",
+        "perception",
+        "runner",
+        "text",
+        "units",
+        "views"
+      ]
+    },
+    "R039@3.0": {
+      "status": "built",
+      "sha256": "2385e06931dca0982e0dac5a7588c8c8c3b46a3c71654404686f8dbdd9d86519",
+      "rule_text_sha256": "391a92bb09acf7304b31d40f5c3ee3f33010bff9eb88f297514dce3dfafa0580",
+      "capability": "range_contains",
+      "seconds": 0.0008,
+      "action": "built",
+      "shared_capabilities": [
+        "common",
+        "dates",
+        "decision",
+        "fieldcheck",
+        "perception",
+        "runner",
+        "text",
+        "units",
+        "views"
+      ]
+    },
+    "R040@3.0": {
+      "status": "built",
+      "sha256": "871ef339c66ab87bc0718d61297472178ee93ec558bf014468a5bdad1490c28f",
+      "rule_text_sha256": "468a212da2094a027d22b3cfadc72afbf6a36ea2b2512ae3f9d2fd7dec8e43d8",
+      "capability": "percent_sum",
+      "seconds": 0.0009,
+      "action": "built",
+      "shared_capabilities": [
+        "common",
+        "dates",
+        "decision",
+        "fieldcheck",
+        "perception",
+        "runner",
+        "text",
+        "units",
+        "views"
+      ]
+    },
+    "R041@3.0": {
+      "status": "built",
+      "sha256": "c09787a2586242b2ef6314f2d1e051bebe1de95f8054da78b7140ca8e8fcea68",
+      "rule_text_sha256": "98358641eb78714be2dac7543f6dd2a653f523f38bd4c1cd0bbeb853acfe97d3",
+      "capability": "two_face_tolerance",
+      "seconds": 0.0009,
+      "action": "built",
+      "shared_capabilities": [
+        "common",
+        "dates",
+        "decision",
+        "fieldcheck",
+        "perception",
+        "runner",
+        "text",
+        "units",
+        "views"
+      ]
+    },
+    "R042@3.0": {
+      "status": "built",
+      "sha256": "554fb6d2d66db2321b315a2f0ce9dd25f97e0e0c5ba108c8c647e84d423a4f43",
+      "rule_text_sha256": "7cae492c0cb75ae31391bcab57d24fd6a0139617ce2b1bb8939078162399c66a",
+      "capability": "production_window",
+      "seconds": 0.0009,
+      "action": "built",
+      "shared_capabilities": [
+        "common",
+        "dates",
+        "decision",
+        "fieldcheck",
+        "perception",
+        "runner",
+        "text",
+        "units",
+        "views"
+      ]
+    },
+    "R043@3.0": {
+      "status": "built",
+      "sha256": "42789f14f36636dc391c10a2fa76bfe0bf7c95368763e62178fe6a998600684f",
+      "rule_text_sha256": "5d728f8f29ae7a6679ad95dcf0ab085ad045278336d480b6748a31388aea0e88",
+      "capability": "cert_first_page_field",
+      "seconds": 0.0008,
+      "action": "built",
+      "shared_capabilities": [
+        "common",
+        "dates",
+        "decision",
+        "fieldcheck",
+        "perception",
+        "runner",
+        "text",
+        "units",
+        "views"
+      ]
+    },
+    "R044@3.0": {
+      "status": "built",
+      "sha256": "14245b548925b983abefd986c200eefb7587eb0b129eb5f8cbdac4c5295dac36",
+      "rule_text_sha256": "744993b8d1d6cbd9713b7e9a84a9178d415aeb2a5ffd9a133007882d7beb9767",
+      "capability": "cert_validity",
+      "seconds": 0.0008,
+      "action": "built",
+      "shared_capabilities": [
+        "common",
+        "dates",
+        "decision",
+        "fieldcheck",
+        "perception",
+        "runner",
+        "text",
+        "units",
+        "views"
+      ]
+    },
+    "R045@3.0": {
+      "status": "built",
+      "sha256": "a730195845ffd1f918129aa9793011e2ee574472df2dff3329f7154fc765819f",
+      "rule_text_sha256": "e70aee7c40be5ac4bcb97e8d95725e2ed109ff504b1904bcc735b1802d177bbc",
+      "capability": "coverage_list",
+      "seconds": 0.0008,
+      "action": "built",
+      "shared_capabilities": [
+        "common",
+        "dates",
+        "decision",
+        "fieldcheck",
+        "perception",
+        "runner",
+        "text",
+        "units",
+        "views"
+      ]
+    },
+    "R046@3.0": {
+      "status": "built",
+      "sha256": "b0e4e4851d6787b2ec623eab370bef1fefaf123ac733c377451528fa47273aee",
+      "rule_text_sha256": "06ddfc1e6a803d2e447f1e7e4b6410cd483279d7dbf072576bd5969819d2b8cc",
+      "capability": "cert_void",
+      "seconds": 0.0008,
+      "action": "built",
+      "shared_capabilities": [
+        "common",
+        "dates",
+        "decision",
+        "fieldcheck",
+        "perception",
+        "runner",
+        "text",
+        "units",
+        "views"
+      ]
+    },
+    "R047@3.0": {
+      "status": "built",
+      "sha256": "521e4d930d952e2101f9709ca83c2b7aa5956afc53d23ce206d1bcc29316ee3f",
+      "rule_text_sha256": "c76aad15fb8ab87595c521e0e572c5d2709918ec6e48e3324ce640b6ac82f949",
+      "capability": "doc_version",
+      "seconds": 0.0008,
+      "action": "built",
+      "shared_capabilities": [
+        "common",
+        "dates",
+        "decision",
+        "fieldcheck",
+        "perception",
+        "runner",
+        "text",
+        "units",
+        "views"
+      ]
+    },
+    "R048@3.0": {
+      "status": "built",
+      "sha256": "26c185e24663cace6fbb228cb40f9deb0716e153b4657b3c00bb4704074250b7",
+      "rule_text_sha256": "e256d8ad10659ca1770f0c678fe2233f5a50a1bfe3e04690dd33f1b9573169cf",
+      "capability": "withdrawal_boundary",
+      "seconds": 0.0008,
+      "action": "built",
+      "shared_capabilities": [
+        "common",
+        "dates",
+        "decision",
+        "fieldcheck",
+        "perception",
+        "runner",
+        "text",
+        "units",
+        "views"
+      ]
+    },
+    "R049@3.0": {
+      "status": "built",
+      "sha256": "de18f2173cdc2dc2192c00c710f3ee74095a2d8b8ba517612dc086bef7ee8849",
+      "rule_text_sha256": "04585d3cb681c8fb1487c5e83ee25fbf7ef92da6b76bc219143f49ad725d5317",
+      "capability": "cross_code_three_way",
+      "seconds": 0.0008,
+      "action": "built",
+      "shared_capabilities": [
+        "common",
+        "dates",
+        "decision",
+        "fieldcheck",
+        "perception",
+        "runner",
+        "text",
+        "units",
+        "views"
+      ]
+    },
+    "R050@3.0": {
+      "status": "built",
+      "sha256": "92428383d27f71b4fe688e3b66bbf7805a547d15ce9fbef930cc005897d39ca5",
+      "rule_text_sha256": "d1abe0f8a1dad48b69a97161d8e7f93fcac1649ab4dda0e075e21b872e888188",
+      "capability": "component_mapping",
+      "seconds": 0.0008,
+      "action": "built",
+      "shared_capabilities": [
+        "common",
+        "dates",
+        "decision",
+        "fieldcheck",
+        "perception",
+        "runner",
+        "text",
+        "units",
+        "views"
+      ]
+    },
+    "R051@3.0": {
+      "status": "built",
+      "sha256": "0f43cc8aaac2f1cb8409a5bf1b1baf0ffb9e7b1878e3ddfa2bea3a7eb788e004",
+      "rule_text_sha256": "788bc5b925c77b8100cae314729493bc643de9faebb657c63b27912d7ef962b2",
+      "capability": "batch_in_range",
+      "seconds": 0.0009,
+      "action": "built",
+      "shared_capabilities": [
+        "common",
+        "dates",
+        "decision",
+        "fieldcheck",
+        "perception",
+        "runner",
+        "text",
+        "units",
+        "views"
+      ]
+    },
+    "R052@3.0": {
+      "status": "built",
+      "sha256": "91244f7bb260ca8ce3c1a2c73dcb5eb79617948f2dc0c9d38ba0080c7b89058d",
+      "rule_text_sha256": "28ec83c2ade3b9f12ffbfe6938691102de54d27d1a1dd1333cf2c5f6a509f97a",
+      "capability": "spec_by_model",
+      "seconds": 0.0009,
+      "action": "built",
+      "shared_capabilities": [
+        "common",
+        "dates",
+        "decision",
+        "fieldcheck",
+        "perception",
+        "runner",
+        "text",
+        "units",
+        "views"
+      ]
+    },
+    "R053@3.0": {
+      "status": "built",
+      "sha256": "ecb26f762ed6e351aabe22ddb450ee6c675aea120a5adf889caaa6c9112c01d9",
+      "rule_text_sha256": "aa5ff426363f663b8a2acda976dbc5d87a577459d3a622c9854645343ae336cd",
+      "capability": "anchor_match",
+      "seconds": 0.0009,
+      "action": "built",
+      "shared_capabilities": [
+        "common",
+        "dates",
+        "decision",
+        "fieldcheck",
+        "perception",
+        "runner",
+        "text",
+        "units",
+        "views"
+      ]
+    },
+    "R054@3.0": {
+      "status": "built",
+      "sha256": "ecc33c99eb95c2c1c3e78aa54033a3086e6a70a588b5f2e1fe26cdfaa7c45455",
+      "rule_text_sha256": "17696a7558c003a11aa80f911b9264fd3240fea6e8de5545a89c3381f3dd6814",
+      "capability": "same_code_party_conflict",
+      "seconds": 0.0008,
+      "action": "built",
+      "shared_capabilities": [
+        "common",
+        "dates",
+        "decision",
+        "fieldcheck",
+        "perception",
+        "runner",
+        "text",
+        "units",
+        "views"
+      ]
+    },
+    "R055@3.0": {
+      "status": "built",
+      "sha256": "19b7684f0cf063beed45a838375aa78b8a9dc08d27d72ac8a9dd813fa3ff74d9",
+      "rule_text_sha256": "c3d8a48b2137ba236ef9d059f0fbb2a52f831e4de50cf873adc57b5016895445",
+      "capability": "phrase_required",
+      "seconds": 0.0008,
+      "action": "built",
+      "shared_capabilities": [
+        "common",
+        "decision",
+        "perception",
+        "phrases",
+        "runner",
+        "text",
+        "views"
+      ]
+    },
+    "R056@3.0": {
+      "status": "built",
+      "sha256": "2aeb27d2953303e5e49ecd6df854ccd49cca77a1954552622306be707abc3130",
+      "rule_text_sha256": "b0e15766687177cfac024aafc864fd328b88ef3f15543f1818550a1a4ffcb880",
+      "capability": "phrase_required",
+      "seconds": 0.0008,
+      "action": "built",
+      "shared_capabilities": [
+        "common",
+        "decision",
+        "perception",
+        "phrases",
+        "runner",
+        "text",
+        "views"
+      ]
+    },
+    "R057@3.0": {
+      "status": "built",
+      "sha256": "b79ee5af7c6200b0525fda584bc2e897c8c22284845588d82f572edbf05154ee",
+      "rule_text_sha256": "5e79cca0b1ad7104733a822148cf7e323934b79c1a331e1816ff4e2593394954",
+      "capability": "either_carrier",
+      "seconds": 0.0009,
+      "action": "built",
+      "shared_capabilities": [
+        "common",
+        "dates",
+        "decision",
+        "fieldcheck",
+        "layout",
+        "perception",
+        "runner",
+        "text",
+        "units",
+        "views"
+      ]
+    },
+    "R058@3.0": {
+      "status": "built",
+      "sha256": "0fb584229e2bfbed48c0379ba4e7f632e72db77eb1db69642ac462a8c40c484a",
+      "rule_text_sha256": "1410ff8170a55f31d0b15e6d375ac3b5446c56387063381aa6c8a9c8d62fc2db",
+      "capability": "prefix_by_date",
+      "seconds": 0.0008,
+      "action": "built",
+      "shared_capabilities": [
+        "common",
+        "dates",
+        "decision",
+        "fieldcheck",
+        "perception",
+        "runner",
+        "text",
+        "units",
+        "views"
+      ]
+    },
+    "R059@3.0": {
+      "status": "built",
+      "sha256": "c60cbeaec91cdee99bfa191dfe9bd69480645f5e38cb4aa99eeb05223198a3df",
+      "rule_text_sha256": "7ff90bc5f2236fe5e6a366aacba456a6d97464338a33423fd7abd99f5c40ec4c",
+      "capability": "clause_conflict",
+      "seconds": 0.0008,
+      "action": "built",
+      "shared_capabilities": [
+        "common",
+        "dates",
+        "decision",
+        "fieldcheck",
+        "layout",
+        "marks",
+        "perception",
+        "runner",
+        "text",
+        "units",
+        "views"
+      ]
+    },
+    "R060@3.0": {
+      "status": "built",
+      "sha256": "7d8125128690e908e6c5322a3c5c9e0352b229d5c3abd111b98815fa70a839d1",
+      "rule_text_sha256": "ef55293ccc4445bd4efc3058b14a19288c8b89a0466d06955aaa9a311ab7c22f",
+      "capability": "undefined_threshold",
+      "seconds": 0.0008,
+      "action": "built",
+      "shared_capabilities": [
+        "common",
+        "dates",
+        "decision",
+        "fieldcheck",
+        "layout",
+        "perception",
+        "runner",
+        "text",
+        "units",
+        "views"
+      ]
+    }
+  },
+  "runs": 1
+}

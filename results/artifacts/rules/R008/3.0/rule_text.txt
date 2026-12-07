@@ -1,0 +1,1 @@
+套装外包装列出的组件型号集合须等于 declared_component_models，重复出现不增加覆盖。缺少或多出任何型号判为 reject；列表不完整可见时判为 ambiguous。

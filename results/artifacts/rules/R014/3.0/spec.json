@@ -1,0 +1,73 @@
+{
+  "capability": "field_format",
+  "capability_module": "engine/capabilities/fieldcheck.py",
+  "clarifications": [],
+  "decision_order": [
+    "applicability",
+    "rule_specific_conflict_or_exception",
+    "proven_violation",
+    "decisive_unknown",
+    "all_satisfied"
+  ],
+  "dependencies": [
+    {
+      "path": "engine/capabilities/__init__.py",
+      "sha256": "5d02b792ab711a14ea986f005e41b748167f4b5c649e9d7db8db4b5034b4f5de"
+    },
+    {
+      "path": "engine/capabilities/common.py",
+      "sha256": "0d2aa64bdca3a97108076a36d41c473b07051179f4ffa4d0467b283eed7826cd"
+    },
+    {
+      "path": "engine/capabilities/fieldcheck.py",
+      "sha256": "e3745b7b69bd533cc51604e375c6406c4b70beb7677c3096740dfc2ffa77849e"
+    },
+    {
+      "path": "engine/dates.py",
+      "sha256": "1743a4d9d513c2d72f840d05850a4a79c6e5a1654e0b7fce28d1fcfb34037556"
+    },
+    {
+      "path": "engine/decision.py",
+      "sha256": "2e1733d7190a90d4a105f7496f6868ab608e6d2ffdee6ee64ce528f7e15eb426"
+    },
+    {
+      "path": "engine/perception.py",
+      "sha256": "e000f51edeef53d11a7d5df333efc1e8f1c54007205d6010d6ec9c3ecf095d7f"
+    },
+    {
+      "path": "engine/runner.py",
+      "sha256": "0ac114316dd5e15205427573d3130bb361ddbd5149388128729e9545dee4d244"
+    },
+    {
+      "path": "engine/text.py",
+      "sha256": "e38a50ad93b0b4d2b0782241723689f04b671daf1712226cea14a95cf487ba9a"
+    },
+    {
+      "path": "engine/units.py",
+      "sha256": "09d5ac21cb84a081ddf1bc0eaa3190f0db8093819577d4b8e9fb0f723254d5d0"
+    },
+    {
+      "path": "engine/views.py",
+      "sha256": "fdfbcf0434b473c60abcf38f7ca1b4357e097cc58ecc77e8b3c57af91e2dd1a7"
+    }
+  ],
+  "family": "F03",
+  "general_policy_version": "3.0",
+  "model_config": {
+    "llm": null,
+    "ocr": "rapidocr",
+    "ocr_models": "PP-OCR ONNX (rapidocr default det/cls/rec)",
+    "ocr_version": "unknown",
+    "opencv": "5.1.0",
+    "perception_version": "perception-1.0"
+  },
+  "params": {
+    "field": "批次号",
+    "format": "date_serial"
+  },
+  "rule_id": "R014",
+  "rule_text_excerpt": "包装“批次号”须为真实公历日期 YYYYMMDD、一个半角连字符、3 位数字流水号。非法日期或字段结构错误判为 reject。",
+  "rule_text_sha256": "7ec380b6471a3a7cf80092b34f44f94c1bb2c6fef86753e03f71436043d9307c",
+  "rule_version": "3.0",
+  "title": "批次日期与流水号格式"
+}

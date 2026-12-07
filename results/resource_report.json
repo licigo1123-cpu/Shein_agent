@@ -1,0 +1,31 @@
+{
+  "protocol_version": "1.3.1",
+  "cost_units": null,
+  "cost_note": "未调用任何付费 API；未知值保持 null，不按 0 补齐",
+  "model_and_tool_config": {
+    "ocr": "rapidocr",
+    "ocr_version": "unknown",
+    "ocr_models": "PP-OCR ONNX (rapidocr default det/cls/rec)",
+    "opencv": "5.1.0",
+    "perception_version": "perception-1.0",
+    "llm": null
+  },
+  "hardware": {
+    "machine": "arm64",
+    "system": "Darwin",
+    "python": "3.11.16",
+    "gpu": null
+  },
+  "wall_seconds": {
+    "build_62_rules": 0.37,
+    "infer_64_units": 59.94,
+    "annotate_3_targets": 0.3
+  },
+  "infer_stats": {
+    "units": 64,
+    "resumed": 0,
+    "computed": 64,
+    "errors": 0
+  },
+  "perception_cache": "按材料字节 sha256 + 感知版本缓存；NOCACHE=1 重新 OCR 可得冷启动耗时"
+}

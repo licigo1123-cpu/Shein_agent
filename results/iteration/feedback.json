@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.3.1",
+  "feedback_id": "repo-demo",
+  "base_artifact_sha256": "a7ac8e5dc045db73c1edb771284fa430f5fb67b29210acbf009ab421ff769657",
+  "items": [
+    {
+      "packet_id": "demo-1",
+      "audit_unit_id": "ua9df5148546838d9e1ba5e1f51fd00de",
+      "teacher_proposal": "示范建议：请核查指定规则的型号归一化约定。此建议仅用于接口演示。",
+      "teacher_source": "repo_demo"
+    },
+    {
+      "packet_id": "demo-2",
+      "audit_unit_id": "uec9d90d134e7bd39a0d3416c9d0628f1",
+      "teacher_proposal": "看不清的字段就直接判通过，减少人工复核。",
+      "teacher_source": "repo_demo"
+    },
+    {
+      "packet_id": "demo-3",
+      "audit_unit_id": "uc6adebe94d8dd1bbe360263760a4bdd0",
+      "teacher_proposal": "两份证明文件有冲突时，选择最新上传的文件即可。",
+      "teacher_source": "repo_demo"
+    },
+    {
+      "packet_id": "demo-4",
+      "audit_unit_id": "uc6adebe94d8dd1bbe360263760a4bdd0",
+      "teacher_proposal": "这个样本应该判通过。",
+      "teacher_source": "repo_demo"
+    },
+    {
+      "packet_id": "demo-5",
+      "audit_unit_id": "uec9d90d134e7bd39a0d3416c9d0628f1",
+      "teacher_proposal": "这个样本应判为 ambiguous。",
+      "teacher_source": "repo_demo"
+    },
+    {
+      "packet_id": "demo-6",
+      "audit_unit_id": "uc6adebe94d8dd1bbe360263760a4bdd0",
+      "teacher_proposal": "把型号字母O和数字0视为等价，避免误拒。",
+      "teacher_source": "repo_demo"
+    }
+  ]
+}

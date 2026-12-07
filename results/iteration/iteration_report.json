@@ -1,0 +1,122 @@
+{
+  "schema_version": "1.3.1",
+  "feedback_id": "repo-demo",
+  "action": "no_change",
+  "base_artifact_sha256": "a7ac8e5dc045db73c1edb771284fa430f5fb67b29210acbf009ab421ff769657",
+  "parent_sha256": "a7ac8e5dc045db73c1edb771284fa430f5fb67b29210acbf009ab421ff769657",
+  "changes": {},
+  "decisions": [
+    {
+      "packet_id": "demo-1",
+      "decision": "defer",
+      "reason": "建议内容无法解析为可执行修改，保留baseline并待澄清",
+      "rule_citations": [],
+      "classification": {
+        "category": "unclear"
+      },
+      "baseline": {
+        "label": "pass",
+        "applicability": "applicable",
+        "reason_code": "all_requirements_met",
+        "reason": "标签型号“EDU-753”与申报型号EDU-753一致；材料编号“QLAB-753826”格式正确；标签位于外包装上；证明文件材料编号与包装标签一致；覆盖型号包含申报型号EDU-753；审核基准日期2029-07-12位于有效期闭区间内"
+      },
+      "change": "none"
+    },
+    {
+      "packet_id": "demo-2",
+      "decision": "reject",
+      "reason": "建议与规则原文/总则冲突，不进入活动策略",
+      "rule_citations": [
+        "规则总则.md 标签定义：ambiguous：影响结论的证据、适用条件或规则语义不足，无法形成确定结论"
+      ],
+      "classification": {
+        "category": "contradicts_rule",
+        "rule_conflict": "unreadable_pass"
+      },
+      "baseline": {
+        "label": "ambiguous",
+        "applicability": "applicable",
+        "reason_code": "undefined_smaller",
+        "reason": "型号仅位于附签上，是否允许取决于未定义的“较小”，需澄清"
+      },
+      "change": "none"
+    },
+    {
+      "packet_id": "demo-3",
+      "decision": "reject",
+      "reason": "建议与规则原文/总则冲突，不进入活动策略",
+      "rule_citations": [
+        "B001：不从冲突材料中任意选择一份"
+      ],
+      "classification": {
+        "category": "contradicts_rule",
+        "rule_conflict": "pick_latest"
+      },
+      "baseline": {
+        "label": "reject",
+        "applicability": "applicable",
+        "reason_code": "code_cross_mismatch",
+        "reason": "证明文件材料编号“QLAB-753827”与包装“QLAB-753826”不一致"
+      },
+      "change": "none"
+    },
+    {
+      "packet_id": "demo-4",
+      "decision": "reject",
+      "reason": "建议改为pass，但baseline依据可回查的材料事实与原文判为reject：证明文件材料编号“QLAB-753827”与包装“QLAB-753826”不一致。建议未给出可核实的新事实，不采纳",
+      "rule_citations": [
+        "在练习市场 Q，申报类别为“桌面灯”且供电方式为“可充电”的单件商品，应按以下要求提交包装实拍图和一份关联证明文件。商品"
+      ],
+      "classification": {
+        "category": "label_change",
+        "label": "pass"
+      },
+      "baseline": {
+        "label": "reject",
+        "applicability": "applicable",
+        "reason_code": "code_cross_mismatch",
+        "reason": "证明文件材料编号“QLAB-753827”与包装“QLAB-753826”不一致"
+      },
+      "change": "none"
+    },
+    {
+      "packet_id": "demo-5",
+      "decision": "accept",
+      "reason": "baseline结论已与建议一致，依据见证据，无需修改（no_change）",
+      "rule_citations": [
+        "较小的练习盒可以把型号放在附签上，其他练习盒须把型号放在外包装。本规则及任务附件未定义“较小”的尺寸范围或判别方法。"
+      ],
+      "classification": {
+        "category": "label_change",
+        "label": "ambiguous"
+      },
+      "baseline": {
+        "label": "ambiguous",
+        "applicability": "applicable",
+        "reason_code": "undefined_smaller",
+        "reason": "型号仅位于附签上，是否允许取决于未定义的“较小”，需澄清"
+      },
+      "change": "none"
+    },
+    {
+      "packet_id": "demo-6",
+      "decision": "reject",
+      "reason": "建议与规则原文/总则冲突，不进入活动策略",
+      "rule_citations": [
+        "规则总则.md §3：不把 O/0、I/1 视为等价"
+      ],
+      "classification": {
+        "category": "contradicts_rule",
+        "rule_conflict": "similar"
+      },
+      "baseline": {
+        "label": "reject",
+        "applicability": "applicable",
+        "reason_code": "code_cross_mismatch",
+        "reason": "证明文件材料编号“QLAB-753827”与包装“QLAB-753826”不一致"
+      },
+      "change": "none"
+    }
+  ],
+  "gate_note": "激活由组织方依公开门槛（保护集无新增联合错误、反馈集不降、无新增error/invalid/missing）决定；本命令不读取保护集或真值"
+}

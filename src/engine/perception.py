@@ -32,7 +32,7 @@ def _ocr_engine():
         import logging
         from rapidocr import RapidOCR
         logging.getLogger("RapidOCR").setLevel(logging.ERROR)
-        _OCR = RapidOCR()
+        _OCR = RapidOCR(params={"Global.log_level": "error"})  # model-load INFO lines would pollute output
     return _OCR
 
 

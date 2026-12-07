@@ -1,0 +1,27 @@
+{
+  "agent_version": "1.0.0",
+  "protocol_version": "1.3.1",
+  "artifact_label": "sa1",
+  "rules_input_sha256": "6f0f6e59de8d7aee9faf8e2c8e849098eb4d95042a0f5722b674990c8d9dd849",
+  "config_sha256": "9c1b14aacb35206ebf39156944bf67d74c29d4c9b5ae7ca1b7f83b611004e980",
+  "model_and_tool_config": {
+    "ocr": "rapidocr",
+    "ocr_version": "unknown",
+    "ocr_models": "PP-OCR ONNX (rapidocr default det/cls/rec)",
+    "opencv": "5.1.0",
+    "perception_version": "perception-1.0",
+    "llm": null
+  },
+  "engine_sha256": "b68520376153a7f1012523e1c8d9db4d770e5a076bc708b4ece2652e3d3b4e3a",
+  "nondeterministic_fields": [
+    "build_state.json:seconds/runs",
+    "ledger*.csv:build_seconds",
+    "build_log.json"
+  ],
+  "counts": {
+    "input_valid": 62,
+    "input_errors": 0,
+    "built": 62,
+    "error": 0
+  }
+}

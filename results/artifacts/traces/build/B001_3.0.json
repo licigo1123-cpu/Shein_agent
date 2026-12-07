@@ -1,0 +1,21 @@
+{
+  "rule": "B001@3.0",
+  "steps": [
+    {
+      "step": "validate_record",
+      "ok": true
+    },
+    {
+      "step": "extract_params_and_quotes",
+      "ok": true,
+      "capability": "package_cert_composite"
+    },
+    {
+      "step": "seal",
+      "ok": true,
+      "sha256": "74d1dcce99fcb9b38793b44dddcea61d2688eb664ac77c54e4081cb0e5ea2b88",
+      "action": "built",
+      "previous_sha256": null
+    }
+  ]
+}

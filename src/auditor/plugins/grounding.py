@@ -59,7 +59,7 @@ def _ocr():
         import logging
         from rapidocr import RapidOCR
         logging.getLogger("RapidOCR").setLevel(logging.ERROR)
-        _OCR = RapidOCR()
+        _OCR = RapidOCR(params={"Global.log_level": "error"})  # model-load INFO lines would pollute output
     return _OCR
 
 
@@ -88,7 +88,8 @@ def content_check(e, task, input_dir):
     fact = e["fact"]
     textual = bool(re.search(r"[:：]", fact)) or bool(re.fullmatch(r"[\w\-\s\.%/:：→]+", _sq(fact))) and len(_sq(fact)) >= 3
     descriptive = bool(re.search(r"遮挡|不可读|未见|缺少|边界|连接|附签|标签|三角|圆|点|标志|整页|矩阵|单元|作废|实拍|区域", fact))
-    if descriptive and not re.search(r"[:：]\S", fact):
+    graphic = fact.startswith("矩阵单元")  # the cell content is a dot / hatching, not text
+    if graphic or (descriptive and not re.search(r"[:：]\S", fact)):
         ink = float((crop.min(axis=2) < 200).mean())
         return ("not_text_checkable", f"ink={ink:.3f}")
     if not textual:

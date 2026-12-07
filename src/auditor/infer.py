@@ -146,7 +146,7 @@ def run_infer(input_path, build_dir, out_path, resume=True, use_cache=True, prog
         if progress:
             progress(idx + 1, len(rows), rec)
     write_jsonl(out_path, results)
-    run_meta = {"input": str(Path(input_path).name), "build_dir": str(arts.dir), "engine_sha256": arts.engine_sha,
+    run_meta = {"input": str(Path(input_path).name), "build_dir": str(build_dir), "engine_sha256": arts.engine_sha,
                 "records": len(results), "input_parse_errors": parse_errors, "stats": stats,
                 "wall_ms_monotonic": (time.monotonic() - t_all) * 1000, "cost_units": None,
                 "cost_note": "本地OCR/CV推理，无外部计费调用；费用未知记为null而非0"}

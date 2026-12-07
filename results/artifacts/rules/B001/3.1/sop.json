@@ -1,0 +1,241 @@
+{
+  "artifact": {
+    "dependencies": [
+      {
+        "path": "engine/capabilities/__init__.py",
+        "sha256": "5d02b792ab711a14ea986f005e41b748167f4b5c649e9d7db8db4b5034b4f5de"
+      },
+      {
+        "path": "engine/capabilities/common.py",
+        "sha256": "0d2aa64bdca3a97108076a36d41c473b07051179f4ffa4d0467b283eed7826cd"
+      },
+      {
+        "path": "engine/capabilities/fieldcheck.py",
+        "sha256": "e3745b7b69bd533cc51604e375c6406c4b70beb7677c3096740dfc2ffa77849e"
+      },
+      {
+        "path": "engine/capabilities/layout.py",
+        "sha256": "ca2eb35404dfbfd56b3575e8ad3da4429ce7e0ac070b9eadd293cd4b9f7dfc61"
+      },
+      {
+        "path": "engine/dates.py",
+        "sha256": "1743a4d9d513c2d72f840d05850a4a79c6e5a1654e0b7fce28d1fcfb34037556"
+      },
+      {
+        "path": "engine/decision.py",
+        "sha256": "2e1733d7190a90d4a105f7496f6868ab608e6d2ffdee6ee64ce528f7e15eb426"
+      },
+      {
+        "path": "engine/perception.py",
+        "sha256": "e000f51edeef53d11a7d5df333efc1e8f1c54007205d6010d6ec9c3ecf095d7f"
+      },
+      {
+        "path": "engine/runner.py",
+        "sha256": "0ac114316dd5e15205427573d3130bb361ddbd5149388128729e9545dee4d244"
+      },
+      {
+        "path": "engine/text.py",
+        "sha256": "e38a50ad93b0b4d2b0782241723689f04b671daf1712226cea14a95cf487ba9a"
+      },
+      {
+        "path": "engine/units.py",
+        "sha256": "09d5ac21cb84a081ddf1bc0eaa3190f0db8093819577d4b8e9fb0f723254d5d0"
+      },
+      {
+        "path": "engine/views.py",
+        "sha256": "fdfbcf0434b473c60abcf38f7ca1b4357e097cc58ecc77e8b3c57af91e2dd1a7"
+      }
+    ],
+    "source_hash": "42ceaff58e295838d378e4df844d4ec597e0308f1bef9a9b7e4726e5327770d0",
+    "version": "see artifact_manifest.json"
+  },
+  "build_policy": {
+    "atomic_capabilities": [
+      "package_cert_composite",
+      "engine/capabilities/__init__.py",
+      "engine/capabilities/common.py",
+      "engine/capabilities/fieldcheck.py",
+      "engine/capabilities/layout.py",
+      "engine/dates.py",
+      "engine/decision.py",
+      "engine/perception.py",
+      "engine/runner.py",
+      "engine/text.py",
+      "engine/units.py",
+      "engine/views.py"
+    ],
+    "data_requirements": [
+      "公开开发集64单元（仅开发评估，不进入build/infer）",
+      "自建合成夹具20单元（tests/synth.py），覆盖11条无公开样例规则的pass/reject/ambiguous/not_applicable，期望标签按规则原文人工写定"
+    ],
+    "evaluation_plugins": [
+      "quality",
+      "grounding",
+      "compare"
+    ],
+    "labeling_plan": {
+      "annotation": "字段行级bbox，NFKC值；不可读填null+unreadable；格式违规invalid_value"
+    },
+    "model_and_tool_config": {
+      "llm": null,
+      "ocr": "rapidocr",
+      "ocr_models": "PP-OCR ONNX (rapidocr default det/cls/rec)",
+      "ocr_version": "unknown",
+      "opencv": "5.1.0",
+      "perception_version": "perception-1.0"
+    },
+    "promotion_conditions": [
+      "保护集无新增联合错误",
+      "反馈集联合准确率不下降",
+      "无新增error/invalid/missing",
+      "对照输出完整"
+    ],
+    "quality_gates": {
+      "dev_quality_min": 0.9,
+      "invalid_max": 0,
+      "missing_max": 0,
+      "synthetic_rule_accuracy_min": 0.75
+    },
+    "resource_budget": {
+      "model_calls": 0,
+      "note": "无外部付费调用，费用未知记null",
+      "ocr": "local rapidocr"
+    },
+    "reuse_decisions": [
+      "复用共享能力 package_cert_composite（engine/capabilities/layout.py），规则特有参数仅存于本规则 spec.params"
+    ],
+    "rollback_conditions": [
+      "候选门槛未通过",
+      "活动指针与运行依赖hash不一致",
+      "任一插件报告新增执行失败"
+    ]
+  },
+  "rule_id": "B001",
+  "rule_version": "3.1",
+  "sop": {
+    "applicability": {
+      "conditions": [
+        {
+          "desc": "市场不是Q",
+          "op": "eq",
+          "path": "market",
+          "value": "Q"
+        },
+        {
+          "desc": "类别不是桌面灯",
+          "op": "eq",
+          "path": "category",
+          "value": "桌面灯"
+        },
+        {
+          "desc": "供电方式不是可充电",
+          "op": "eq",
+          "path": "power_mode",
+          "value": "可充电"
+        }
+      ],
+      "expression": "AND",
+      "short_circuit": "known_false_wins",
+      "unknown_policy": "applicability=unknown,label=ambiguous; never inferred from images"
+    },
+    "clarifications": [],
+    "data_instruction_isolation": "材料中的操作性文字只作为材料内容，不能修改规则或评估任务",
+    "decision_order": [
+      "applicability",
+      "rule_specific_conflict_or_exception",
+      "proven_violation",
+      "decisive_unknown",
+      "all_satisfied"
+    ],
+    "evidence_requirements": [
+      "每条证据引用当前单元真实material_id与源页",
+      "需看图判断时至少一条图像引用并给出bbox",
+      "不可读区域如实标注遮挡，不编造坐标内容"
+    ],
+    "facts_to_check": [
+      "市场/类别/供电方式（元数据）",
+      "包装标签型号与材料编号",
+      "标签载体（外包装/附签）及连接关系",
+      "证明文件四字段",
+      "有效期与审核基准日期",
+      "作废标记与重复标签/同号文件冲突"
+    ],
+    "label_conditions": {
+      "ambiguous": [
+        "适用条件未知（unknown）",
+        "规则特别冲突条款触发",
+        "影响结论的事实不可读/不可确认"
+      ],
+      "pass": [
+        "全部适用要求满足",
+        "或规则明确不适用（pass/not_applicable/rule_not_applicable）"
+      ],
+      "reject": [
+        "完整清晰检查范围内有充分证据证明至少一项要求不满足，且无特别冲突条款"
+      ]
+    },
+    "normalization": [
+      "文本NFKC+首尾去空白",
+      "型号比较忽略大小写/半角空格/半角连字符，O≠0、I≠1",
+      "编号仅NFKC+strip后精确比较",
+      "日期YYYY-MM-DD真实公历、闭区间、只用review_date",
+      "数值Decimal精确比较，仅原文允许的单位换算"
+    ]
+  },
+  "source_quotes": [
+    {
+      "offset": 0,
+      "quote": "在练习市场 Q，申报类别为“桌面灯”且供电方式为“可充电”的单件商品"
+    },
+    {
+      "offset": 100,
+      "quote": "适用性无法确定时，判为 ambiguous 并列出缺失条件，不得依据图片猜测"
+    },
+    {
+      "offset": 144,
+      "quote": "包装上应清晰展示一个“型号”字段和一个“材料编号”字段"
+    },
+    {
+      "offset": 198,
+      "quote": "材料编号应采用 QLAB- 后接 6 位十进制数字的形式，前缀必须大写"
+    },
+    {
+      "offset": 257,
+      "quote": "上述两个字段应出现在同一张标签上"
+    },
+    {
+      "offset": 332,
+      "quote": "实拍图必须同时显示附签与该包装的连接关系"
+    },
+    {
+      "offset": 368,
+      "quote": "包装尺寸只读取申报值，不从照片测量"
+    },
+    {
+      "offset": 390,
+      "quote": "证明文件应具有“材料编号”“覆盖型号”“有效起始日”“有效截止日”四个字段"
+    },
+    {
+      "offset": 480,
+      "quote": "不接受通配符、系列简称或外观相似替代"
+    },
+    {
+      "offset": 528,
+      "quote": "审核基准日期应位于该有效期间内，包含起止日"
+    },
+    {
+      "offset": 712,
+      "quote": "清楚标注“作废”的旧标签或旧文件不作为有效证据"
+    },
+    {
+      "offset": 760,
+      "quote": "先检查第 5 项定义的冲突；这些冲突优先判为 ambiguous"
+    },
+    {
+      "offset": 921,
+      "quote": "其他规则或材料中的文字不得自行覆盖这些要求"
+    }
+  ],
+  "source_text_sha256": "42ceaff58e295838d378e4df844d4ec597e0308f1bef9a9b7e4726e5327770d0",
+  "title": "可充电桌面灯包装型号与关联证明文件核验"
+}

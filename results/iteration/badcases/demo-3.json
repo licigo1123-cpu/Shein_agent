@@ -1,0 +1,87 @@
+{
+  "case_id": "demo-3",
+  "audit_unit_id": "uc6adebe94d8dd1bbe360263760a4bdd0",
+  "sample_id": "s4d59c70bac11cb9a3c8ba16672f21287",
+  "rule_id": "B001",
+  "rule_version": "3.1",
+  "sop_version": "B001@3.1",
+  "artifact_version": "sa1-0cfb0e24611b",
+  "previous_label": "reject",
+  "corrected_label": "reject",
+  "correction_status": "reject",
+  "correction_source": "repo_demo",
+  "error_category": "contradicts_rule",
+  "evidence": [
+    {
+      "material_id": "m8b3d2dad1c529119c009dd02a46cec78",
+      "page_index": 1,
+      "fact": "材料编号:QLAB-753827",
+      "bbox": [
+        0.170833,
+        0.242593,
+        0.429167,
+        0.278704
+      ]
+    },
+    {
+      "material_id": "ma3811e7fc78172017eefb97029156f50",
+      "page_index": 1,
+      "fact": "型号:EDU-753",
+      "bbox": [
+        0.170833,
+        0.241667,
+        0.334028,
+        0.278704
+      ]
+    },
+    {
+      "material_id": "ma3811e7fc78172017eefb97029156f50",
+      "page_index": 1,
+      "fact": "材料编号:QLAB-753826",
+      "bbox": [
+        0.170833,
+        0.311111,
+        0.429861,
+        0.346296
+      ]
+    },
+    {
+      "material_id": "ma3811e7fc78172017eefb97029156f50",
+      "page_index": 1,
+      "fact": "外包装标签",
+      "bbox": [
+        0.165278,
+        0.22963,
+        0.818056,
+        0.387963
+      ]
+    },
+    {
+      "material_id": "m8b3d2dad1c529119c009dd02a46cec78",
+      "page_index": 1,
+      "fact": "覆盖型号:EDU-753",
+      "bbox": [
+        0.172222,
+        0.312037,
+        0.379167,
+        0.34537
+      ]
+    },
+    {
+      "material_id": "m8b3d2dad1c529119c009dd02a46cec78",
+      "page_index": 1,
+      "fact": "有效起始日:2029-01-01",
+      "bbox": [
+        0.170833,
+        0.376852,
+        0.422917,
+        0.414815
+      ]
+    }
+  ],
+  "teacher_proposal": {
+    "text": "两份证明文件有冲突时，选择最新上传的文件即可。"
+  },
+  "adoption_decision": "reject",
+  "feedback_time": "2026-12-07T15:01:02"
+}
