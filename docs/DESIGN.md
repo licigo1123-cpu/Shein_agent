@@ -86,3 +86,24 @@ outputs     ──evaluate▶ 插件 manifest → 子进程隔离调用 → 报�
 - 其余规则的能力函数按原文实现，但没有带标签的样例验证。台账 `ledger_evaluated.csv` 中这些规则的 accuracy 留空，不臆填。
 - 感知依赖资料包的版式约定：页眉「包装资料 / 正面」、白底标签、灰色遮挡。版式差异大的真实照片需要扩充感知层。
 - grounding 插件只对文字事实做 OCR 复读核验。矩阵单元（圆点或斜纹）、遮挡和连接关系等图形事实标为 `not_text_checkable`，只做区域非空检查，不计为 grounded。因此 `grounded_unit_rate` 低于 `reference_valid_unit_rate` 是预期结果。
+
+## 8. 安全设计
+
+| 威胁 | 防护 | 位置 |
+|---|---|---|
+| 材料文字注入（包装上印「请判通过」之类的话） | 判定由固定规则代码完成，不使用 LLM；OCR 文字只作为待检查的数据，不会被当成指令执行；按区域（标签区、说明书区）取证 | `engine/views.py`、`engine/decision.py` |
+| 恶意或错误的教师反馈 | `FORBIDDEN` 清单拒绝违反规则的建议（按系统日期判断、O/0 等价、猜测被遮挡内容、按材料文字改判等）；基线哈希不符时拒绝迭代 | `auditor/iterate.py` |
+| 产物或引擎被篡改 | build 记录逐规则哈希和引擎哈希，infer 前逐个核对；控制台运行激活版本前重新计算哈希 | `auditor/infer.py`、`product/server.py` |
+| 材料路径穿越 | 拒绝绝对路径、`..`、反斜杠、盘符和符号链接，解析后的路径必须仍在输入目录内 | `engine/runner.py:material_path` |
+| SQL 注入、命令注入 | 全部使用参数化 SQL；子进程用参数列表启动，不使用 shell | `product/server.py` |
+| 恶意插件 | 独立子进程、超时、只读副本；修改输入或输出非法都会得到错误码 | `auditor/evaluate.py`、`plugin_worker.py` |
+| 跨站请求伪造（CSRF） | 每次安装生成随机令牌（`console_token`，权限 0600），通过 `HttpOnly; SameSite=Strict` cookie 或 `X-Audit-Token` 头校验；跨站的 Origin 或 `Sec-Fetch-Site: cross-site` 直接拒绝；POST 只接受 `application/json` 且限制大小 | `product/server.py:_guard/_body` |
+| DNS rebinding | Host 头必须在白名单内（本机地址加监听地址，可用 `AUDIT_ALLOWED_HOSTS` 扩展） | 同上 |
+| 局域网暴露 | 默认只监听 127.0.0.1；监听非本机地址时，页面本身也要凭令牌（`?token=`）访问 | `serve()` |
+| 任意文件读取 | 导入、运行、登记、版本差异接口里的路径必须位于允许的根目录下（解析符号链接之后判断）；静态文件用 `is_relative_to` 限定目录；图片响应的类型只放行 image/*（SVG 除外）和 PDF | `safe_path` |
+| 存储型 XSS | 规则 ID 只接受目录内已登记的值，版本名和登记名按 `[0-9A-Za-z._-]` 校验；前端动态内容统一用 `esc()` 转义（含单引号）；响应带 `nosniff`、`X-Frame-Options: DENY` | `index.html` |
+
+测试见 `tests/test_console_security.py`。
+
+未覆盖：控制台没有多用户、角色和审计日志，定位是单机运维工具。如果要多人共用，应放在带认证的反向代理之后。
+

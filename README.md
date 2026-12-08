@@ -15,7 +15,7 @@
 | 官方 `validate_annotations.py`（3 个标注目标） | score7 = 7.0 |
 | 全 ambiguous 基线（L-FUNC-02） | correct 12，accuracy 0.1875，quality 0.13125（与协议一致） |
 | 自建合成夹具（11 条无公开样例的规则，20 单元） | 20/20 |
-| pytest | 27 passed |
+| pytest | 37 passed |
 
 > 公开开发集只覆盖 11 个规则组，其余规则仅靠合成夹具和规则原文验证，隐藏集上的表现以组织方评测为准，见 [docs/DESIGN.md](docs/DESIGN.md) 第 7 节「已知局限」。
 
@@ -92,7 +92,13 @@ AUDIT_PACKAGE_DIR=$PKG ./run.sh serve --port 8765
 
 - 状态保存在 `./var`（可用 `AUDIT_HOME` 修改）：SQLite 数据库、任务目录、版本登记表、插件配置。重启后规则、导入批次、任务和版本的 ID 都保持不变。
 - `AUDIT_PACKAGE_DIR` 只用于给「审核运行」页预填开发集路径，可以不设。
-- Docker 中运行：`docker run -p 8765:8765 shein-agent serve --host 0.0.0.0`
+- Docker 中运行：`docker run -p 8765:8765 shein-agent serve --host 0.0.0.0`。非本机地址监听时，页面只能用启动日志里带 `?token=` 的地址打开；如果用别的主机名或端口访问，需要设 `AUDIT_ALLOWED_HOSTS=名称:端口`。
+- 安全：所有 `/api` 请求都要带访问令牌。打开页面时令牌会以 `HttpOnly; SameSite=Strict` cookie 下发；脚本调用时放在 `X-Audit-Token` 头里，令牌值在 `$AUDIT_HOME/console_token`（权限 0600），也可用 `AUDIT_CONSOLE_TOKEN` 指定。服务端还会：
+  - 校验 Host 和 Origin，拒绝跨站请求（防 CSRF 和 DNS rebinding）
+  - POST 只接受 JSON
+  - 接口里的文件路径必须位于仓库目录、`AUDIT_HOME`、`AUDIT_PACKAGE_DIR` 或 `AUDIT_ALLOWED_DIRS`（多个用 `:` 分隔）之下
+
+  详见 [docs/DESIGN.md](docs/DESIGN.md) 第 8 节。
 
 | 视图 | 可完成的操作任务 |
 |---|---|
@@ -141,6 +147,7 @@ PKG=/path/to/O2_AI商品审核官_资料包 scripts/reproduce.sh
 - 标注满分、反馈中违反规则的建议被拒、基线哈希不符时拒绝迭代
 - 插件崩溃、超时、非法输出、修改输入、停用、空集返回 null
 - 控制台导入幂等与重启持久化
+- 控制台安全：令牌、跨站/DNS rebinding、非 JSON 请求、越权路径与符号链接、静态目录穿越、恶意版本名
 
 开发集相关测试通过环境变量 `AUDIT_PACKAGE_DIR` 定位资料包，找不到资料包时自动跳过。
 

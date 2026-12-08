@@ -6,6 +6,9 @@ settings), job directories, registry.json.  IDs are generated once and survive r
 """
 import csv
 import hashlib
+import hmac
+import ipaddress
+import secrets
 import io
 import json
 import mimetypes
@@ -30,6 +33,8 @@ from ..io import read_json, read_jsonl_lenient, write_json
 ROOT = Path(__file__).resolve().parents[3]
 STATIC = Path(__file__).resolve().parent / "static"
 LOCK = threading.Lock()
+MAX_BODY = 32 * 1024 * 1024
+VERSION_RE = re.compile(r"^[0-9A-Za-z][0-9A-Za-z._-]{0,31}$")
 
 
 def home():
@@ -114,6 +119,8 @@ def import_rules(source_name, text):
                 code = "missing_rule_text"
             elif rid not in CATALOG:
                 code = "unknown_rule_id"
+            elif not VERSION_RE.match(ver):
+                code = "invalid_version"
             if code:
                 errors.append({"line": line, "rule_id": rid if isinstance(rid, str) else None, "error_code": code})
                 continue
@@ -383,6 +390,84 @@ def set_plugin(pid, enabled):
     return cfg
 
 
+# ------------------------------------------------------------------ security
+#
+# The console drives real subprocesses and reads local files, so every /api request must prove it
+# comes from the console page itself and not from another site open in the same browser:
+#   * Host must be one this server answers to (blocks DNS rebinding);
+#   * a cross-site Origin / Sec-Fetch-Site is refused (blocks CSRF);
+#   * a per-install secret must be presented, as a SameSite=Strict HttpOnly cookie (set when the page
+#     is served) or the X-Audit-Token header (scripts; the secret is in $AUDIT_HOME/console_token, 0600);
+#   * POST bodies must be application/json (no "simple" cross-site form posts) and bounded in size;
+#   * file paths given to the API must lie under an allowed root.
+# On a non-loopback bind the page itself is only served with ?token=<secret> (printed at startup).
+
+class Forbidden(Exception):
+    def __init__(self, code, status=403):
+        super().__init__(code)
+        self.code, self.status = code, status
+
+
+SEC = {"host": "127.0.0.1", "port": 8765, "token": None, "loopback": True}
+
+
+def console_token():
+    env = os.environ.get("AUDIT_CONSOLE_TOKEN")
+    if env:
+        return env
+    f = home() / "console_token"
+    if not f.exists():
+        fd = os.open(f, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+        with os.fdopen(fd, "w") as w:
+            w.write(secrets.token_urlsafe(32))
+    return f.read_text().strip()
+
+
+def _is_loopback(host):
+    if host == "localhost":
+        return True
+    try:
+        return ipaddress.ip_address(host).is_loopback
+    except ValueError:
+        return False
+
+
+def allowed_hosts():
+    port = SEC["port"]
+    hosts = {f"127.0.0.1:{port}", f"localhost:{port}", f"[::1]:{port}"}
+    if not SEC["loopback"]:
+        hosts.add(f"{SEC['host']}:{port}")
+    for h in filter(None, (x.strip() for x in os.environ.get("AUDIT_ALLOWED_HOSTS", "").split(","))):
+        hosts.add(h if re.search(r":\d+$", h) and not h.count(":") > 1 or h.startswith("[") and "]:" in h else f"{h}:{port}")
+    return hosts
+
+
+def allowed_roots():
+    roots = [ROOT, home()]
+    for v in [os.environ.get("AUDIT_PACKAGE_DIR")] + os.environ.get("AUDIT_ALLOWED_DIRS", "").split(os.pathsep):
+        if v:
+            roots.append(Path(v).expanduser())
+    return [r.resolve() for r in roots]
+
+
+def safe_path(p, what="path"):
+    """Resolve a client-supplied path and require it to lie under an allowed root."""
+    if not isinstance(p, str) or not p.strip() or "\0" in p:
+        raise Forbidden(f"bad_{what}", 400)
+    rp = Path(p).expanduser().resolve()
+    if not any(rp == r or rp.is_relative_to(r) for r in allowed_roots()):
+        raise Forbidden(f"{what}_outside_allowed_dirs")
+    return rp
+
+
+def _cookie_token(header):
+    for part in (header or "").split(";"):
+        k, _, v = part.strip().partition("=")
+        if k == "audit_token":
+            return v
+    return None
+
+
 # ------------------------------------------------------------------ http
 
 class H(BaseHTTPRequestHandler):
@@ -394,26 +479,61 @@ class H(BaseHTTPRequestHandler):
         self.send_response(code)
         self.send_header("Content-Type", ctype)
         self.send_header("Content-Length", str(len(data)))
+        self.send_header("X-Content-Type-Options", "nosniff")
+        self.send_header("X-Frame-Options", "DENY")
+        self.send_header("Referrer-Policy", "no-referrer")
+        self.send_header("Cache-Control", "no-store")
         for k, v in (headers or {}).items():
             self.send_header(k, v)
         self.end_headers()
         self.wfile.write(data)
 
     def _body(self):
+        ctype = (self.headers.get("Content-Type") or "").split(";")[0].strip().lower()
+        if ctype != "application/json":
+            raise Forbidden("content_type_must_be_json", 415)
         n = int(self.headers.get("Content-Length") or 0)
+        if n > MAX_BODY:
+            raise Forbidden("body_too_large", 413)
         raw = self.rfile.read(n).decode("utf-8") if n else "{}"
-        return json.loads(raw or "{}")
+        b = json.loads(raw or "{}")
+        if not isinstance(b, dict):
+            raise Forbidden("body_must_be_object", 400)
+        return b
+
+    def _guard(self, api=True):
+        """Host / Origin / token checks; raises Forbidden."""
+        if (self.headers.get("Host") or "") not in allowed_hosts():
+            raise Forbidden("bad_host")
+        origin = self.headers.get("Origin")
+        if origin and origin not in {f"http://{h}" for h in allowed_hosts()}:
+            raise Forbidden("cross_origin_request")
+        if (self.headers.get("Sec-Fetch-Site") or "").lower() == "cross-site":
+            raise Forbidden("cross_site_request")
+        if api:
+            got = self.headers.get("X-Audit-Token") or _cookie_token(self.headers.get("Cookie"))
+            if not got or not hmac.compare_digest(got.encode(), SEC["token"].encode()):
+                raise Forbidden("missing_or_bad_token", 401)
+
+    def _index(self, q):
+        if not SEC["loopback"] and not hmac.compare_digest((q.get("token") or "").encode(), SEC["token"].encode()) \
+                and not hmac.compare_digest((_cookie_token(self.headers.get("Cookie")) or "").encode(), SEC["token"].encode()):
+            return self._send(401, "需要访问令牌：使用启动时打印的带 ?token= 的地址打开", "text/plain; charset=utf-8")
+        cookie = f"audit_token={SEC['token']}; Path=/; HttpOnly; SameSite=Strict"
+        return self._send(200, (STATIC / "index.html").read_bytes(), "text/html; charset=utf-8",
+                          {"Set-Cookie": cookie, "Content-Security-Policy": "frame-ancestors 'none'"})
 
     def do_GET(self):
         u = urlparse(self.path)
         q = {k: v[0] for k, v in parse_qs(u.query).items()}
         parts = [p for p in u.path.split("/") if p]
         try:
+            self._guard(api=parts[:1] == ["api"])
             if u.path in ("/", "/index.html"):
-                return self._send(200, (STATIC / "index.html").read_bytes(), "text/html; charset=utf-8")
+                return self._index(q)
             if parts[:1] == ["static"]:
                 f = (STATIC / "/".join(parts[1:])).resolve()
-                if not str(f).startswith(str(STATIC)) or not f.exists():
+                if not f.is_relative_to(STATIC.resolve()) or not f.is_file():
                     return self._send(404, {"error": "not_found"})
                 return self._send(200, f.read_bytes(), mimetypes.guess_type(str(f))[0] or "application/octet-stream")
             if u.path == "/api/state":
@@ -444,16 +564,22 @@ class H(BaseHTTPRequestHandler):
             if parts[:2] == ["api", "runs"] and len(parts) == 5 and parts[3] == "unit":
                 return self._send(200, unit_detail(parts[2], parts[4]))
             if parts[:2] == ["api", "runs"] and len(parts) == 4 and parts[3] == "export":
-                body, ctype = export_run(parts[2], q.get("fmt", "csv"))
-                return self._send(200, body, ctype, {"Content-Disposition": f"attachment; filename={parts[2]}.{q.get('fmt', 'csv')}"})
+                fmt = q.get("fmt", "csv")
+                if fmt not in ("csv", "jsonl") or not re.fullmatch(r"[0-9A-Za-z_-]{1,64}", parts[2]):
+                    return self._send(400, {"error": "bad_export_request"})
+                body, ctype = export_run(parts[2], fmt)
+                return self._send(200, body, ctype, {"Content-Disposition": f"attachment; filename={parts[2]}.{fmt}"})
             if u.path == "/api/image":
                 j = job(q["run"])
                 inp = Path(j["params"]["input"])
                 task = next(json.loads(l) for l in inp.read_text(encoding="utf-8").splitlines() if l.strip() and json.loads(l)["audit_unit_id"] == q["uid"])
                 m = next(m for m in task["materials"] if m["material_id"] == q["mid"])
                 from engine.runner import material_path
-                p = material_path(inp.parent, m["relative_path"])
-                return self._send(200, p.read_bytes(), m["media_type"])
+                p = material_path(safe_path(str(inp), "input").parent, m["relative_path"])
+                mt = m.get("media_type") or ""
+                if not (mt.startswith("image/") and mt != "image/svg+xml" or mt == "application/pdf"):
+                    mt = "application/octet-stream"
+                return self._send(200, p.read_bytes(), mt)
             if u.path == "/api/compare":
                 return self._send(200, compare_runs(q["a"], q["b"]))
             if u.path == "/api/versions":
@@ -464,9 +590,11 @@ class H(BaseHTTPRequestHandler):
                 return self._send(200, {"plugins": cfg["plugins"], "calls": calls})
             if u.path == "/api/version-diff":
                 from ..build import version_diff
-                d = job(q["job"])["out"] if q.get("job") else q["dir"]
+                d = job(q["job"])["out"] if q.get("job") else str(safe_path(q["dir"], "dir"))
                 return self._send(200, version_diff(d, q.get("rule", "B001"), q.get("from", "3.0"), q.get("to", "3.1")))
             return self._send(404, {"error": "not_found"})
+        except Forbidden as e:
+            return self._send(e.status, {"error": e.code})
         except Exception as e:
             return self._send(500, {"error": f"{type(e).__name__}: {e}"})
 
@@ -474,10 +602,13 @@ class H(BaseHTTPRequestHandler):
         u = urlparse(self.path)
         parts = [p for p in u.path.split("/") if p]
         try:
+            self._guard()
             b = self._body()
             if u.path == "/api/rules/import":
                 if b.get("path"):
-                    p = Path(b["path"]).expanduser()
+                    p = safe_path(b["path"])
+                    if p.stat().st_size > MAX_BODY:
+                        raise Forbidden("file_too_large", 413)
                     return self._send(200, import_rules(p.name, p.read_text(encoding="utf-8")))
                 return self._send(200, import_rules(b.get("name", "pasted.jsonl"), b.get("content", "")))
             if u.path == "/api/builds":
@@ -515,11 +646,19 @@ class H(BaseHTTPRequestHandler):
                     from artifact_hash import path_digest
                     if path_digest(bdir) != reg["versions"][version]["sha256"]:
                         return self._send(409, {"error": f"激活版本 {version} 的产物 hash 与登记时不一致，拒绝运行"})
-                return self._send(200, start_infer(bdir, b["input"], b.get("references") or None, no_cache=b.get("no_cache", False), version=version))
+                refs = b.get("references") or None
+                return self._send(200, start_infer(str(safe_path(str(bdir), "build_dir")), str(safe_path(b.get("input"), "input")),
+                                                   str(safe_path(refs, "references")) if refs else None,
+                                                   no_cache=bool(b.get("no_cache", False)), version=version))
             if parts[:2] == ["api", "runs"] and len(parts) == 4 and parts[3] == "evaluate":
                 return self._send(200, evaluate_run(parts[2]))
             if u.path == "/api/versions/register":
-                d = b.get("dir") or job(b["build_job"])["out"]
+                d = str(safe_path(b["dir"], "dir")) if b.get("dir") else job(b["build_job"])["out"]
+                for k in ("name", "parent"):
+                    if b.get(k) and not (isinstance(b[k], str) and VERSION_RE.match(b[k])):
+                        raise Forbidden(f"invalid_version_{k}", 400)
+                if b.get("kind", "baseline") not in ("baseline", "candidate"):
+                    raise Forbidden("invalid_version_kind", 400)
                 name, reg = registry.register(d, b.get("name"), b.get("parent"), b.get("kind", "baseline"))
                 return self._send(200, {"name": name, "registry": reg})
             if u.path == "/api/versions/activate":
@@ -529,6 +668,8 @@ class H(BaseHTTPRequestHandler):
             if parts[:2] == ["api", "plugins"] and len(parts) == 3:
                 return self._send(200, set_plugin(parts[2], b.get("enabled", True)))
             return self._send(404, {"error": "not_found"})
+        except Forbidden as e:
+            return self._send(e.status, {"error": e.code})
         except Exception as e:
             return self._send(500, {"error": f"{type(e).__name__}: {e}"})
 
@@ -545,6 +686,10 @@ def state():
 def serve(host="127.0.0.1", port=8765):
     sys.path.insert(0, str(ROOT / "src"))
     init_db()
+    SEC.update(host=host, port=port, token=console_token(), loopback=_is_loopback(host))
     srv = ThreadingHTTPServer((host, port), H)
-    print(f"console: http://{host}:{port}/  (state dir {home()})", flush=True)
+    if SEC["loopback"]:
+        print(f"console: http://{host}:{port}/  (state dir {home()})", flush=True)
+    else:
+        print(f"console (non-loopback bind, token required): http://{host}:{port}/?token={SEC['token']}  (state dir {home()})", flush=True)
     srv.serve_forever()

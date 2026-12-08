@@ -25,7 +25,8 @@ def _start(home, port):
                          stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     for _ in range(50):
         try:
-            urllib.request.urlopen(f"http://127.0.0.1:{port}/api/state", timeout=1)
+            urllib.request.urlopen(f"http://127.0.0.1:{port}/", timeout=1)
+            TOKENS[port] = (home / "console_token").read_text().strip()
             return p
         except Exception:
             time.sleep(0.2)
@@ -33,9 +34,12 @@ def _start(home, port):
     raise RuntimeError("console did not start")
 
 
+TOKENS = {}
+
+
 def _api(port, path, body=None):
     req = urllib.request.Request(f"http://127.0.0.1:{port}{path}", data=None if body is None else json.dumps(body).encode(),
-                                 headers={"Content-Type": "application/json"})
+                                 headers={"Content-Type": "application/json", "X-Audit-Token": TOKENS[port]})
     with urllib.request.urlopen(req, timeout=60) as r:
         return json.loads(r.read())
 
