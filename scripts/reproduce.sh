@@ -16,7 +16,7 @@ TOOLS=$P/02_协议与评分/校验工具
 PY=${AUDIT_PYTHON:-.venv/bin/python}
 R=results
 rm -rf "$R" runs/repro
-mkdir -p "$R"/{dev,annotation,plugins,iteration,synthetic,impact} runs/repro
+mkdir -p "$R"/{dev,annotation,plugins,iteration,synthetic,stress,impact} runs/repro
 NOCACHE=${NOCACHE:-}   # NOCACHE=1 forces fresh OCR (timings then reflect cold runs)
 export AUDIT_HOME=runs/repro/home
 t() { python3 -c 'import time;print(time.time())'; }
@@ -60,6 +60,32 @@ cp runs/repro/synthetic/references.jsonl "$R/synthetic/references.jsonl"
 ./run.sh evaluate --plugin quality --inputs runs/repro/synthetic/audit_inputs.jsonl --outputs "$R/synthetic/predictions.jsonl" \
   --references "$R/synthetic/references.jsonl" --out "$R/synthetic/quality.json" > /dev/null
 
+echo "== stress fixtures (boundary values, adversarial text, void stamps, occlusion, image degradation)"
+$PY tests/stress.py runs/repro/stress > /dev/null
+./run.sh infer --input runs/repro/stress/audit_inputs.jsonl --artifacts "$R/artifacts" --out "$R/stress/predictions.jsonl" --no-resume > /dev/null
+cp runs/repro/stress/references.jsonl "$R/stress/references.jsonl"
+./run.sh evaluate --plugin quality --inputs runs/repro/stress/audit_inputs.jsonl --outputs "$R/stress/predictions.jsonl" \
+  --references "$R/stress/references.jsonl" --out "$R/stress/quality.json" > /dev/null
+$PY - "$R" <<'EOF3'
+import collections, json, sys
+R = sys.argv[1]
+ref = [json.loads(l) for l in open(f"{R}/stress/references.jsonl", encoding="utf-8")]
+pred = {json.loads(l)["audit_unit_id"]: json.loads(l) for l in open(f"{R}/stress/predictions.jsonl", encoding="utf-8")}
+cat = collections.defaultdict(lambda: {"all": 0, "correct": 0})
+wrong = []
+for r in ref:
+    p = pred.get(r["audit_unit_id"], {})
+    ok = (p.get("label"), p.get("applicability")) == (r["label"], r["applicability"])
+    c = cat[r["category"]]; c["all"] += 1; c["correct"] += ok
+    if not ok:
+        wrong.append({"rule_id": r["rule_id"], "case": r["case_name"], "debatable": r["debatable"],
+                      "expected": [r["label"], r["applicability"]], "got": [p.get("label"), p.get("applicability")],
+                      "reason_code": p.get("reason_code")})
+summary = {"total": len(ref), "correct": sum(c["correct"] for c in cat.values()), "by_category": cat, "wrong": wrong,
+           "note": "期望结论按规则原文、总则与口径补充说明人工判定，未参考引擎输出；debatable=true 为原文可有不同理解的用例"}
+json.dump(summary, open(f"{R}/stress/summary.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+EOF3
+
 echo "== iterate (demo feedback packet)"
 $PY - "$R/artifacts" "$DEV/inputs/audit_inputs.jsonl" "$R/dev/predictions.jsonl" "$R/iteration/feedback.json" <<'EOF'
 import json, sys
@@ -99,16 +125,16 @@ EOF
 ./run.sh impact --old "$R/artifacts" --new runs/repro/build_r015 > "$R/impact/impact_R015_text_change.json"
 ./run.sh version-diff --artifacts "$R/artifacts" --rule B001 --from 3.0 --to 3.1 > "$R/impact/version_diff_B001.json"
 
-echo "== ledger with evaluation columns (dev + synthetic per-rule metrics; blank = no sample available)"
+echo "== ledger with evaluation columns (dev + synthetic + stress per-rule metrics; blank = no sample available)"
 $PY - "$R" <<'EOF2'
 import csv, json, sys
 R = sys.argv[1]
 per = {}
-for f in (f"{R}/plugins/quality.json", f"{R}/synthetic/quality.json"):
+for f in (f"{R}/plugins/quality.json", f"{R}/synthetic/quality.json", f"{R}/stress/quality.json"):
     for k, m in json.load(open(f, encoding="utf-8"))["metrics"]["per_rule"].items():
         a = per.setdefault(k, {"all": 0, "correct": 0, "machine": 0})
         a["all"] += m["all"]; a["correct"] += round(m["accuracy"] * m["all"])
-preds = [json.loads(l) for f in (f"{R}/dev/predictions.jsonl", f"{R}/synthetic/predictions.jsonl") for l in open(f, encoding="utf-8")]
+preds = [json.loads(l) for f in (f"{R}/dev/predictions.jsonl", f"{R}/synthetic/predictions.jsonl", f"{R}/stress/predictions.jsonl") for l in open(f, encoding="utf-8")]
 for p in preds:
     k = f"{p['rule_id']}@{p['rule_version']}"
     if k in per and p["label"] in ("pass", "reject"):

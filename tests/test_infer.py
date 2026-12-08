@@ -49,6 +49,22 @@ def test_synthetic_fixtures(build_dir, tmp_path):
     assert m["invalid"] == 0 and not wrong, wrong
 
 
+
+def test_stress_fixtures(build_dir, tmp_path):
+    """Boundary values, adversarial text on materials, void stamps, occlusion and image degradation."""
+    import stress
+    import synth
+    if synth.font_path() is None:
+        pytest.skip("no CJK font")
+    inp, ref = stress.materialise(tmp_path / "stress")
+    out = tmp_path / "pred.jsonl"
+    cli("infer", "--input", inp, "--artifacts", build_dir, "--out", out)
+    m = metric(read_rows(ref), read_rows(out), read_rows(inp))
+    refs = {r["audit_unit_id"]: r for r in read_rows(ref)}
+    wrong = sorted((refs[u]["rule_id"], refs[u]["case_name"]) for u in set(refs) - set(m["correct_ids"]))
+    assert m["invalid"] == 0 and not wrong, wrong
+
+
 def test_missing_material_is_an_error_record(build_dir, tmp_path):
     task = {"audit_unit_id": "u-missing", "sample_id": "s1", "rule_id": "R007", "rule_version": "3.0", "review_date": "2027-01-01",
             "metadata": {"declared_model": "EDU-753"},

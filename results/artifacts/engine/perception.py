@@ -21,7 +21,7 @@ from pathlib import Path
 
 import numpy as np
 
-VERSION = "perception-1.0"
+VERSION = "perception-1.1"
 
 _OCR = None
 
@@ -136,11 +136,93 @@ def _occluders(img, lum, sat, text_px):
             continue
         box = [int(x), int(y), int(x + bw), int(y + bh)]
         covered = sum(_inter(box, t["px"]) for t in text_px)
-        if covered > 0.4 * bw * bh:
+        # OCR line boxes may span an occluder sitting between two words; a flat, uniform gray block is
+        # still an occluder even when a text box overlaps it (glyph clusters are never this uniform)
+        hist = np.bincount(np.clip(rl, 0, 255).astype(np.int64).ravel(), minlength=256)
+        mode = int(hist[115:206].argmax() + 115)
+        uniform = float((np.abs(rl - mode) <= 4).mean()) >= 0.35  # a flat fill dominates the box
+        if covered > 0.4 * bw * bh and not uniform:
             continue
         out.append({"px": box, "kind": kind,
                     "mean": [int(v) for v in region.reshape(-1, 3).mean(0)]})
     return out
+
+
+# ---------------------------------------------------------------- similar-glyph check (O/0, I/l/1)
+#
+# The OCR recogniser is a language model over glyphs and will happily read the letter O in a model
+# number as the digit 0.  For model-like tokens (Latin letters mixed with digits) each glyph is located
+# as a connected component and its width/height ratio is compared with the shapes of proportional
+# sans fonts: 0 ~0.64-0.77 vs O ~0.88-0.96; 1 (with flag) ~0.28-0.39 vs I/l ~0.08-0.13 (anti-aliasing
+# widens binarised glyphs a little).  A confident
+# contradiction corrects the character; a ratio between the bands marks the token glyph_uncertain.
+SIMILAR = set("0Oo1Il")
+O_LETTER, O_DIGIT, I_DIGIT, I_LETTER = 0.83, 0.79, 0.22, 0.17  # ratios after Otsu binarisation
+
+
+def _glyph_check(lum, t):
+    import cv2
+    txt = t["text"].strip()
+    tail = re.split(r"[:：]", txt)[-1]
+    chars = [c for c in tail if not c.isspace()]
+    if not chars or not (SIMILAR & set(chars)):
+        return txt, None
+    if not (any(c.isdigit() for c in chars) and any(c.isascii() and c.isalpha() for c in chars)):
+        return txt, None
+    if not all(c.isascii() for c in chars):
+        return txt, None
+    x1, y1, x2, y2 = [int(round(v)) for v in t["px"]]
+    crop = lum[max(0, y1 - 2):y2 + 2, max(0, x1 - 2):x2 + 2].astype(np.uint8)
+    if crop.size == 0:
+        return txt, None
+    _, bw = cv2.threshold(crop, 0, 1, cv2.THRESH_BINARY_INV + cv2.THRESH_OTSU)
+    n, _, st, _ = cv2.connectedComponentsWithStats(bw, 8)
+    comps = [list(st[i][:4]) for i in range(1, n) if st[i][4] >= 3]
+    comps.sort(key=lambda c: c[0])
+    merged = []  # merge components that overlap horizontally (i/j dots, stacked colon dots, CJK parts)
+    for x, y, w, h in comps:
+        if merged and x < merged[-1][0] + merged[-1][2] - 1:
+            mx, my, mw, mh = merged[-1]
+            nx, ny = min(mx, x), min(my, y)
+            merged[-1] = [nx, ny, max(mx + mw, x + w) - nx, max(my + mh, y + h) - ny]
+        else:
+            merged.append([x, y, w, h])
+    if len(merged) < len(chars):
+        return txt, None
+    glyphs = merged[-len(chars):]
+    hs = sorted(g[3] for g, c in zip(glyphs, chars) if c.isalnum())
+    if not hs:
+        return txt, None
+    med = hs[len(hs) // 2]
+    for g, c in zip(glyphs, chars):  # sanity: the mapping must look like the string
+        if c == "-" and not (g[3] < 0.45 * med and g[2] > g[3]):
+            return txt, None
+        if c.isalnum() and g[3] < 0.6 * med:
+            return txt, None
+    out, uncertain = list(chars), False
+    for k, (g, c) in enumerate(zip(glyphs, chars)):
+        r = g[2] / float(g[3])
+        if c in "0Oo":
+            if r >= O_LETTER:
+                out[k] = "O"
+            elif r <= O_DIGIT:
+                out[k] = "0"
+            else:
+                uncertain = True
+        elif c in "1Il":
+            if r >= I_DIGIT:
+                out[k] = "1"
+            elif r <= I_LETTER:
+                out[k] = c if c in "Il" else "I"
+            else:
+                uncertain = True
+    if out == chars:
+        return txt, uncertain
+    fixed, it = [], iter(out)
+    head = txt[:len(txt) - len(tail)] if tail else txt
+    for c in tail:
+        fixed.append(c if c.isspace() else next(it))
+    return head + "".join(fixed), uncertain
 
 
 def _white_rects(img, lum):
@@ -395,7 +477,7 @@ def perceive(path):
     header = {"text": None, "kind": None, "face": None}
     for i, t in enumerate(texts_px):
         b = _nb(t["px"], w, h)
-        txt = t["text"].strip()
+        txt, glyph_uncertain = _glyph_check(lum, t)
         role = "content"
         if b[1] < 0.15 and HEADER_RE.match(txt.replace("／", "/")) and header["text"] is None:
             m = HEADER_RE.match(txt.replace("／", "/"))
@@ -403,7 +485,12 @@ def perceive(path):
             role = "header"
         elif DECOR_RE.match(txt) and not any(_inside(b, r["bbox"], 0.002) and r["fill"] == "white" for r in rects):
             role = "decor"
-        texts.append({"id": f"t{i}", "text": txt, "bbox": b, "score": round(t["score"], 4), "role": role})
+        item = {"id": f"t{i}", "text": txt, "bbox": b, "score": round(t["score"], 4), "role": role}
+        if txt != t["text"].strip():
+            item["ocr_text"] = t["text"].strip()
+        if glyph_uncertain:
+            item["glyph_uncertain"] = True
+        texts.append(item)
     scene = {
         "version": VERSION, "w": w, "h": h, "header": header, "texts": texts,
         "rects": [{k: v for k, v in r.items() if k != "px"} | {"px": r["px"]} for r in rects],

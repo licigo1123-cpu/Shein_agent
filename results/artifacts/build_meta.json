@@ -9,10 +9,10 @@
     "ocr_version": "unknown",
     "ocr_models": "PP-OCR ONNX (rapidocr default det/cls/rec)",
     "opencv": "5.1.0",
-    "perception_version": "perception-1.0",
+    "perception_version": "perception-1.1",
     "llm": null
   },
-  "engine_sha256": "b68520376153a7f1012523e1c8d9db4d770e5a076bc708b4ece2652e3d3b4e3a",
+  "engine_sha256": "cb8f6ad6849ae36f52d4e4aff897ef166fce08e76c860c93a5490fed51f5875f",
   "nondeterministic_fields": [
     "build_state.json:seconds/runs",
     "ledger*.csv:build_seconds",

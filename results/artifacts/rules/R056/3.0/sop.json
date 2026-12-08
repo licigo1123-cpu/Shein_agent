@@ -11,7 +11,7 @@
       },
       {
         "path": "engine/capabilities/phrases.py",
-        "sha256": "5a4261bec6d10c6d1c5b52e071ad133742e8f895e6778787fc25b3f1c3122304"
+        "sha256": "5b52d562c0f7b5c4d5931a6a2e55476948eb99448b129274f96bc5ea92a44be2"
       },
       {
         "path": "engine/decision.py",
@@ -19,7 +19,7 @@
       },
       {
         "path": "engine/perception.py",
-        "sha256": "e000f51edeef53d11a7d5df333efc1e8f1c54007205d6010d6ec9c3ecf095d7f"
+        "sha256": "ff16c387f24d29c0672fd2b51ce0a96093f68fcb51384b44b1807ccefec22ceb"
       },
       {
         "path": "engine/runner.py",
@@ -31,7 +31,7 @@
       },
       {
         "path": "engine/views.py",
-        "sha256": "fdfbcf0434b473c60abcf38f7ca1b4357e097cc58ecc77e8b3c57af91e2dd1a7"
+        "sha256": "fcab3d124d1ed22117e2d1a86146cdf6fa74b7420686be6fa7839232a7f5c262"
       }
     ],
     "source_hash": "b0e15766687177cfac024aafc864fd328b88ef3f15543f1818550a1a4ffcb880",
@@ -67,7 +67,7 @@
       "ocr_models": "PP-OCR ONNX (rapidocr default det/cls/rec)",
       "ocr_version": "unknown",
       "opencv": "5.1.0",
-      "perception_version": "perception-1.0"
+      "perception_version": "perception-1.1"
     },
     "promotion_conditions": [
       "保护集无新增联合错误",

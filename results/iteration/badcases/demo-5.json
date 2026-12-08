@@ -5,7 +5,7 @@
   "rule_id": "R060",
   "rule_version": "3.0",
   "sop_version": "R060@3.0",
-  "artifact_version": "sa1-7d8125128690",
+  "artifact_version": "sa1-b73fd9758dab",
   "previous_label": "ambiguous",
   "corrected_label": "ambiguous",
   "correction_status": "accept",
@@ -39,5 +39,5 @@
     "text": "这个样本应判为 ambiguous。"
   },
   "adoption_decision": "accept",
-  "feedback_time": "2026-12-07T15:01:02"
+  "feedback_time": "2026-12-08T22:39:11"
 }

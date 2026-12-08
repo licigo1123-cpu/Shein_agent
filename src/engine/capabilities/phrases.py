@@ -174,8 +174,17 @@ def negation_phrase(ctx, d, p):
     core = _find(views, p["core"])
     if core:
         v, bb, s = core
-        # an occluder immediately before the core word -> negation unreadable
-        occ = [o for o in v.occluders if o["bbox"][2] <= bb[0] + 0.05 and o["bbox"][2] >= bb[0] - 0.08
+        # where does the core word itself start?  The phrase may have been assembled from several OCR
+        # pieces ("提示：请" + "倒置"), so locate the piece that holds the core word's first character.
+        cx0 = bb[0]
+        want = T.squash(p["core"])
+        for sq, t in _lines(v):
+            if want in sq and min(t["bbox"][3], bb[3]) - max(t["bbox"][1], bb[1]) > 0:
+                tb = t["bbox"]
+                cx0 = tb[0] + (tb[2] - tb[0]) * sq.index(want) / max(1, len(sq))
+                break
+        # an occluder on the same row, ending at or just before the core word -> negation unreadable
+        occ = [o for o in v.occluders if bb[0] - 0.08 <= o["bbox"][2] <= cx0 + 0.05 and o["bbox"][0] < cx0
                and min(o["bbox"][3], bb[3]) - max(o["bbox"][1], bb[1]) > 0]
         if occ:
             d.unknown("negation_occluded", "否定词被遮挡，无法辨认", [ev(v.material_id, v.page_index, "否定词位置被遮挡", occ[0]["bbox"])])

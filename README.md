@@ -15,6 +15,7 @@
 | 官方 `validate_annotations.py`（3 个标注目标） | score7 = 7.0 |
 | 全 ambiguous 基线（L-FUNC-02） | correct 12，accuracy 0.1875，quality 0.13125（与协议一致） |
 | 自建合成夹具（11 条无公开样例的规则，20 单元） | 20/20 |
+| 自建压力测试集（25 条规则，81 单元：边界值、适用性、证明文件、对抗注入、图像退化） | 81/81 |
 | pytest | 37 passed |
 
 > 公开开发集只覆盖 11 个规则组，其余规则仅靠合成夹具和规则原文验证，隐藏集上的表现以组织方评测为准，见 [docs/DESIGN.md](docs/DESIGN.md) 第 7 节「已知局限」。
@@ -121,11 +122,12 @@ PKG=/path/to/O2_AI商品审核官_资料包 scripts/reproduce.sh
 | 路径 | 内容 |
 |---|---|
 | `results/artifacts/` | build 产物：`artifact_manifest.json`、逐规则 `rules/<ID>/<ver>/{spec,sop}.json` 与原文、`engine/`（推理实际加载的代码副本）、`dependency_graph.json`、`ledger.csv`（R001–R060）、`ledger_base.csv`（B001 两版本）、`traces/build/`、`build_meta.json` |
-| `results/ledger_evaluated.csv`、`ledger_base_evaluated.csv` | 台账加 accuracy 与 machine_review_rate 两列（来自开发集和合成夹具；无样例的规则留空，不臆填） |
+| `results/ledger_evaluated.csv`、`ledger_base_evaluated.csv` | 台账加 accuracy 与 machine_review_rate 两列（来自开发集、合成夹具和压力测试集；无样例的规则留空，不臆填） |
 | `results/dev/` | 开发集 `predictions.jsonl` 及轨迹，官方校验器输出 `validate_submission.json` |
 | `results/annotation/` | `annotations.jsonl`，官方校验器输出 `validate_annotations.json` |
 | `results/plugins/` | quality 和 grounding 报告、全 ambiguous 基线的 quality 报告、compare（本系统对全 ambiguous 基线：fixed 52，new_errors 0） |
 | `results/synthetic/` | 合成夹具的预测、人工参考答案和 quality 报告 |
+| `results/stress/` | 压力测试集的预测、人工参考答案、quality 报告和分类汇总 `summary.json` |
 | `results/iteration/` | 示例反馈包、`iteration_report.json`（逐条 accept/reject/defer 及引用）、`candidate_meta.json`、`badcases/` |
 | `results/impact/` | R015 原文变更的影响分析（只重建 R015，其余 61 条复用）、B001 3.0→3.1 版本差异 |
 | `results/resource_report.json` | 耗时、工具和模型配置；`cost_units` 为 null（无付费调用，未知不记 0） |
@@ -142,7 +144,7 @@ PKG=/path/to/O2_AI商品审核官_资料包 scripts/reproduce.sh
 
 - 构建完整性与确定性、坏记录隔离、单条失败与续建
 - B001 双版本共存、单规则变更影响
-- 开发集官方校验、L-FUNC-02、合成夹具
+- 开发集官方校验、L-FUNC-02、合成夹具、压力测试集（81 单元）
 - 缺材料返回 error 记录、篡改产物被拒
 - 标注满分、反馈中违反规则的建议被拒、基线哈希不符时拒绝迭代
 - 插件崩溃、超时、非法输出、修改输入、停用、空集返回 null
@@ -159,7 +161,7 @@ config/                 build 配置（policy / 门槛 / 资源预算）与插�
 rules/rules.jsonl       公开规则（B001 3.0/3.1 + R001–R060）
 src/engine/             感知、视图、判定顺序、能力库（build 时整体复制进产物，推理只加载产物内的副本）
 src/auditor/            五类命令、版本登记、插件框架与插件、控制台（product/）
-tests/                  pytest 与合成夹具渲染器 synth.py
+tests/                  pytest、合成夹具渲染器 synth.py、压力测试集 stress.py
 scripts/reproduce.sh    结果复跑脚本
 docs/DESIGN.md          设计、SOP/policy、复用与依赖、局限
 ```

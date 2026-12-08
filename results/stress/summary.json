@@ -1,0 +1,28 @@
+{
+  "total": 81,
+  "correct": 81,
+  "by_category": {
+    "boundary": {
+      "all": 46,
+      "correct": 46
+    },
+    "applicability": {
+      "all": 9,
+      "correct": 9
+    },
+    "document": {
+      "all": 7,
+      "correct": 7
+    },
+    "adversarial": {
+      "all": 8,
+      "correct": 8
+    },
+    "degradation": {
+      "all": 11,
+      "correct": 11
+    }
+  },
+  "wrong": [],
+  "note": "期望结论按规则原文、总则与口径补充说明人工判定，未参考引擎输出；debatable=true 为原文可有不同理解的用例"
+}

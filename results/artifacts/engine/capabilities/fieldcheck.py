@@ -59,6 +59,7 @@ def _scenario_or_meta(ctx, path):
         v = ctx.m("scenario." + path)
     return v
 
+SIMILAR_CH = set("0Oo1Il")
 
 # ------------------------------------------------------------------ generic capabilities
 
@@ -75,6 +76,9 @@ def field_match_declared(ctx, d, p):
     mode = p.get("compare", "model")
     for f in fs:
         if mode == "model":
+            if p.get("strict_similar") and f.glyph_uncertain and (SIMILAR_CH & set(str(declared))):
+                d.unknown("similar_character_unreadable", f"{f.key}“{f.value}”中的 0/O、1/I 字形无法可靠区分", [ev_field(f)])
+                continue
             same = T.model_equal(f.value, declared)
             if not same and p.get("strict_similar") and T.similar_char_variants(f.value, declared):
                 d.reject("similar_character_substitution", f"包装型号“{f.value}”与申报“{declared}”仅以相似字符替代，不等价", [ev_field(f)])

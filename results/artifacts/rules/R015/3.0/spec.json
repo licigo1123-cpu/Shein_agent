@@ -20,7 +20,7 @@
     },
     {
       "path": "engine/capabilities/fieldcheck.py",
-      "sha256": "e3745b7b69bd533cc51604e375c6406c4b70beb7677c3096740dfc2ffa77849e"
+      "sha256": "a53ff6b4e060e55830f448f20c022c2f80a0bfcb8acd1adbf39796ac34dd6d78"
     },
     {
       "path": "engine/dates.py",
@@ -32,7 +32,7 @@
     },
     {
       "path": "engine/perception.py",
-      "sha256": "e000f51edeef53d11a7d5df333efc1e8f1c54007205d6010d6ec9c3ecf095d7f"
+      "sha256": "ff16c387f24d29c0672fd2b51ce0a96093f68fcb51384b44b1807ccefec22ceb"
     },
     {
       "path": "engine/runner.py",
@@ -48,7 +48,7 @@
     },
     {
       "path": "engine/views.py",
-      "sha256": "fdfbcf0434b473c60abcf38f7ca1b4357e097cc58ecc77e8b3c57af91e2dd1a7"
+      "sha256": "fcab3d124d1ed22117e2d1a86146cdf6fa74b7420686be6fa7839232a7f5c262"
     }
   ],
   "family": "F03",
@@ -59,7 +59,7 @@
     "ocr_models": "PP-OCR ONNX (rapidocr default det/cls/rec)",
     "ocr_version": "unknown",
     "opencv": "5.1.0",
-    "perception_version": "perception-1.0"
+    "perception_version": "perception-1.1"
   },
   "params": {
     "field": "件数",

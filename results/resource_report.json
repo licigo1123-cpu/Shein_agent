@@ -7,7 +7,7 @@
     "ocr_version": "unknown",
     "ocr_models": "PP-OCR ONNX (rapidocr default det/cls/rec)",
     "opencv": "5.1.0",
-    "perception_version": "perception-1.0",
+    "perception_version": "perception-1.1",
     "llm": null
   },
   "hardware": {
@@ -17,9 +17,9 @@
     "gpu": null
   },
   "wall_seconds": {
-    "build_62_rules": 0.37,
-    "infer_64_units": 59.94,
-    "annotate_3_targets": 0.3
+    "build_62_rules": 0.35,
+    "infer_64_units": 0.24,
+    "annotate_3_targets": 0.26
   },
   "infer_stats": {
     "units": 64,

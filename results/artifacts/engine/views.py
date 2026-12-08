@@ -63,6 +63,7 @@ class Field:
         self.bbox, self.text_bbox, self.label_id, self.raw, self.score = bbox, text_bbox, label_id, raw, score
         self.material_id, self.page_index = material_id, page_index
         self.void = False
+        self.glyph_uncertain = False
 
     @property
     def readable(self):
@@ -211,6 +212,7 @@ class MaterialView:
             f = Field(key, val if status == "value" else (None if status == "unreadable" else ""), status, fb,
                       list(t["bbox"]), lab.id if lab else None, T.nfkc(t["text"]), t.get("score"), self.material_id,
                       self.page_index)
+            f.glyph_uncertain = bool(t.get("glyph_uncertain"))
             self.fields.append(f)
             if lab is not None:
                 lab.fields.append(f)
