@@ -126,6 +126,16 @@ a{color:var(--pink);cursor:pointer;text-decoration:none;border-bottom:1px solid 
 a:hover{border-bottom-color:var(--pink)}
 p.mute{font-size:13px;margin:14px 0 0}
 h3{font:700 15px var(--sans);margin:18px 0 10px}
+#drawer{position:fixed;inset:0;z-index:50;background:rgba(3,4,9,.55);backdrop-filter:blur(4px);opacity:0;pointer-events:none;transition:opacity .25s}
+#drawer.on{opacity:1;pointer-events:auto}
+#drawer aside{position:absolute;top:0;right:0;bottom:0;width:min(640px,92vw);display:flex;flex-direction:column;gap:14px;padding:28px 28px 22px;
+  background:linear-gradient(160deg,rgba(30,26,42,.97),rgba(11,12,17,.98) 60%);border-left:1px solid var(--pink-l);box-shadow:-30px 0 80px -30px rgba(248,150,220,.45);
+  transform:translateX(24px);transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+#drawer.on aside{transform:none}
+#drawer h2{display:flex;align-items:center;gap:12px;margin:0 0 4px;font:800 26px/1.2 var(--sans)}
+#drawer pre{flex:1;max-height:none;font:14px/1.85 var(--sans);color:var(--ink);padding:18px 20px}
+#drawer .x{position:absolute;top:22px;right:24px;padding:6px 14px;font-size:13px}
+#drawer .dm{font:11px var(--mono);letter-spacing:.06em}
 footer{max-width:1440px;margin:0 auto;padding:22px 40px 40px;border-top:1px solid var(--line);display:flex;justify-content:space-between;font:11px var(--mono);letter-spacing:.18em;color:#5d5c6c;text-transform:uppercase}
 @media (max-width:900px){header{flex-wrap:wrap;padding:12px 18px}nav{margin-left:0;overflow-x:auto}.hero,main,footer{padding-left:18px;padding-right:18px}.ev{grid-template-columns:1fr}}
 </style>
@@ -159,7 +169,6 @@ footer{max-width:1440px;margin:0 auto;padding:22px 40px 40px;border-top:1px soli
   <div class="card"><h2>规则列表 <span class="mute" id="rcount"></span></h2>
     <div class="row"><input type="text" id="rfilter" placeholder="按 ID / 标题筛选" oninput="renderRules()"></div>
     <div class="scroll"><table><thead><tr><th>规则</th><th>版本</th><th>标题</th><th>族</th><th>导入批次</th><th></th></tr></thead><tbody id="rtbody"></tbody></table></div>
-    <div id="rdetail"></div>
   </div>
   <div class="card"><h2>导入历史</h2><div class="scroll"><table><thead><tr><th>批次</th><th>来源</th><th>时间</th><th>有效</th><th>新增/更新</th><th>未变化</th><th>错误</th></tr></thead><tbody id="imtbody"></tbody></table></div></div>
 </section>
@@ -233,6 +242,7 @@ footer{max-width:1440px;margin:0 auto;padding:22px 40px 40px;border-top:1px soli
   </div>
 </section>
 </main>
+<div id="drawer" onclick="if(event.target===this)closeDrawer()"><aside><button class="g x" onclick="closeDrawer()">关闭 ✕</button><div class="dh"></div><pre></pre><div class="dm mute"></div></aside></div>
 <footer><span>✦ Audit Officer Console</span><span>Local · Deterministic · Traceable</span></footer>
 <script>
 const $=s=>document.querySelector(s);let RULES=[],JOBS=[],RUN=null,TIMER=null;
@@ -248,7 +258,12 @@ async function loadRules(){const r=await api('/api/rules');RULES=r.rules;const a
  $('#brule').innerHTML=[...new Set(RULES.map(x=>x.rule_id))].map(x=>`<option>${x}</option>`).join('');renderRules();
  const im=await api('/api/imports');$('#imtbody').innerHTML=im.imports.map(i=>`<tr><td>${i.import_id}</td><td>${esc(i.source)}</td><td>${i.at}</td><td>${i.valid}</td><td>${i.inserted}</td><td>${i.unchanged}</td><td class="err">${esc(i.errors.map(e=>`第${e.line}行 ${e.rule_id||''} ${e.error_code||e.error||''}`).join('\n'))}</td></tr>`).join('')}
 function renderRules(){const f=$('#rfilter').value.trim();$('#rtbody').innerHTML=RULES.filter(r=>!f||r.rule_id.includes(f)||(r.title||'').includes(f)).map(r=>`<tr><td>${esc(r.rule_id)}</td><td>${esc(r.version)}</td><td>${esc(r.title)}</td><td>${esc(r.family)}</td><td class="mute">${r.import_id}</td><td><a onclick="ruleDetail(${esc(JSON.stringify(r.rule_id))},${esc(JSON.stringify(r.version))})">原文</a></td></tr>`).join('')}
-async function ruleDetail(id,v){const r=await api(`/api/rule/${encodeURIComponent(id)}/${encodeURIComponent(v)}`);$('#rdetail').innerHTML=`<h2 style="margin-top:12px">${esc(id)} @ ${esc(v)}</h2><pre>${esc(r.rule_text)}</pre>`}
+async function ruleDetail(id,v){try{const r=await api(`/api/rule/${encodeURIComponent(id)}/${encodeURIComponent(v)}`);
+ $('#drawer .dh').innerHTML=`<div class="eb" style="margin:0 0 8px">Rule Source · 规则原文</div><h2>${esc(id)} <span class="tag">v${esc(v)}</span></h2><div class="mute">${esc(r.title||'')}${r.family?' · '+esc(r.family):''}</div>`;
+ $('#drawer pre').textContent=r.rule_text||'';$('#drawer .dm').textContent=`导入批次 ${r.import_id||''} · 内容 sha256 ${(r.content_sha||'').slice(0,16)}…`;
+ $('#drawer').classList.add('on');$('#drawer pre').scrollTop=0}catch(e){msg('#imsg','打开原文失败：'+e.message)}}
+function closeDrawer(){$('#drawer').classList.remove('on')}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDrawer()});
 async function importPath(){try{const r=await api('/api/rules/import',{path:$('#rpath').value});showImport(r)}catch(e){msg('#imsg','导入失败：'+e.message)}}
 async function importFile(){const f=$('#rfile').files[0];if(!f)return msg('#imsg','请先选择文件');try{const r=await api('/api/rules/import',{name:f.name,content:await f.text()});showImport(r)}catch(e){msg('#imsg','导入失败：'+e.message)}}
 function showImport(r){msg('#imsg',`批次 ${r.import_id}：有效 ${r.valid}，新增/更新 ${r.inserted}，未变化 ${r.unchanged}，错误 ${r.errors.length}，当前共 ${r.total_rules} 条`+(r.errors.length?'\n'+r.errors.map(e=>`第${e.line}行 ${e.rule_id||''} ${e.error_code||e.error}`).join('\n'):''),!r.errors.length);refresh()}
