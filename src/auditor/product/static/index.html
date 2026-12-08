@@ -136,6 +136,12 @@ h3{font:700 15px var(--sans);margin:18px 0 10px}
 #drawer pre{flex:1;max-height:none;font:14px/1.85 var(--sans);color:var(--ink);padding:18px 20px}
 #drawer .x{position:absolute;top:22px;right:24px;padding:6px 14px;font-size:13px}
 #drawer .dm{font:11px var(--mono);letter-spacing:.06em}
+.quotes{list-style:none;margin:0;padding:0;display:grid;gap:8px;counter-reset:q}
+.quotes li{counter-increment:q;display:grid;grid-template-columns:24px 48px 1fr;align-items:baseline;gap:10px;padding:10px 14px;border:1px solid var(--line);border-left:2px solid var(--pink-l);border-radius:10px;background:rgba(248,172,225,.035)}
+.quotes li::before{content:counter(q,decimal-leading-zero);font:11px var(--mono);color:var(--pink)}
+.quotes li.mute{display:block;border-left-color:var(--line)}.quotes li.mute::before{content:none}
+.quotes .off{font:11px var(--mono);color:var(--mute)}
+.quotes q{color:var(--ink);line-height:1.7;quotes:"“" "”"}
 footer{max-width:1440px;margin:0 auto;padding:22px 40px 40px;border-top:1px solid var(--line);display:flex;justify-content:space-between;font:11px var(--mono);letter-spacing:.18em;color:#5d5c6c;text-transform:uppercase}
 @media (max-width:900px){header{flex-wrap:wrap;padding:12px 18px}nav{margin-left:0;overflow-x:auto}.hero,main,footer{padding-left:18px;padding-right:18px}.ev{grid-template-columns:1fr}}
 </style>
@@ -306,7 +312,7 @@ async function unit(uid){const id=$('#rsel').value;const d=await api(`/api/runs/
  <div class="ev"><div>${imgs}</div><div>
  <h3>证据</h3><table><thead><tr><th>#</th><th>材料/页</th><th>事实</th><th>bbox</th></tr></thead><tbody>${p.evidence.map((e,i)=>`<tr><td>${i+1}</td><td>${e.material_id}/${e.page_index}</td><td>${esc(e.fact)}</td><td class="mute">${e.bbox?e.bbox.map(x=>x.toFixed(3)).join(', '):'—'}</td></tr>`).join('')}</tbody></table>
  <h3>依据规则原文</h3><pre>${esc(d.rule_text||'')}</pre>
- <h3>原文引用（SOP source_quotes）</h3><pre>${esc((d.source_quotes||[]).join('\n'))}</pre>
+ <h3>原文引用（SOP source_quotes）<span class="mute" style="font-weight:400;font-size:12px;margin-left:8px">${(d.source_quotes||[]).length} 条 · 偏移量为规则原文中的字符位置</span></h3><ol class="quotes">${(d.source_quotes||[]).map(q=>typeof q==='string'?{quote:q}:q).map(q=>`<li><span class="off">${q.offset!=null?'@'+esc(q.offset):''}</span><q>${esc(q.quote)}</q></li>`).join('')||'<li class="mute">无</li>'}</ol>
  <h3>产物</h3><pre>${esc(JSON.stringify({artifact_version:p.artifact_version,capability:d.spec?.capability,params:d.spec?.params,manifest:d.spec?._manifest_entry},null,1))}</pre>
  <h3>判定轨迹 trace_id=${p.trace_id}</h3><pre>${esc(JSON.stringify(d.trace,null,1))}</pre></div></div>`;el.scrollIntoView({behavior:'smooth'})}
 function exportRun(f){const id=$('#rsel').value;if(id)location.href=`/api/runs/${id}/export?fmt=${f}`}
