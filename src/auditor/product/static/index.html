@@ -5,53 +5,153 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI 商品审核官 · 控制台</title>
 <style>
-:root{--bg:#f6f7f9;--card:#fff;--ink:#1d2330;--mute:#6b7280;--line:#e3e6eb;--acc:#2f5bd3;--ok:#1a7f4b;--bad:#b42318;--warn:#a15c07}
-*{box-sizing:border-box}body{margin:0;font:14px/1.5 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink)}
-header{display:flex;align-items:center;gap:24px;padding:12px 24px;background:#141a26;color:#fff}
-header h1{font-size:16px;margin:0;font-weight:600}header .st{font-size:12px;color:#aab3c5}
-nav{display:flex;gap:4px;padding:0 24px;background:#fff;border-bottom:1px solid var(--line)}
-nav button{border:0;background:none;padding:12px 14px;font-size:14px;cursor:pointer;color:var(--mute);border-bottom:2px solid transparent}
-nav button.on{color:var(--acc);border-bottom-color:var(--acc);font-weight:600}
-main{padding:20px 24px;max-width:1400px}
-section{display:none}section.on{display:block}
-.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px;margin-bottom:16px}
-.card h2{font-size:15px;margin:0 0 12px}
-.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
-input[type=text],select,textarea{border:1px solid var(--line);border-radius:6px;padding:6px 8px;font:inherit;min-width:260px}
-textarea{width:100%;min-height:90px;font-family:ui-monospace,Menlo,monospace;font-size:12px}
-button.b{border:1px solid var(--acc);background:var(--acc);color:#fff;border-radius:6px;padding:6px 12px;cursor:pointer;font:inherit}
-button.g{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:6px;padding:6px 12px;cursor:pointer;font:inherit}
-button:disabled{opacity:.5;cursor:default}
-table{border-collapse:collapse;width:100%;font-size:13px}th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
-th{color:var(--mute);font-weight:500;background:#fafbfc;position:sticky;top:0}
-.scroll{max-height:420px;overflow:auto}
-.tag{display:inline-block;padding:1px 8px;border-radius:10px;font-size:12px;background:#eef1f6}
-.pass,.succeeded,.built{background:#e3f4ea;color:var(--ok)}.reject,.failed,.error,.not_built{background:#fde8e6;color:var(--bad)}
-.ambiguous,.interrupted,.running{background:#fdf1dc;color:var(--warn)}
-.err{color:var(--bad);white-space:pre-wrap}.mute{color:var(--mute)}
-.msg{padding:8px 12px;border-radius:6px;margin:8px 0;white-space:pre-wrap;font-size:13px}.msg.e{background:#fde8e6;color:var(--bad)}.msg.o{background:#e3f4ea;color:var(--ok)}
-.kpi{display:flex;gap:12px;flex-wrap:wrap}.kpi div{background:#fafbfc;border:1px solid var(--line);border-radius:6px;padding:8px 14px;min-width:110px}
-.kpi b{display:block;font-size:20px}.kpi span{font-size:12px;color:var(--mute)}
-.ev{display:grid;grid-template-columns:minmax(300px,1fr) minmax(320px,1fr);gap:16px}
-.imgwrap{position:relative;display:inline-block;max-width:100%}.imgwrap img{max-width:100%;display:block;border:1px solid var(--line)}
-.box{position:absolute;border:2px solid #e5484d;background:rgba(229,72,77,.08)}.box i{position:absolute;top:-18px;left:-2px;background:#e5484d;color:#fff;font-size:11px;font-style:normal;padding:0 4px}
-pre{background:#f4f5f7;padding:8px;border-radius:6px;font-size:12px;white-space:pre-wrap;max-height:300px;overflow:auto;margin:0}
-a{color:var(--acc);cursor:pointer}
+:root{
+  --bg:#030409;--ink:#f5f4f8;--ink2:#c9c8d6;--mute:#8d8c9e;--line:rgba(255,255,255,.09);--line2:rgba(255,255,255,.16);
+  --pink:#f8ace1;--pink-l:rgba(248,172,225,.55);--pink-f:rgba(248,172,225,.09);
+  --blue:#72b4ee;--blue-l:rgba(114,180,238,.55);--blue-f:rgba(114,180,238,.09);
+  --gold:#f7ca74;--gold-l:rgba(247,202,116,.45);--gold-f:rgba(247,202,116,.08);
+  --ok:#6fdcab;--ok-l:rgba(111,220,171,.5);--ok-f:rgba(111,220,171,.09);
+  --bad:#ff8a8f;--bad-l:rgba(255,138,143,.5);--bad-f:rgba(255,138,143,.09);
+  --sans:"PingFang SC","Noto Sans SC","Source Han Sans SC","Microsoft YaHei",-apple-system,sans-serif;
+  --mono:"JetBrains Mono","SF Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:dark}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;font:14px/1.6 var(--sans);color:var(--ink);background:var(--bg);min-height:100vh;position:relative;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+   radial-gradient(1px 1px at 12% 18%,rgba(255,255,255,.55),transparent 60%),radial-gradient(1px 1px at 72% 9%,rgba(255,255,255,.45),transparent 60%),
+   radial-gradient(1px 1px at 38% 62%,rgba(255,255,255,.35),transparent 60%),radial-gradient(1px 1px at 88% 44%,rgba(255,255,255,.5),transparent 60%),
+   radial-gradient(1px 1px at 22% 86%,rgba(255,255,255,.4),transparent 60%),radial-gradient(1px 1px at 60% 30%,rgba(255,255,255,.3),transparent 60%),
+   radial-gradient(1.5px 1.5px at 94% 78%,rgba(248,172,225,.6),transparent 60%),radial-gradient(1.5px 1.5px at 6% 52%,rgba(114,180,238,.55),transparent 60%),
+   radial-gradient(900px 520px at 82% -8%,rgba(248,172,225,.13),transparent 70%),radial-gradient(800px 600px at -10% 30%,rgba(114,180,238,.08),transparent 70%)}
+body>*{position:relative;z-index:1}
+::selection{background:rgba(248,172,225,.35)}
+
+/* top bar */
+header{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:28px;padding:14px 40px;
+  background:rgba(3,4,9,.72);backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;white-space:nowrap}
+.brand .mk{width:22px;height:22px;display:grid;place-items:center;color:var(--pink);font-size:18px;text-shadow:0 0 12px rgba(248,172,225,.8)}
+.brand b{font:800 15px/1 var(--sans);letter-spacing:.14em}
+.brand small{font:11px/1 var(--mono);letter-spacing:.22em;color:var(--mute);padding-left:10px;border-left:1px solid var(--line2)}
+nav{display:flex;gap:2px;margin-left:auto}
+nav button{border:0;background:none;padding:8px 14px;font:14px var(--sans);cursor:pointer;color:var(--ink2);position:relative;border-radius:999px;transition:color .2s,background .2s}
+nav button:hover{color:var(--ink);background:rgba(255,255,255,.04)}
+nav button.on{color:var(--ink);font-weight:600}
+nav button.on::after{content:"";position:absolute;left:50%;bottom:0;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--pink);box-shadow:0 0 8px var(--pink)}
+
+/* hero */
+.hero{padding:56px 40px 28px;max-width:1440px;margin:0 auto}
+.meta{display:flex;align-items:center;gap:14px;flex-wrap:wrap;font:12px var(--mono);letter-spacing:.12em;color:var(--ink2)}
+.meta .sep{width:1px;height:12px;background:var(--line2)}
+.meta .live{display:inline-flex;align-items:center;gap:8px;padding:4px 12px;border:1px solid var(--pink-l);border-radius:999px;background:var(--pink-f);font-family:var(--sans);letter-spacing:.04em;color:#ffe6f5}
+.meta .live::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--pink);box-shadow:0 0 8px var(--pink);animation:pulse 2s infinite}
+@keyframes pulse{50%{opacity:.35}}
+.hero h1{margin:22px 0 6px;font:900 clamp(40px,5.4vw,72px)/1.04 var(--sans);letter-spacing:-.04em;
+  background:linear-gradient(180deg,#fff 30%,#d9d3e8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero h1 em{font-style:normal;background:linear-gradient(100deg,#ffd6f0,var(--pink) 45%,#b9a4ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .en{font:12px var(--mono);letter-spacing:.42em;color:var(--mute);text-transform:uppercase}
+.hero p{margin:16px 0 0;font-size:17px;color:var(--ink2)}
+
+main{padding:8px 40px 80px;max-width:1440px;margin:0 auto}
+section{display:none}section.on{display:block;animation:rise .45s cubic-bezier(.2,.7,.2,1)}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}}
+.eb{display:flex;align-items:center;gap:12px;font:11px var(--mono);letter-spacing:.24em;color:var(--mute);text-transform:uppercase;margin:36px 0 10px}
+.eb::before{content:"";width:28px;height:1px;background:var(--line2)}
+.sh{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:22px}
+.sh h2{margin:0;font:800 30px/1.2 var(--sans);letter-spacing:-.01em}
+.sh span{color:var(--mute);font-size:14px}
+
+/* cards */
+.card{position:relative;border:1px solid var(--line);border-radius:16px;padding:22px 24px;margin-bottom:18px;
+  background:linear-gradient(140deg,rgba(26,24,38,.78),rgba(11,12,17,.82) 55%);box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+.card.hl{border-color:var(--pink-l);background:linear-gradient(90deg,rgba(248,172,225,.09),rgba(248,172,225,.02)),rgba(11,12,17,.82);box-shadow:0 0 40px -18px rgba(248,150,220,.55),inset 0 1px 0 rgba(255,236,248,.08)}
+.card.bl{border-color:var(--blue-l);box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 0 50px -30px var(--blue)}
+.card h2{display:flex;align-items:center;gap:10px;font:700 17px/1.4 var(--sans);margin:0 0 16px}
+.card h2::before{content:"";width:3px;height:14px;border-radius:2px;background:linear-gradient(var(--pink),#b9a4ff)}
+
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:10px;color:var(--ink2)}
+input[type=text],select,textarea{background:rgba(255,255,255,.03);color:var(--ink);border:1px solid var(--line2);border-radius:10px;padding:9px 12px;font:inherit;min-width:260px;outline:none;transition:border-color .2s,box-shadow .2s}
+input[type=text]::placeholder{color:#6d6c7e}
+input[type=text]:focus,select:focus,textarea:focus{border-color:var(--pink-l);box-shadow:0 0 0 3px rgba(248,172,225,.12)}
+select option{background:#14131c;color:var(--ink)}
+input[type=file]{color:var(--ink2);font:13px var(--sans)}
+input[type=file]::file-selector-button{margin-right:12px;padding:7px 16px;border-radius:999px;border:1px solid var(--line2);background:rgba(255,255,255,.04);color:var(--ink);font:inherit;cursor:pointer}
+input[type=checkbox]{accent-color:var(--pink)}
+textarea{width:100%;min-height:90px;font:12px var(--mono)}
+label{display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+
+button.b,button.g{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:9px 22px;cursor:pointer;font:600 14px var(--sans);transition:transform .15s,box-shadow .2s,border-color .2s,background .2s}
+button.b{color:#ffe6f5;border:1px solid var(--pink-l);background:linear-gradient(rgba(248,172,225,.2),rgba(248,172,225,.07)),rgba(16,13,22,.62);box-shadow:inset 0 1px 0 rgba(255,236,248,.16)}
+button.b::after{content:"↗";font-weight:400;opacity:.8}
+button.b:hover{border-color:var(--pink);box-shadow:inset 0 1px 0 rgba(255,236,248,.2),0 0 24px -6px rgba(248,150,220,.6);transform:translateY(-1px)}
+button.g{color:var(--ink);border:1px solid rgba(255,255,255,.26);background:transparent;font-weight:500}
+button.g:hover{border-color:rgba(255,255,255,.5);background:rgba(255,255,255,.04)}
+button:disabled{opacity:.4;cursor:default;transform:none}
+
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:13px}
+th,td{border-bottom:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+th{color:var(--mute);font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;background:rgba(14,13,20,.96);position:sticky;top:0;z-index:1;white-space:nowrap;vertical-align:middle}
+tbody tr{transition:background .15s}tbody tr:hover td{background:rgba(248,172,225,.035)}
+td{color:var(--ink2)}td:first-child{color:var(--ink);font-family:var(--mono);font-size:12px}
+.scroll{max-height:440px;overflow:auto;border:1px solid var(--line);border-radius:12px}
+.scroll::-webkit-scrollbar{width:8px;height:8px}.scroll::-webkit-scrollbar-corner{background:transparent}.scroll::-webkit-scrollbar-thumb{background:rgba(255,255,255,.12);border-radius:8px}
+.scroll tr:last-child td{border-bottom:0}
+
+.tag{display:inline-flex;align-items:center;gap:6px;padding:2px 10px;border-radius:99px;font:500 12px/1.6 var(--sans);letter-spacing:.04em;border:1px solid var(--line2);background:rgba(255,255,255,.04);color:var(--ink2);white-space:nowrap}
+.tag::before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor}
+.pass,.succeeded,.built{color:var(--ok);border-color:var(--ok-l);background:var(--ok-f)}
+.reject,.failed,.error,.not_built{color:var(--bad);border-color:var(--bad-l);background:var(--bad-f)}
+.ambiguous,.interrupted{color:var(--gold);border-color:var(--gold-l);background:var(--gold-f)}
+.running,.queued{color:var(--blue);border-color:var(--blue-l);background:var(--blue-f)}
+.running::before{animation:pulse 1.2s infinite}
+.err{color:var(--bad);white-space:pre-wrap;font:12px/1.6 var(--mono)}.mute{color:var(--mute)}
+.msg{padding:10px 16px;border-radius:12px;margin:10px 0;white-space:pre-wrap;font-size:13px;border:1px solid}
+.msg.e{background:var(--bad-f);color:#ffc9cb;border-color:var(--bad-l)}.msg.o{background:var(--ok-f);color:#c7f5df;border-color:var(--ok-l)}
+
+.kpi{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin:6px 0 16px}
+.kpi div{position:relative;border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:linear-gradient(160deg,rgba(248,172,225,.06),rgba(255,255,255,.01));overflow:hidden}
+.kpi div::after{content:"";position:absolute;right:-30px;top:-30px;width:80px;height:80px;border-radius:50%;background:radial-gradient(rgba(248,172,225,.18),transparent 70%)}
+.kpi b{display:block;font:800 28px/1.1 var(--sans);letter-spacing:-.02em;background:linear-gradient(180deg,#fff,#f3c6e4);-webkit-background-clip:text;background-clip:text;color:transparent}
+.kpi span{font:11px var(--mono);letter-spacing:.1em;color:var(--mute);text-transform:uppercase}
+
+.ev{display:grid;grid-template-columns:minmax(300px,1fr) minmax(320px,1fr);gap:20px}
+.imgwrap{position:relative;display:inline-block;max-width:100%;border-radius:10px;overflow:visible}
+.imgwrap img{max-width:100%;display:block;border:1px solid var(--line2);border-radius:10px}
+.box{position:absolute;border:1.5px solid var(--pink);background:rgba(248,172,225,.12);border-radius:3px;box-shadow:0 0 0 1px rgba(0,0,0,.35),0 0 14px rgba(248,172,225,.45)}
+.box i{position:absolute;top:-20px;left:-1px;background:var(--pink);color:#1a0f18;font:700 11px/18px var(--mono);font-style:normal;padding:0 6px;border-radius:4px}
+pre{background:rgba(0,0,0,.35);border:1px solid var(--line);color:var(--ink2);padding:12px 14px;border-radius:10px;font:12px/1.65 var(--mono);white-space:pre-wrap;max-height:320px;overflow:auto;margin:0}
+a{color:var(--pink);cursor:pointer;text-decoration:none;border-bottom:1px solid rgba(248,172,225,.35);transition:border-color .2s}
+a:hover{border-bottom-color:var(--pink)}
+p.mute{font-size:13px;margin:14px 0 0}
+h3{font:700 15px var(--sans);margin:18px 0 10px}
+footer{max-width:1440px;margin:0 auto;padding:22px 40px 40px;border-top:1px solid var(--line);display:flex;justify-content:space-between;font:11px var(--mono);letter-spacing:.18em;color:#5d5c6c;text-transform:uppercase}
+@media (max-width:900px){header{flex-wrap:wrap;padding:12px 18px}nav{margin-left:0;overflow-x:auto}.hero,main,footer{padding-left:18px;padding-right:18px}.ev{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-<header><h1>AI 商品审核官 · 控制台</h1><div class="st" id="st">加载中…</div></header>
-<nav id="nav">
-  <button data-t="rules" class="on">规则管理</button>
-  <button data-t="builds">构建状态</button>
-  <button data-t="runs">审核运行与证据</button>
-  <button data-t="versions">版本对比与发布</button>
-  <button data-t="plugins">插件配置</button>
-</nav>
+<header>
+  <div class="brand"><span class="mk">✦</span><b>AUDIT&nbsp;OFFICER</b><small>商品审核官</small></div>
+  <nav id="nav">
+    <button data-t="rules" class="on">规则管理</button>
+    <button data-t="builds">构建状态</button>
+    <button data-t="runs">审核运行与证据</button>
+    <button data-t="versions">版本对比与发布</button>
+    <button data-t="plugins">插件配置</button>
+  </nav>
+</header>
+<div class="hero">
+  <div class="meta"><span>✦ OPERATOR CONSOLE</span><span class="sep"></span><span>PROTOCOL 1.3.1</span><span class="live" id="st">加载中…</span></div>
+  <h1>AI <em>商品审核官</em></h1>
+  <div class="en">Rule-driven product compliance audit</div>
+  <p>规则进来，证据出去：每一个结论都能追溯到原图上的一处位置。</p>
+</div>
 <main>
 <!-- 规则管理 -->
 <section id="rules" class="on">
-  <div class="card"><h2>导入规则（JSONL）</h2>
+  <div class="eb">Rules · Import & Catalog</div><div class="sh"><h2>规则管理</h2><span>导入、幂等校验与逐行错误定位</span></div>
+  <div class="card hl"><h2>导入规则（JSONL）</h2>
     <div class="row"><input type="text" id="rpath" placeholder="服务器本地路径，如 rules/rules.jsonl" value="rules/rules.jsonl"><button class="b" onclick="importPath()">从路径导入</button></div>
     <div class="row"><input type="file" id="rfile" accept=".jsonl,.json,.txt"><button class="g" onclick="importFile()">上传文件导入</button></div>
     <div id="imsg"></div>
@@ -66,7 +166,8 @@ a{color:var(--acc);cursor:pointer}
 
 <!-- 构建状态 -->
 <section id="builds">
-  <div class="card"><h2>发起构建</h2>
+  <div class="eb">Builds · Artifacts</div><div class="sh"><h2>构建状态</h2><span>真实子进程构建 · 失败可重试与续跑</span></div>
+  <div class="card hl"><h2>发起构建</h2>
     <div class="row"><button class="b" onclick="build('all')">批量构建全部规则</button>
       <select id="brule"></select><button class="g" onclick="build('rule')">单规则构建</button></div>
     <div id="bmsg"></div>
@@ -81,7 +182,8 @@ a{color:var(--acc);cursor:pointer}
 
 <!-- 审核运行与证据 -->
 <section id="runs">
-  <div class="card"><h2>发起审核运行</h2>
+  <div class="eb">Runs · Evidence</div><div class="sh"><h2>审核运行与证据</h2><span>结论、原因码与原图证据框</span></div>
+  <div class="card hl"><h2>发起审核运行</h2>
     <div class="row"><span>构建产物</span><select id="rbuild"></select></div>
     <div class="row"><span>输入 tasks.jsonl</span><input type="text" id="rinput" style="min-width:520px"></div>
     <div class="row"><span>参考答案（可选）</span><input type="text" id="rrefs" style="min-width:520px"></div>
@@ -102,6 +204,7 @@ a{color:var(--acc);cursor:pointer}
 
 <!-- 版本 -->
 <section id="versions">
+  <div class="eb">Versions · Release</div><div class="sh"><h2>版本对比与发布</h2><span>登记、激活、回滚与运行对比</span></div>
   <div class="card"><h2>已登记版本 <span class="mute" id="vactive"></span></h2>
     <div class="row"><select id="vbuild"></select><input type="text" id="vname" placeholder="版本名（可空）" style="min-width:140px">
       <select id="vkind"><option value="baseline">baseline</option><option value="candidate">candidate</option></select>
@@ -112,7 +215,7 @@ a{color:var(--acc);cursor:pointer}
     <div class="row" style="margin-top:8px"><button class="g" onclick="rollback()">回滚到上一个激活版本</button></div>
     <h2 style="margin-top:16px">版本历史</h2><div class="scroll"><table><thead><tr><th>事件</th><th>版本</th><th>来自</th><th>sha256</th><th>时间</th></tr></thead><tbody id="htbody"></tbody></table></div>
   </div>
-  <div class="card"><h2>运行结果对比（同规则同版本内比较）</h2>
+  <div class="card bl"><h2>运行结果对比（同规则同版本内比较）</h2>
     <div class="row">基线运行 <select id="ca"></select> 候选运行 <select id="cb"></select><button class="b" onclick="compare()">对比</button></div>
     <div id="cres"></div>
   </div>
@@ -123,12 +226,14 @@ a{color:var(--acc);cursor:pointer}
 
 <!-- 插件 -->
 <section id="plugins">
+  <div class="eb">Plugins · Evaluation</div><div class="sh"><h2>插件配置</h2><span>隔离进程中的评测插件</span></div>
   <div class="card"><h2>评测插件</h2>
     <table><thead><tr><th>插件</th><th>版本</th><th>入口</th><th>超时(s)</th><th>调用次数</th><th>状态</th><th></th></tr></thead><tbody id="pltbody"></tbody></table>
     <p class="mute">停用的插件不会被调用（调用次数不增加），其报告返回 plugin_disabled。</p>
   </div>
 </section>
 </main>
+<footer><span>✦ Audit Officer Console</span><span>Local · Deterministic · Traceable</span></footer>
 <script>
 const $=s=>document.querySelector(s);let RULES=[],JOBS=[],RUN=null,TIMER=null;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
