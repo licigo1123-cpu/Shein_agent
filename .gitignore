@@ -7,3 +7,5 @@ __pycache__/
 /var/
 .env
 /data/
+# human-made cases (uploaded photos, cases.csv, locks, reports) stay local; ./run.sh cases creates the folder
+/human_cases/

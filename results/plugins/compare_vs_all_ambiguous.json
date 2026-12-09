@@ -173,12 +173,12 @@
   "errors": [],
   "framework": {
     "invoked": true,
-    "elapsed_ms": 68.1597919901833,
+    "elapsed_ms": 72.67687504645437,
     "timeout_seconds": 120,
     "isolation": "subprocess+serialized copies",
     "input_sha256": {
       "inputs": "96ef0116ad40d1e8303c6da4249cbdeebef571ad3ecc1ba49b82daafcac081e5",
-      "outputs": "85901151ca604fa8c2b1d48ca06dbbda1523f3d455b136bb6ef394d7b694fd24",
+      "outputs": "7b9d29be2b0f89fa0256be546b24bd2e28321334a906e49ed235fb6feb2e7806",
       "references": "c1cc05e80d5a9833de21a9dbad016881f75244f32de0fcd8eb85f54c0fbe887f",
       "baseline": "232f02a29ad501b8efd5d0ccb62117ff5e66812c7b372d5616d95e024d40c756"
     },

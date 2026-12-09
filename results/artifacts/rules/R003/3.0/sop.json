@@ -31,7 +31,7 @@
       },
       {
         "path": "engine/perception.py",
-        "sha256": "7806534b09a734347d73421d0c02137fb10001eb39dd04031e0472e1cf827f3b"
+        "sha256": "bb72a69c9c0624cd51947fa0409e2aef60182d5166604d81bf08dd764206a914"
       },
       {
         "path": "engine/runner.py",
@@ -87,7 +87,7 @@
       "ocr_models": "PP-OCR ONNX (rapidocr default det/cls/rec)",
       "ocr_version": "unknown",
       "opencv": "5.1.0",
-      "perception_version": "perception-1.2",
+      "perception_version": "perception-1.3",
       "vision_assist": {
         "crop_padding": 0.012,
         "enabled": false,

@@ -3,6 +3,7 @@ import argparse
 import json
 import os
 import sys
+from pathlib import Path
 
 from . import PROTOCOL_VERSION
 
@@ -62,6 +63,13 @@ def main(argv=None):
     ar.add_argument("--references", required=True)
     ar.add_argument("--inputs", required=True)
     ar.add_argument("--out", default=None)
+    hc = sp.add_parser("cases", help="run human-made cases from a folder of uploaded images + cases.csv")
+    hc.add_argument("--dir", default=str(Path(__file__).resolve().parents[2] / "human_cases"))
+    hc.add_argument("--artifacts", default=None)
+    hc.add_argument("--relock", action="store_true", help="accept edited expectations and lock them again")
+    hc.add_argument("--no-cache", action="store_true")
+    hc.add_argument("--assist-mode", choices=["artifact", "off", "shadow", "gated"], default="artifact")
+    hc.add_argument("--assist-model", default=None)
     sv = sp.add_parser("serve", help="start the operator console")
     sv.add_argument("--port", type=int, default=int(os.environ.get("AUDIT_PORT", 8765)))
     sv.add_argument("--host", default="127.0.0.1")
@@ -116,6 +124,26 @@ def main(argv=None):
     if args.command == "registry":
         from . import registry
         print(json.dumps(registry.cli(args), ensure_ascii=False, indent=2))
+        return 0
+    if args.command == "cases":
+        from .human_cases import CaseError, run_cases, write_param_sheet, ROOT as _R
+        override = None
+        if args.assist_mode != "artifact":
+            override = {"mode": args.assist_mode, "model": args.assist_model, "gated_triggers": None}
+        try:
+            s, rows, problems = run_cases(args.dir, args.artifacts, relock=args.relock, use_cache=not args.no_cache,
+                                          assist_override=override)
+        except CaseError as e:
+            print(f"错误：{e}", file=sys.stderr)
+            return 2
+        write_param_sheet(args.artifacts or _R / "results" / "artifacts", Path(args.dir).expanduser() / "规则参数对照.md")
+        for r in rows:
+            print(f"  {r['id']:<16} {r['rule']:<10} 期望 {r['expected']:<10} 系统 {r['actual']:<10} {r['verdict']}")
+        for p in problems:
+            print(f"  第 {p['row']} 行 {p['id']}：{p['error']}" if p["row"] else f"  {p['id']}：{p['error']}")
+        print(f"一致 {s['agree']} / 不一致 {s['disagree']} / 执行失败 {s['failed']} / 仅观察 {s['observe_only']} / 行错误 {s['row_errors']}"
+              + (f" / ⚠ 锁定后被修改 {s['changed_after_lock']}" if s["changed_after_lock"] else ""))
+        print(f"报告：{Path(args.dir).expanduser() / 'out' / 'report.md'}")
         return 0
     if args.command == "serve":
         from .product.server import serve

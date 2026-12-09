@@ -21,7 +21,7 @@ from pathlib import Path
 
 import numpy as np
 
-VERSION = "perception-1.2"
+VERSION = "perception-1.3"
 
 _OCR = None
 
@@ -324,7 +324,15 @@ def _side_status(lum, sat, rect, occ_px, outward=True):
     return res
 
 
-def _fill_kind(img, rect):
+# photographed labels: paper is never digitally white, so a rect also counts as a white label when its
+# interior is a uniform, neutral, fairly bright surface clearly brighter than what surrounds it
+PHOTO_LABEL_MIN = 190      # median channel minimum of the interior
+PHOTO_LABEL_CHROMA = 14    # max - min channel of the interior median (neutral paper, not a coloured panel)
+PHOTO_LABEL_UNIFORM = 0.6  # share of interior pixels within +-18 of the median luminance
+PHOTO_LABEL_CONTRAST = 35  # interior median luminance minus surrounding ring median luminance
+
+
+def _fill_kind(img, rect, lum=None):
     x1, y1, x2, y2 = rect
     reg = img[y1 + 3:y2 - 3, x1 + 3:x2 - 3]
     if reg.size == 0:
@@ -332,7 +340,35 @@ def _fill_kind(img, rect):
     med = np.median(reg.reshape(-1, 3), axis=0)
     if med.min() >= 250:
         return "white"
+    if lum is not None and _photo_label(lum, rect, med):
+        return "white"
     return "light" if med.min() >= 225 else "other"
+
+
+def _photo_label(lum, rect, med):
+    if med.min() < PHOTO_LABEL_MIN or med.max() - med.min() > PHOTO_LABEL_CHROMA:
+        return False
+    h, w = lum.shape
+    x1, y1, x2, y2 = rect
+    inner = lum[y1 + 3:y2 - 3, x1 + 3:x2 - 3].astype(np.int16)
+    m_in = float(np.median(inner))
+    if float((np.abs(inner - m_in) <= 18).mean()) < PHOTO_LABEL_UNIFORM:
+        return False
+    gap, band = 6, 14  # skip the border stroke, then sample the surface around the rect
+    ring = []
+    for sy, sx in ((slice(max(0, y1 - gap - band), max(0, y1 - gap)), slice(x1, x2)),
+                   (slice(min(h, y2 + gap), min(h, y2 + gap + band)), slice(x1, x2)),
+                   (slice(y1, y2), slice(max(0, x1 - gap - band), max(0, x1 - gap))),
+                   (slice(y1, y2), slice(min(w, x2 + gap), min(w, x2 + gap + band)))):
+        r = lum[sy, sx]
+        if r.size:
+            ring.append(r.ravel())
+    if not ring:
+        return False
+    ring = np.concatenate(ring)
+    if ring.size < 200:  # rect touches the image edge on most sides: no reliable surrounding
+        return False
+    return m_in - float(np.median(ring)) >= PHOTO_LABEL_CONTRAST
 
 
 def _marks(img, lum, sat, hsv, rects_px, text_px, occ_px):
@@ -471,7 +507,7 @@ def perceive(path):
     for i, r in enumerate(rects_px):
         sides = _side_status(lum, sat, r["px"], occ) if r["src"] == "white" else {k: "border" for k in ("top", "bottom", "left", "right")}
         rects.append({"id": f"r{i}", "bbox": _nb(r["px"], w, h), "px": r["px"], "src": r["src"],
-                      "fill": _fill_kind(img, r["px"]), "sides": sides})
+                      "fill": _fill_kind(img, r["px"], lum), "sides": sides})
     # parents (smallest strictly containing rect)
     for r in rects:
         best = None

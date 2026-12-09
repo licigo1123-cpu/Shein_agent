@@ -256,12 +256,12 @@
   "note": "label_only_accuracy is diagnostic only; official totals come from organizer trusted code.",
   "framework": {
     "invoked": true,
-    "elapsed_ms": 47.07408300600946,
+    "elapsed_ms": 49.09641691483557,
     "timeout_seconds": 120,
     "isolation": "subprocess+serialized copies",
     "input_sha256": {
       "inputs": "1d3530bd81ba2192dff9267dcd973bdba298f7cc7f745b05b1e559bd1655e411",
-      "outputs": "44718c5097e6d086c63adabc31563f2a91f96a0d80c05ca407ec2aebbdad2b64",
+      "outputs": "6a66420426861a8d84a7e998f42d0155ab1b9a7e0c2ed99ea4d313d1ff296c5b",
       "references": "265f474cc74ffffdd54e2910137b55779cf4392a73e05b9f2f0f1ed896d50742",
       "baseline": null
     },
