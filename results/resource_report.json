@@ -7,8 +7,24 @@
     "ocr_version": "unknown",
     "ocr_models": "PP-OCR ONNX (rapidocr default det/cls/rec)",
     "opencv": "5.1.0",
-    "perception_version": "perception-1.1",
-    "llm": null
+    "perception_version": "perception-1.2",
+    "llm": null,
+    "vision_assist": {
+      "mode": "off",
+      "timeout_seconds": 20,
+      "max_calls_per_unit": 6,
+      "max_output_chars": 400,
+      "crop_padding": 0.012,
+      "gated_triggers": [
+        "glyph",
+        "low_confidence",
+        "missing_key"
+      ],
+      "note": "mode: off（默认，不调用）| shadow（结论始终由本地流程给出，AI 判断只作参考写入轨迹和原因，并标记待复核）| gated（采用 AI 辅助后的结论，但只允许更谨慎，或两路读数一致时才从不可读改为可读；gated_triggers 限定哪些触发条件可以改变结论）。开启时需设置 model；端点与密钥只通过环境变量 OPENAI_BASE_URL / OPENAI_API_KEY 提供",
+      "model": null,
+      "enabled": false,
+      "prompt_version": "assist-1"
+    }
   },
   "hardware": {
     "machine": "arm64",
@@ -17,9 +33,9 @@
     "gpu": null
   },
   "wall_seconds": {
-    "build_62_rules": 0.35,
-    "infer_64_units": 0.24,
-    "annotate_3_targets": 0.26
+    "build_62_rules": 0.42,
+    "infer_64_units": 74.84,
+    "annotate_3_targets": 0.37
   },
   "infer_stats": {
     "units": 64,

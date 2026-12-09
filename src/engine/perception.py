@@ -21,7 +21,7 @@ from pathlib import Path
 
 import numpy as np
 
-VERSION = "perception-1.1"
+VERSION = "perception-1.2"
 
 _OCR = None
 
@@ -158,23 +158,33 @@ def _occluders(img, lum, sat, text_px):
 # contradiction corrects the character; a ratio between the bands marks the token glyph_uncertain.
 SIMILAR = set("0Oo1Il")
 O_LETTER, O_DIGIT, I_DIGIT, I_LETTER = 0.83, 0.79, 0.22, 0.17  # ratios after Otsu binarisation
+LEAN_MARGIN = 0.008  # inside the uncertain band, a ratio this far from the band centre is a (weak) lean
+
+
+def _lean(r, lo, hi):
+    """Weak local preference inside an uncertain band: 'letter' / 'digit' / None (no lean)."""
+    mid = (lo + hi) / 2
+    if abs(r - mid) < LEAN_MARGIN:
+        return None
+    return ("letter" if r > mid else "digit") if (lo, hi) == (O_DIGIT, O_LETTER) else ("digit" if r > mid else "letter")
 
 
 def _glyph_check(lum, t):
+    """Return (text, uncertain, leans).  leans: {tail_index: 'letter'|'digit'|None} for uncertain glyphs."""
     import cv2
     txt = t["text"].strip()
     tail = re.split(r"[:：]", txt)[-1]
     chars = [c for c in tail if not c.isspace()]
     if not chars or not (SIMILAR & set(chars)):
-        return txt, None
+        return txt, None, {}
     if not (any(c.isdigit() for c in chars) and any(c.isascii() and c.isalpha() for c in chars)):
-        return txt, None
+        return txt, None, {}
     if not all(c.isascii() for c in chars):
-        return txt, None
+        return txt, None, {}
     x1, y1, x2, y2 = [int(round(v)) for v in t["px"]]
     crop = lum[max(0, y1 - 2):y2 + 2, max(0, x1 - 2):x2 + 2].astype(np.uint8)
     if crop.size == 0:
-        return txt, None
+        return txt, None, {}
     _, bw = cv2.threshold(crop, 0, 1, cv2.THRESH_BINARY_INV + cv2.THRESH_OTSU)
     n, _, st, _ = cv2.connectedComponentsWithStats(bw, 8)
     comps = [list(st[i][:4]) for i in range(1, n) if st[i][4] >= 3]
@@ -188,18 +198,18 @@ def _glyph_check(lum, t):
         else:
             merged.append([x, y, w, h])
     if len(merged) < len(chars):
-        return txt, None
+        return txt, None, {}
     glyphs = merged[-len(chars):]
     hs = sorted(g[3] for g, c in zip(glyphs, chars) if c.isalnum())
     if not hs:
-        return txt, None
+        return txt, None, {}
     med = hs[len(hs) // 2]
     for g, c in zip(glyphs, chars):  # sanity: the mapping must look like the string
         if c == "-" and not (g[3] < 0.45 * med and g[2] > g[3]):
-            return txt, None
+            return txt, None, {}
         if c.isalnum() and g[3] < 0.6 * med:
-            return txt, None
-    out, uncertain = list(chars), False
+            return txt, None, {}
+    out, uncertain, leans = list(chars), False, {}
     for k, (g, c) in enumerate(zip(glyphs, chars)):
         r = g[2] / float(g[3])
         if c in "0Oo":
@@ -209,6 +219,7 @@ def _glyph_check(lum, t):
                 out[k] = "0"
             else:
                 uncertain = True
+                leans[k] = _lean(r, O_DIGIT, O_LETTER)
         elif c in "1Il":
             if r >= I_DIGIT:
                 out[k] = "1"
@@ -216,13 +227,14 @@ def _glyph_check(lum, t):
                 out[k] = c if c in "Il" else "I"
             else:
                 uncertain = True
+                leans[k] = _lean(r, I_LETTER, I_DIGIT)
     if out == chars:
-        return txt, uncertain
+        return txt, uncertain, leans
     fixed, it = [], iter(out)
     head = txt[:len(txt) - len(tail)] if tail else txt
     for c in tail:
         fixed.append(c if c.isspace() else next(it))
-    return head + "".join(fixed), uncertain
+    return head + "".join(fixed), uncertain, leans
 
 
 def _white_rects(img, lum):
@@ -477,7 +489,7 @@ def perceive(path):
     header = {"text": None, "kind": None, "face": None}
     for i, t in enumerate(texts_px):
         b = _nb(t["px"], w, h)
-        txt, glyph_uncertain = _glyph_check(lum, t)
+        txt, glyph_uncertain, leans = _glyph_check(lum, t)
         role = "content"
         if b[1] < 0.15 and HEADER_RE.match(txt.replace("／", "/")) and header["text"] is None:
             m = HEADER_RE.match(txt.replace("／", "/"))
@@ -490,6 +502,7 @@ def perceive(path):
             item["ocr_text"] = t["text"].strip()
         if glyph_uncertain:
             item["glyph_uncertain"] = True
+            item["glyph_lean"] = {str(k): v for k, v in sorted(leans.items())}  # value-tail index -> lean
         texts.append(item)
     scene = {
         "version": VERSION, "w": w, "h": h, "header": header, "texts": texts,

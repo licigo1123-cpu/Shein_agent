@@ -7,6 +7,9 @@ cd "$(dirname "$0")/.."
 PKG="${PKG:-${AUDIT_PACKAGE_DIR:-}}"
 if [ -z "$PKG" ] && [ -d data/package ]; then PKG=data/package; fi
 [ -n "$PKG" ] || { echo "set PKG=/path/to/O2_AI商品审核官_资料包" >&2; exit 2; }
+PKG="${PKG/#\~/$HOME}"   # a literal ~ (e.g. passed through env) is not expanded by the shell
+# validate the package BEFORE touching results/, so a wrong path never wipes the committed results
+[ -f "$PKG/03_公开开发集/inputs/audit_inputs.jsonl" ] || { echo "资料包路径无效：$PKG（应包含 03_公开开发集/inputs/audit_inputs.jsonl）" >&2; exit 2; }
 mkdir -p data
 [ "$PKG" = data/package ] || ln -sfn "$(cd "$PKG" && pwd)" data/package
 P=data/package

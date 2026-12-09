@@ -84,7 +84,7 @@
   <text x="78" y="596" class="s" font-size="13.5">OpenCV：标签框 / 遮挡块 / 连接线</text>
   <text x="78" y="620" class="s" font-size="13.5">图形标记 / 页框 / 颜色</text>
   <text x="78" y="644" class="s" font-size="13.5">字形复核 O/0、I/1（宽高比）</text>
-  <text x="78" y="672" class="m" font-size="12">按材料 sha256 + 感知版本缓存</text>
+  <text x="78" y="672" class="m" font-size="12">可选：视觉模型转写复核 off · shadow · gated</text>
   <path d="M398 602 H436" class="lnP" marker-end="url(#arP)"/>
 
   <!-- 2 views -->
@@ -168,7 +168,7 @@
     <rect x="1080" y="962" width="112" height="26" rx="13" class="pillN"/><text x="1136" y="980" text-anchor="middle" class="s">开发集 64/64</text>
     <rect x="1198" y="962" width="104" height="26" rx="13" class="pillN"/><text x="1250" y="980" text-anchor="middle" class="s">合成 20/20</text>
     <rect x="1308" y="962" width="104" height="26" rx="13" class="pillN"/><text x="1360" y="980" text-anchor="middle" class="s">压力 81/81</text>
-    <rect x="1418" y="962" width="124" height="26" rx="13" class="pillN"/><text x="1480" y="980" text-anchor="middle" class="s">pytest 38 通过</text>
+    <rect x="1418" y="962" width="124" height="26" rx="13" class="pillN"/><text x="1480" y="980" text-anchor="middle" class="s">pytest 57 通过</text>
   </g>
   <text x="1080" y="1006" class="m" font-size="12">cost_units = null（无付费调用）· 无需 GPU / API Key</text>
 </svg>

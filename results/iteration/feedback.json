@@ -1,7 +1,7 @@
 {
   "schema_version": "1.3.1",
   "feedback_id": "repo-demo",
-  "base_artifact_sha256": "e0ddf670e84f074bae86e36aaa4cd0d8ba9f4b8ebb1333ad754fe43406e6c69c",
+  "base_artifact_sha256": "405eded6f9183bb59f8ea98fe3b8b0827189105525dc46be600c8b571c0a8069",
   "items": [
     {
       "packet_id": "demo-1",

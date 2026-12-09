@@ -1,25 +1,30 @@
 {
   "engine_files": {
     "__init__.py": "958fc54e13d117ab064ffba22f9624a7ea893d69baa471d7332a462211fc50e3",
+    "assist.py": "3e309cd8cb964d3388350a75e41890fd45745634587be444204b0b3a5ce83074",
     "capabilities/__init__.py": "5d02b792ab711a14ea986f005e41b748167f4b5c649e9d7db8db4b5034b4f5de",
-    "capabilities/common.py": "0d2aa64bdca3a97108076a36d41c473b07051179f4ffa4d0467b283eed7826cd",
-    "capabilities/fieldcheck.py": "a53ff6b4e060e55830f448f20c022c2f80a0bfcb8acd1adbf39796ac34dd6d78",
+    "capabilities/common.py": "1302be65a5f6dda80247e8e2467d19332b2d2b9fe0a82b4cedc79347d1ebe505",
+    "capabilities/fieldcheck.py": "901a7e400de58a5acfdd43dfe4ad3030f846b8c24de331acd2189751c6d05d01",
     "capabilities/layout.py": "ca2eb35404dfbfd56b3575e8ad3da4429ce7e0ac070b9eadd293cd4b9f7dfc61",
     "capabilities/marks.py": "830f903580095b993ea13f2d71961820a8db3a494079a68b176bb45757242c6d",
     "capabilities/phrases.py": "5b52d562c0f7b5c4d5931a6a2e55476948eb99448b129274f96bc5ea92a44be2",
     "dates.py": "1743a4d9d513c2d72f840d05850a4a79c6e5a1654e0b7fce28d1fcfb34037556",
     "decision.py": "2e1733d7190a90d4a105f7496f6868ab608e6d2ffdee6ee64ce528f7e15eb426",
-    "perception.py": "ff16c387f24d29c0672fd2b51ce0a96093f68fcb51384b44b1807ccefec22ceb",
-    "runner.py": "0ac114316dd5e15205427573d3130bb361ddbd5149388128729e9545dee4d244",
+    "perception.py": "7806534b09a734347d73421d0c02137fb10001eb39dd04031e0472e1cf827f3b",
+    "runner.py": "ebb39155fa964ea9b8683e88c3f22bffc8fb3afa7a0925cc0297ed28a231d077",
     "text.py": "e38a50ad93b0b4d2b0782241723689f04b671daf1712226cea14a95cf487ba9a",
     "units.py": "09d5ac21cb84a081ddf1bc0eaa3190f0db8093819577d4b8e9fb0f723254d5d0",
-    "views.py": "fcab3d124d1ed22117e2d1a86146cdf6fa74b7420686be6fa7839232a7f5c262"
+    "views.py": "a0b7b20d430a6b384a189865004a95a38926f815e8d67fbcd78ade3af84b71c0"
   },
   "module_closure": {
     "__init__.py": [
       "__init__.py"
     ],
+    "assist.py": [
+      "assist.py"
+    ],
     "capabilities/__init__.py": [
+      "assist.py",
       "capabilities/__init__.py",
       "capabilities/common.py",
       "capabilities/fieldcheck.py",
@@ -37,6 +42,7 @@
       "text.py"
     ],
     "capabilities/fieldcheck.py": [
+      "assist.py",
       "capabilities/common.py",
       "capabilities/fieldcheck.py",
       "dates.py",
@@ -45,6 +51,7 @@
       "units.py"
     ],
     "capabilities/layout.py": [
+      "assist.py",
       "capabilities/common.py",
       "capabilities/fieldcheck.py",
       "capabilities/layout.py",
@@ -54,6 +61,7 @@
       "units.py"
     ],
     "capabilities/marks.py": [
+      "assist.py",
       "capabilities/common.py",
       "capabilities/fieldcheck.py",
       "capabilities/layout.py",
@@ -79,6 +87,7 @@
       "perception.py"
     ],
     "runner.py": [
+      "assist.py",
       "capabilities/__init__.py",
       "capabilities/common.py",
       "decision.py",
@@ -100,6 +109,7 @@
   },
   "rules": {
     "B001@3.0": [
+      "engine/assist.py",
       "engine/capabilities/__init__.py",
       "engine/capabilities/common.py",
       "engine/capabilities/fieldcheck.py",
@@ -113,6 +123,7 @@
       "engine/views.py"
     ],
     "B001@3.1": [
+      "engine/assist.py",
       "engine/capabilities/__init__.py",
       "engine/capabilities/common.py",
       "engine/capabilities/fieldcheck.py",
@@ -126,6 +137,7 @@
       "engine/views.py"
     ],
     "R001@3.0": [
+      "engine/assist.py",
       "engine/capabilities/__init__.py",
       "engine/capabilities/common.py",
       "engine/capabilities/fieldcheck.py",
@@ -139,6 +151,7 @@
       "engine/views.py"
     ],
     "R002@3.0": [
+      "engine/assist.py",
       "engine/capabilities/__init__.py",
       "engine/capabilities/common.py",
       "engine/capabilities/fieldcheck.py",
@@ -152,6 +165,7 @@
       "engine/views.py"
     ],
     "R003@3.0": [
+      "engine/assist.py",
       "engine/capabilities/__init__.py",
       "engine/capabilities/common.py",
       "engine/capabilities/fieldcheck.py",
@@ -165,6 +179,7 @@
       "engine/views.py"
     ],
     "R004@3.0": [
+      "engine/assist.py",
       "engine/capabilities/__init__.py",
       "engine/capabilities/common.py",
       "engine/capabilities/fieldcheck.py",
@@ -178,6 +193,7 @@
       "engine/views.py"
     ],
     "R005@3.0": [
+      "engine/assist.py",
       "engine/capabilities/__init__.py",
       "engine/capabilities/common.py",
       "engine/capabilities/fieldcheck.py",
@@ -191,6 +207,7 @@
       "engine/views.py"
     ],
     "R006@3.0": [
+      "engine/assist.py",
       "engine/capabilities/__init__.py",
       "engine/capabilities/common.py",
       "engine/capabilities/fieldcheck.py",
@@ -204,6 +221,7 @@
       "engine/views.py"
     ],
     "R007@3.0": [
+      "engine/assist.py",
       "engine/capabilities/__init__.py",
       "engine/capabilities/common.py",
       "engine/capabilities/fieldcheck.py",
@@ -216,6 +234,7 @@
       "engine/views.py"
     ],
     "R008@3.0": [
+      "engine/assist.py",
       "engine/capabilities/__init__.py",
       "engine/capabilities/common.py",
       "engine/capabilities/fieldcheck.py",
@@ -228,6 +247,7 @@
       "engine/views.py"
     ],
     "R009@3.0": [
+      "engine/assist.py",
       "engine/capabilities/__init__.py",
       "engine/capabilities/common.py",
       "engine/capabilities/fieldcheck.py",
@@ -240,6 +260,7 @@
       "engine/views.py"
     ],
     "R010@3.0": [
+      "engine/assist.py",
       "engine/capabilities/__init__.py",
       "engine/capabilities/common.py",
       "engine/capabilities/fieldcheck.py",
@@ -252,6 +273,7 @@
       "engine/views.py"
     ],
     "R011@3.0": [
+      "engine/assist.py",
       "engine/capabilities/__init__.py",
       "engine/capabilities/common.py",
       "engine/capabilities/fieldcheck.py",
@@ -264,6 +286,7 @@
       "engine/views.py"
     ],
     "R012@3.0": [
+      "engine/assist.py",
       "engine/capabilities/__init__.py",
       "engine/capabilities/common.py",
       "engine/capabilities/fieldcheck.py",
@@ -276,6 +299,7 @@
       "engine/views.py"
     ],
     "R013@3.0": [
+      "engine/assist.py",
       "engine/capabilities/__init__.py",
       "engine/capabilities/common.py",
       "engine/capabilities/fieldcheck.py",
@@ -288,6 +312,7 @@
       "engine/views.py"
     ],
     "R014@3.0": [
+      "engine/assist.py",
       "engine/capabilities/__init__.py",
       "engine/capabilities/common.py",
       "engine/capabilities/fieldcheck.py",
@@ -300,6 +325,7 @@
       "engine/views.py"
     ],
     "R015@3.0": [
+      "engine/assist.py",
       "engine/capabilities/__init__.py",
       "engine/capabilities/common.py",
       "engine/capabilities/fieldcheck.py",
@@ -312,6 +338,7 @@
       "engine/views.py"
     ],
     "R016@3.0": [
+      "engine/assist.py",
       "engine/capabilities/__init__.py",
       "engine/capabilities/common.py",
       "engine/capabilities/fieldcheck.py",
@@ -324,6 +351,7 @@
       "engine/views.py"
     ],
     "R017@3.0": [
+      "engine/assist.py",
       "engine/capabilities/__init__.py",
       "engine/capabilities/common.py",
       "engine/capabilities/fieldcheck.py",
@@ -336,6 +364,7 @@
       "engine/views.py"
     ],
     "R018@3.0": [
+      "engine/assist.py",
       "engine/capabilities/__init__.py",
       "engine/capabilities/common.py",
       "engine/capabilities/fieldcheck.py",
@@ -348,6 +377,7 @@
       "engine/views.py"
     ],
     "R019@3.0": [
+      "engine/assist.py",
       "engine/capabilities/__init__.py",
       "engine/capabilities/common.py",
       "engine/capabilities/fieldcheck.py",
@@ -361,6 +391,7 @@
       "engine/views.py"
     ],
     "R020@3.0": [
+      "engine/assist.py",
       "engine/capabilities/__init__.py",
       "engine/capabilities/common.py",
       "engine/capabilities/fieldcheck.py",
@@ -374,6 +405,7 @@
       "engine/views.py"
     ],
     "R021@3.0": [
+      "engine/assist.py",
       "engine/capabilities/__init__.py",
       "engine/capabilities/common.py",
       "engine/capabilities/fieldcheck.py",
@@ -387,6 +419,7 @@
       "engine/views.py"
     ],
     "R022@3.0": [
+      "engine/assist.py",
       "engine/capabilities/__init__.py",
       "engine/capabilities/common.py",
       "engine/capabilities/fieldcheck.py",
@@ -400,6 +433,7 @@
       "engine/views.py"
     ],
     "R023@3.0": [
+      "engine/assist.py",
       "engine/capabilities/__init__.py",
       "engine/capabilities/common.py",
       "engine/capabilities/fieldcheck.py",
@@ -413,6 +447,7 @@
       "engine/views.py"
     ],
     "R024@3.0": [
+      "engine/assist.py",
       "engine/capabilities/__init__.py",
       "engine/capabilities/common.py",
       "engine/capabilities/fieldcheck.py",
@@ -426,6 +461,7 @@
       "engine/views.py"
     ],
     "R025@3.0": [
+      "engine/assist.py",
       "engine/capabilities/__init__.py",
       "engine/capabilities/common.py",
       "engine/capabilities/fieldcheck.py",
@@ -440,6 +476,7 @@
       "engine/views.py"
     ],
     "R026@3.0": [
+      "engine/assist.py",
       "engine/capabilities/__init__.py",
       "engine/capabilities/common.py",
       "engine/capabilities/fieldcheck.py",
@@ -454,6 +491,7 @@
       "engine/views.py"
     ],
     "R027@3.0": [
+      "engine/assist.py",
       "engine/capabilities/__init__.py",
       "engine/capabilities/common.py",
       "engine/capabilities/fieldcheck.py",
@@ -468,6 +506,7 @@
       "engine/views.py"
     ],
     "R028@3.0": [
+      "engine/assist.py",
       "engine/capabilities/__init__.py",
       "engine/capabilities/common.py",
       "engine/capabilities/fieldcheck.py",
@@ -482,6 +521,7 @@
       "engine/views.py"
     ],
     "R029@3.0": [
+      "engine/assist.py",
       "engine/capabilities/__init__.py",
       "engine/capabilities/common.py",
       "engine/capabilities/fieldcheck.py",
@@ -496,6 +536,7 @@
       "engine/views.py"
     ],
     "R030@3.0": [
+      "engine/assist.py",
       "engine/capabilities/__init__.py",
       "engine/capabilities/common.py",
       "engine/capabilities/fieldcheck.py",
@@ -509,6 +550,7 @@
       "engine/views.py"
     ],
     "R031@3.0": [
+      "engine/assist.py",
       "engine/capabilities/__init__.py",
       "engine/capabilities/common.py",
       "engine/capabilities/phrases.py",
@@ -519,6 +561,7 @@
       "engine/views.py"
     ],
     "R032@3.0": [
+      "engine/assist.py",
       "engine/capabilities/__init__.py",
       "engine/capabilities/common.py",
       "engine/capabilities/phrases.py",
@@ -529,6 +572,7 @@
       "engine/views.py"
     ],
     "R033@3.0": [
+      "engine/assist.py",
       "engine/capabilities/__init__.py",
       "engine/capabilities/common.py",
       "engine/capabilities/phrases.py",
@@ -539,6 +583,7 @@
       "engine/views.py"
     ],
     "R034@3.0": [
+      "engine/assist.py",
       "engine/capabilities/__init__.py",
       "engine/capabilities/common.py",
       "engine/capabilities/phrases.py",
@@ -549,6 +594,7 @@
       "engine/views.py"
     ],
     "R035@3.0": [
+      "engine/assist.py",
       "engine/capabilities/__init__.py",
       "engine/capabilities/common.py",
       "engine/capabilities/phrases.py",
@@ -559,6 +605,7 @@
       "engine/views.py"
     ],
     "R036@3.0": [
+      "engine/assist.py",
       "engine/capabilities/__init__.py",
       "engine/capabilities/common.py",
       "engine/capabilities/phrases.py",
@@ -569,6 +616,7 @@
       "engine/views.py"
     ],
     "R037@3.0": [
+      "engine/assist.py",
       "engine/capabilities/__init__.py",
       "engine/capabilities/common.py",
       "engine/capabilities/fieldcheck.py",
@@ -581,6 +629,7 @@
       "engine/views.py"
     ],
     "R038@3.0": [
+      "engine/assist.py",
       "engine/capabilities/__init__.py",
       "engine/capabilities/common.py",
       "engine/capabilities/fieldcheck.py",
@@ -593,6 +642,7 @@
       "engine/views.py"
     ],
     "R039@3.0": [
+      "engine/assist.py",
       "engine/capabilities/__init__.py",
       "engine/capabilities/common.py",
       "engine/capabilities/fieldcheck.py",
@@ -605,6 +655,7 @@
       "engine/views.py"
     ],
     "R040@3.0": [
+      "engine/assist.py",
       "engine/capabilities/__init__.py",
       "engine/capabilities/common.py",
       "engine/capabilities/fieldcheck.py",
@@ -617,6 +668,7 @@
       "engine/views.py"
     ],
     "R041@3.0": [
+      "engine/assist.py",
       "engine/capabilities/__init__.py",
       "engine/capabilities/common.py",
       "engine/capabilities/fieldcheck.py",
@@ -629,6 +681,7 @@
       "engine/views.py"
     ],
     "R042@3.0": [
+      "engine/assist.py",
       "engine/capabilities/__init__.py",
       "engine/capabilities/common.py",
       "engine/capabilities/fieldcheck.py",
@@ -641,6 +694,7 @@
       "engine/views.py"
     ],
     "R043@3.0": [
+      "engine/assist.py",
       "engine/capabilities/__init__.py",
       "engine/capabilities/common.py",
       "engine/capabilities/fieldcheck.py",
@@ -653,6 +707,7 @@
       "engine/views.py"
     ],
     "R044@3.0": [
+      "engine/assist.py",
       "engine/capabilities/__init__.py",
       "engine/capabilities/common.py",
       "engine/capabilities/fieldcheck.py",
@@ -665,6 +720,7 @@
       "engine/views.py"
     ],
     "R045@3.0": [
+      "engine/assist.py",
       "engine/capabilities/__init__.py",
       "engine/capabilities/common.py",
       "engine/capabilities/fieldcheck.py",
@@ -677,6 +733,7 @@
       "engine/views.py"
     ],
     "R046@3.0": [
+      "engine/assist.py",
       "engine/capabilities/__init__.py",
       "engine/capabilities/common.py",
       "engine/capabilities/fieldcheck.py",
@@ -689,6 +746,7 @@
       "engine/views.py"
     ],
     "R047@3.0": [
+      "engine/assist.py",
       "engine/capabilities/__init__.py",
       "engine/capabilities/common.py",
       "engine/capabilities/fieldcheck.py",
@@ -701,6 +759,7 @@
       "engine/views.py"
     ],
     "R048@3.0": [
+      "engine/assist.py",
       "engine/capabilities/__init__.py",
       "engine/capabilities/common.py",
       "engine/capabilities/fieldcheck.py",
@@ -713,6 +772,7 @@
       "engine/views.py"
     ],
     "R049@3.0": [
+      "engine/assist.py",
       "engine/capabilities/__init__.py",
       "engine/capabilities/common.py",
       "engine/capabilities/fieldcheck.py",
@@ -725,6 +785,7 @@
       "engine/views.py"
     ],
     "R050@3.0": [
+      "engine/assist.py",
       "engine/capabilities/__init__.py",
       "engine/capabilities/common.py",
       "engine/capabilities/fieldcheck.py",
@@ -737,6 +798,7 @@
       "engine/views.py"
     ],
     "R051@3.0": [
+      "engine/assist.py",
       "engine/capabilities/__init__.py",
       "engine/capabilities/common.py",
       "engine/capabilities/fieldcheck.py",
@@ -749,6 +811,7 @@
       "engine/views.py"
     ],
     "R052@3.0": [
+      "engine/assist.py",
       "engine/capabilities/__init__.py",
       "engine/capabilities/common.py",
       "engine/capabilities/fieldcheck.py",
@@ -761,6 +824,7 @@
       "engine/views.py"
     ],
     "R053@3.0": [
+      "engine/assist.py",
       "engine/capabilities/__init__.py",
       "engine/capabilities/common.py",
       "engine/capabilities/fieldcheck.py",
@@ -773,6 +837,7 @@
       "engine/views.py"
     ],
     "R054@3.0": [
+      "engine/assist.py",
       "engine/capabilities/__init__.py",
       "engine/capabilities/common.py",
       "engine/capabilities/fieldcheck.py",
@@ -785,6 +850,7 @@
       "engine/views.py"
     ],
     "R055@3.0": [
+      "engine/assist.py",
       "engine/capabilities/__init__.py",
       "engine/capabilities/common.py",
       "engine/capabilities/phrases.py",
@@ -795,6 +861,7 @@
       "engine/views.py"
     ],
     "R056@3.0": [
+      "engine/assist.py",
       "engine/capabilities/__init__.py",
       "engine/capabilities/common.py",
       "engine/capabilities/phrases.py",
@@ -805,6 +872,7 @@
       "engine/views.py"
     ],
     "R057@3.0": [
+      "engine/assist.py",
       "engine/capabilities/__init__.py",
       "engine/capabilities/common.py",
       "engine/capabilities/fieldcheck.py",
@@ -818,6 +886,7 @@
       "engine/views.py"
     ],
     "R058@3.0": [
+      "engine/assist.py",
       "engine/capabilities/__init__.py",
       "engine/capabilities/common.py",
       "engine/capabilities/fieldcheck.py",
@@ -830,6 +899,7 @@
       "engine/views.py"
     ],
     "R059@3.0": [
+      "engine/assist.py",
       "engine/capabilities/__init__.py",
       "engine/capabilities/common.py",
       "engine/capabilities/fieldcheck.py",
@@ -844,6 +914,7 @@
       "engine/views.py"
     ],
     "R060@3.0": [
+      "engine/assist.py",
       "engine/capabilities/__init__.py",
       "engine/capabilities/common.py",
       "engine/capabilities/fieldcheck.py",

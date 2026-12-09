@@ -53,6 +53,11 @@ def main(argv=None):
     rg.add_argument("--dir", default=None)
     rg.add_argument("--name", default=None)
     rg.add_argument("--parent", default=None)
+    ar = sp.add_parser("assist-report", help="calibrate the optional vision second reading from a shadow run")
+    ar.add_argument("--outputs", required=True, help="predictions of an infer run with vision_assist.mode=shadow|gated")
+    ar.add_argument("--references", required=True)
+    ar.add_argument("--inputs", required=True)
+    ar.add_argument("--out", default=None)
     sv = sp.add_parser("serve", help="start the operator console")
     sv.add_argument("--port", type=int, default=int(os.environ.get("AUDIT_PORT", 8765)))
     sv.add_argument("--host", default="127.0.0.1")
@@ -92,6 +97,12 @@ def main(argv=None):
     if args.command == "version-diff":
         from .build import version_diff
         print(json.dumps(version_diff(args.artifacts, args.rule, args.v1, args.v2), ensure_ascii=False, indent=2))
+        return 0
+    if args.command == "assist-report":
+        from .assist_report import assist_report
+        rep = assist_report(args.outputs, args.references, args.inputs, args.out)
+        print(json.dumps({k: rep[k] for k in ("units_with_assist", "local", "assisted", "fixed", "broken",
+                                              "recommended_gated_triggers")}, ensure_ascii=False))
         return 0
     if args.command == "registry":
         from . import registry

@@ -306,9 +306,9 @@ footer{max-width:1440px;margin:0 auto;padding:22px 40px 40px;border-top:1px soli
       <button class="g" onclick="loadRun()">刷新</button>
       <button class="g" onclick="exportRun('csv')">导出 CSV</button><button class="g" onclick="exportRun('jsonl')">导出 JSONL</button>
       <button class="g" onclick="evalRun()">运行评测插件</button>
-      <select id="rlabel" onchange="renderPreds()"><option value="">全部结论</option><option>pass</option><option>reject</option><option>ambiguous</option><option value="null">执行失败</option><option value="wrong">判错（需参考答案）</option></select></div>
+      <select id="rlabel" onchange="renderPreds()"><option value="">全部结论</option><option>pass</option><option>reject</option><option>ambiguous</option><option value="null">执行失败</option><option value="wrong">判错（需参考答案）</option><option value="review">AI 参考：待复核</option></select></div>
     <div id="rmetrics" class="kpi"></div><div id="revals"></div>
-    <div class="scroll"><table><thead><tr><th>审核单元</th><th>规则@版本</th><th>状态</th><th>结论</th><th>适用性</th><th>原因码</th><th>证据数</th><th>判对</th></tr></thead><tbody id="ptbody"></tbody></table></div>
+    <div class="scroll"><table><thead><tr><th>审核单元</th><th>规则@版本</th><th>状态</th><th>结论</th><th>适用性</th><th>原因码</th><th>证据数</th><th>AI 参考</th><th>判对</th></tr></thead><tbody id="ptbody"></tbody></table></div>
   </div>
   <div class="card" id="udetail" style="display:none"></div>
 </section>
@@ -400,13 +400,27 @@ async function loadRun(){const id=$('#rsel').value;if(!id)return;RUN=await api('
  $('#rmetrics').innerHTML=`<div><b>${RUN.predictions.length}</b><span>已输出</span></div>`+Object.entries(st).map(([k,v])=>`<div><b>${v}</b><span>${k}</span></div>`).join('')+
  (m&&!m.error?`<div><b>${m.correct}/${m.all}</b><span>判对</span></div><div><b>${(m.accuracy??0).toFixed(4)}</b><span>accuracy</span></div><div><b>${(m.quality??0).toFixed(4)}</b><span>quality</span></div><div><b>${m.invalid}</b><span>invalid</span></div>`:m&&m.error?`<div class="err">${esc(m.error)}</div>`:'<div><span>无参考答案</span></div>');renderPreds()}
 function renderPreds(){if(!RUN)return;const f=$('#rlabel').value;const corr=new Set(RUN.metrics?.correct_ids||[]);
- $('#ptbody').innerHTML=RUN.predictions.filter(p=>!f||(f==='null'?p.label===null:f==='wrong'?RUN.metrics&&!corr.has(p.audit_unit_id):p.label===f)).map(p=>`<tr><td><a onclick="unit('${p.audit_unit_id}')">${p.audit_unit_id}</a></td><td>${p.rule_id}@${p.rule_version}</td><td>${p.execution_status}</td><td><span class="tag ${p.label??'error'}">${p.label??'—'}</span></td><td>${p.applicability}</td><td>${esc(p.reason_code||p.error_code||'')}</td><td>${p.evidence.length}</td><td>${RUN.metrics?(corr.has(p.audit_unit_id)?'✔':'✘'):''}</td></tr>`).join('')}
+ $('#ptbody').innerHTML=RUN.predictions.filter(p=>!f||(f==='null'?p.label===null:f==='wrong'?RUN.metrics&&!corr.has(p.audit_unit_id):f==='review'?p._assist&&p._assist.review_needed:p.label===f)).map(p=>`<tr><td><a onclick="unit('${p.audit_unit_id}')">${p.audit_unit_id}</a></td><td>${p.rule_id}@${p.rule_version}</td><td>${p.execution_status}</td><td><span class="tag ${p.label??'error'}">${p.label??'—'}</span></td><td>${p.applicability}</td><td>${esc(p.reason_code||p.error_code||'')}</td><td>${p.evidence.length}</td><td>${aiCell(p._assist)}</td><td>${RUN.metrics?(corr.has(p.audit_unit_id)?'✔':'✘'):''}</td></tr>`).join('')}
+function aiCell(a){if(!a)return '<span class="mute">—</span>';
+ const err=a.errors?` <span class="tag reject" title="视觉复核调用失败，已按本地证据判定">调用失败×${a.errors}</span>`:'';
+ if(a.differs)return `<span class="tag ${esc(a.assisted)}" title="${a.mode==='gated'?'已采用 AI 辅助结论，本地原判 '+esc(a.local):'未采用，仅供参考'}">${a.mode==='gated'?'已改判':'建议'} ${esc(a.assisted)}</span> <span class="tag ambiguous">待复核</span>${err}`;
+ return (a.review_needed?'<span class="tag ambiguous">读数不一致 · 待复核</span>':'<span class="mute">一致</span>')+err}
+const AI_TRIG={low_confidence:'低置信文字',glyph:'相似字形 O/0、I/1',missing_key:'必需字段未读到'};
+const AI_VERD={agree:'两路一致',disagree:'两路不一致',agree_with_local_lean:'与本地字形倾向一致',lean_disagree:'与本地字形倾向相反',no_local_lean:'本地无倾向，保持存疑',content_mismatch:'内容不一致',shape_mismatch:'字符数不一致',model_sees_key:'模型读到该字段',model_also_absent:'模型也未读到'};
+function aiPanel(t){const a=t&&t.assist;if(!a)return '';
+ const rows=(a.notes||[]).map(n=>`<tr><td>${esc(AI_TRIG[n.trigger]||n.trigger)}</td><td>${esc(n.material_id||'')}</td><td>${esc(n.local)}</td><td>${esc(n.model||'—')}</td><td>${esc(AI_VERD[n.verdict]||n.verdict)}</td></tr>`).join('');
+ const errs=(a.calls||[]).filter(c=>c.status==='error').map(c=>esc(c.error_code)).join('、');
+ return `<h3>AI 参考判断 <span class="mute" style="font-weight:400;font-size:12px;margin-left:8px">模式 ${esc(a.mode)} · 模型 ${esc(a.model)} · 结论${a.mode==='gated'?'采用 AI 辅助结果（受门禁约束）':'始终由本地流程给出'}</span></h3>
+ <div class="kpi"><div><b>${esc(a.local_decision?.label)}</b><span>本地流程</span></div><div><b>${esc(a.assisted_decision?.label)}</b><span>AI 辅助后</span></div><div><b>${a.differs?'不同':'相同'}</b><span>两者比较</span></div><div><b>${a.review_needed?'是':'否'}</b><span>待人工复核</span></div></div>
+ ${errs?`<div class="msg e">视觉复核调用失败：${errs}；受影响的读数已回退到本地结果</div>`:''}
+ <table><thead><tr><th>触发</th><th>材料</th><th>本地读数</th><th>模型转写</th><th>核对结果</th></tr></thead><tbody>${rows||'<tr><td colspan="5" class="mute">本单元未触发复核</td></tr>'}</tbody></table>`}
 async function unit(uid){const id=$('#rsel').value;const d=await api(`/api/runs/${id}/unit/${uid}`);const el=$('#udetail');el.style.display='block';const p=d.prediction;
  const imgs=d.task.materials.map(m=>{const boxes=p.evidence.map((e,i)=>({e,i})).filter(x=>x.e.material_id===m.material_id&&x.e.bbox);
   return `<div><div class="mute">${m.material_id} · ${esc(m.material_type||'')}</div><div class="imgwrap"><img src="/api/image?run=${id}&uid=${uid}&mid=${m.material_id}">${boxes.map(({e,i})=>`<div class="box" title="${esc(e.fact)}" style="left:${e.bbox[0]*100}%;top:${e.bbox[1]*100}%;width:${(e.bbox[2]-e.bbox[0])*100}%;height:${(e.bbox[3]-e.bbox[1])*100}%"><i>${i+1}</i></div>`).join('')}</div></div>`}).join('');
  el.innerHTML=`<h2>${uid} · ${p.rule_id}@${p.rule_version} · <span class="tag ${p.label??'error'}">${p.label??'error'}</span> ${p.applicability} · ${esc(p.reason_code||p.error_code)}</h2>
  <div class="ev"><div>${imgs}</div><div>
  <h3>证据</h3><table><thead><tr><th>#</th><th>材料/页</th><th>事实</th><th>bbox</th></tr></thead><tbody>${p.evidence.map((e,i)=>`<tr><td>${i+1}</td><td>${e.material_id}/${e.page_index}</td><td>${esc(e.fact)}</td><td class="mute">${e.bbox?e.bbox.map(x=>x.toFixed(3)).join(', '):'—'}</td></tr>`).join('')}</tbody></table>
+ ${aiPanel(d.trace)}
  <h3>依据规则原文</h3><pre>${esc(d.rule_text||'')}</pre>
  <h3>原文引用（SOP source_quotes）<span class="mute" style="font-weight:400;font-size:12px;margin-left:8px">${(d.source_quotes||[]).length} 条 · 偏移量为规则原文中的字符位置</span></h3><ol class="quotes">${(d.source_quotes||[]).map(q=>typeof q==='string'?{quote:q}:q).map(q=>`<li><span class="off">${q.offset!=null?'@'+esc(q.offset):''}</span><q>${esc(q.quote)}</q></li>`).join('')||'<li class="mute">无</li>'}</ol>
  <h3>产物</h3><pre>${esc(JSON.stringify({artifact_version:p.artifact_version,capability:d.spec?.capability,params:d.spec?.params,manifest:d.spec?._manifest_entry},null,1))}</pre>

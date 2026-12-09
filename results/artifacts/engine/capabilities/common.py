@@ -15,6 +15,7 @@ class Ctx:
         self.params = params or {}
         self.quote = quote
         self.review_date = task.get("review_date")
+        self.assist = None  # optional engine.assist.Session (vision second reading)
 
     # metadata -----------------------------------------------------------
     def m(self, path, default=None):

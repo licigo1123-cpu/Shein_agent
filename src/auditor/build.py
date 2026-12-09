@@ -241,6 +241,8 @@ def model_config_for(cfg):
     from engine.perception import model_config
     mc = model_config()
     mc["llm"] = cfg.get("model")  # optional; the default pipeline is fully local
+    from engine.assist import resolve_config
+    mc["vision_assist"] = resolve_config(cfg)  # secret-free; endpoint/key come from the environment
     return mc
 
 

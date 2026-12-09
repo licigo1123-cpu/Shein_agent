@@ -36,9 +36,27 @@ def require_field(ctx, d, key, views, label=None, missing_code="field_missing"):
     if not fs:
         if not views:
             d.reject("material_missing", f"未提交可核验“{name}”的材料")
+        elif ctx.scope_clear(views) and any(v.key_lookalikes(k) for v in views for k in keys):
+            hits = [(v, t) for v in views for k in keys for t in v.key_lookalikes(k)]
+            d.unknown("field_key_unclear", f"未读到“{name}”字段，但有一行文字疑似是它的误读（“{hits[0][1]['text'][:20]}”），无法确认是否存在",
+                      [ev(v.material_id, v.page_index, f"疑似{name}字段的误读：{t['text'][:40]}", t["bbox"]) for v, t in hits[:2]])
         elif ctx.scope_clear(views):
-            d.reject(missing_code, f"完整清晰的检查范围内未见“{name}”字段",
-                     [ev_view(v, f"完整材料中未见{name}字段") for v in views[:2]])
+            second = ("unavailable", None)
+            if ctx.assist is not None and ctx.assist.enabled:
+                from .. import assist as A
+                for k in keys:
+                    second = A.second_look_for_key(ctx.assist, views, k)
+                    if second[0] == "present" and ctx.assist.may_change("missing_key"):
+                        break
+            if second[0] == "present" and ctx.assist.may_change("missing_key"):
+                info = second[1]
+                d.unknown("field_reading_disagreement", f"本地 OCR 未读到“{name}”，视觉复核读到“{info['line']}”，两路识别不一致，无法确认",
+                          [ev(info["material_id"], next(v.page_index for v in views if v.material_id == info["material_id"]),
+                              f"视觉复核读到：{info['line']}", info["bbox"])])
+            else:
+                note = "（视觉复核亦未见）" if second[0] == "absent" else ""
+                d.reject(missing_code, f"完整清晰的检查范围内未见“{name}”字段{note}",
+                         [ev_view(v, f"完整材料中未见{name}字段") for v in views[:2]])
         else:
             d.unknown("field_region_unclear", f"“{name}”所在区域不完整或被遮挡，无法确认是否存在",
                       [ev_view(v, f"检查区域存在遮挡，未能确认{name}字段") for v in views[:2]])

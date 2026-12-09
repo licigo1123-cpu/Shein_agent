@@ -17,6 +17,8 @@ KNOWN_KEYS = [
     "页码", "数量", "颜色", "替代关系", "填充物",
 ]
 
+LOW_SCORE = 0.55  # OCR confidence below this -> value unreadable (unless a second reading confirms it)
+
 
 def _inter(a, b):
     return max(0, min(a[2], b[2]) - max(a[0], b[0])) * max(0, min(a[3], b[3]) - max(a[1], b[1]))
@@ -41,6 +43,22 @@ KEY_ALIASES = {}  # candidate-policy overlay (iterate) may add verified synonyms
 # OCR sometimes returns a traditional/variant glyph for a simplified key character
 KEY_GLYPH_FOLD = str.maketrans({"凈": "净", "淨": "净", "總": "总", "號": "号", "標": "标", "簽": "签", "數": "数", "產": "产",
                                 "廠": "厂", "說": "说", "書": "书", "證": "证", "編": "编", "碼": "码"})
+
+
+def _edit1(a, b):
+    """Levenshtein distance <= 1."""
+    if a == b:
+        return True
+    if abs(len(a) - len(b)) > 1:
+        return False
+    if len(a) == len(b):
+        return sum(x != y for x, y in zip(a, b)) == 1
+    if len(a) > len(b):
+        a, b = b, a
+    i = 0
+    while i < len(a) and a[i] == b[i]:
+        i += 1
+    return a[i:] == b[i + 1:]
 
 
 def parse_key(line):
@@ -207,12 +225,13 @@ class MaterialView:
                 if vov >= 0.4 * h and ob[0] <= fb[2] + 0.03 and ob[2] >= fb[2] - 0.01:
                     status = "unreadable"
                     fb = _union(fb, ob)
-            if status == "value" and t.get("score", 1) < 0.55:
+            if status == "value" and t.get("score", 1) < LOW_SCORE and t.get("assist") != "confirmed":
                 status = "unreadable"
             f = Field(key, val if status == "value" else (None if status == "unreadable" else ""), status, fb,
                       list(t["bbox"]), lab.id if lab else None, T.nfkc(t["text"]), t.get("score"), self.material_id,
                       self.page_index)
             f.glyph_uncertain = bool(t.get("glyph_uncertain"))
+            f.assist = t.get("assist")
             self.fields.append(f)
             if lab is not None:
                 lab.fields.append(f)
@@ -259,6 +278,30 @@ class MaterialView:
         return False
 
     # ----------------------------------------------------------------- queries
+    def key_lookalikes(self, key):
+        """Label lines that could be a misread of `key` (local, no network).
+
+        * a parsed field whose key is one edit away from `key` and is not itself a known key, or
+        * an unparsed low-confidence line whose start is one edit away from `key`.
+        A clear scope with such a line is not evidence that the field is absent."""
+        key = T.nfkc(key)
+        if len(key) < 2:
+            return []
+        out = []
+        for lab in self.labels:
+            if lab.void:
+                continue
+            for t in lab.texts:
+                k, _ = parse_key(t["text"])
+                if k is not None:
+                    if k != key and k not in KNOWN_KEYS and _edit1(k, key):
+                        out.append(t)
+                elif t.get("score", 1) < LOW_SCORE:
+                    head = T.nfkc(t["text"]).replace(" ", "")[: len(key)]
+                    if head != key and _edit1(head, key):
+                        out.append(t)
+        return out
+
     def find(self, key, include_void=False):
         return [f for f in self.fields if f.key == key and (include_void or not f.void)]
 

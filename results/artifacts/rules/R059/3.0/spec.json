@@ -17,16 +17,20 @@
   ],
   "dependencies": [
     {
+      "path": "engine/assist.py",
+      "sha256": "3e309cd8cb964d3388350a75e41890fd45745634587be444204b0b3a5ce83074"
+    },
+    {
       "path": "engine/capabilities/__init__.py",
       "sha256": "5d02b792ab711a14ea986f005e41b748167f4b5c649e9d7db8db4b5034b4f5de"
     },
     {
       "path": "engine/capabilities/common.py",
-      "sha256": "0d2aa64bdca3a97108076a36d41c473b07051179f4ffa4d0467b283eed7826cd"
+      "sha256": "1302be65a5f6dda80247e8e2467d19332b2d2b9fe0a82b4cedc79347d1ebe505"
     },
     {
       "path": "engine/capabilities/fieldcheck.py",
-      "sha256": "a53ff6b4e060e55830f448f20c022c2f80a0bfcb8acd1adbf39796ac34dd6d78"
+      "sha256": "901a7e400de58a5acfdd43dfe4ad3030f846b8c24de331acd2189751c6d05d01"
     },
     {
       "path": "engine/capabilities/layout.py",
@@ -46,11 +50,11 @@
     },
     {
       "path": "engine/perception.py",
-      "sha256": "ff16c387f24d29c0672fd2b51ce0a96093f68fcb51384b44b1807ccefec22ceb"
+      "sha256": "7806534b09a734347d73421d0c02137fb10001eb39dd04031e0472e1cf827f3b"
     },
     {
       "path": "engine/runner.py",
-      "sha256": "0ac114316dd5e15205427573d3130bb361ddbd5149388128729e9545dee4d244"
+      "sha256": "ebb39155fa964ea9b8683e88c3f22bffc8fb3afa7a0925cc0297ed28a231d077"
     },
     {
       "path": "engine/text.py",
@@ -62,7 +66,7 @@
     },
     {
       "path": "engine/views.py",
-      "sha256": "fcab3d124d1ed22117e2d1a86146cdf6fa74b7420686be6fa7839232a7f5c262"
+      "sha256": "a0b7b20d430a6b384a189865004a95a38926f815e8d67fbcd78ade3af84b71c0"
     }
   ],
   "family": "F10",
@@ -73,7 +77,23 @@
     "ocr_models": "PP-OCR ONNX (rapidocr default det/cls/rec)",
     "ocr_version": "unknown",
     "opencv": "5.1.0",
-    "perception_version": "perception-1.1"
+    "perception_version": "perception-1.2",
+    "vision_assist": {
+      "crop_padding": 0.012,
+      "enabled": false,
+      "gated_triggers": [
+        "glyph",
+        "low_confidence",
+        "missing_key"
+      ],
+      "max_calls_per_unit": 6,
+      "max_output_chars": 400,
+      "mode": "off",
+      "model": null,
+      "note": "mode: off（默认，不调用）| shadow（结论始终由本地流程给出，AI 判断只作参考写入轨迹和原因，并标记待复核）| gated（采用 AI 辅助后的结论，但只允许更谨慎，或两路读数一致时才从不可读改为可读；gated_triggers 限定哪些触发条件可以改变结论）。开启时需设置 model；端点与密钥只通过环境变量 OPENAI_BASE_URL / OPENAI_API_KEY 提供",
+      "prompt_version": "assist-1",
+      "timeout_seconds": 20
+    }
   },
   "params": {
     "applicability": {

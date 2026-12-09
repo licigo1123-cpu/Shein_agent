@@ -3,16 +3,32 @@
   "protocol_version": "1.3.1",
   "artifact_label": "sa1",
   "rules_input_sha256": "6f0f6e59de8d7aee9faf8e2c8e849098eb4d95042a0f5722b674990c8d9dd849",
-  "config_sha256": "9c1b14aacb35206ebf39156944bf67d74c29d4c9b5ae7ca1b7f83b611004e980",
+  "config_sha256": "2cdfb96e17df4ffaf135947bb8822c335d8eaf073c363bc630598ddd384ef969",
   "model_and_tool_config": {
     "ocr": "rapidocr",
     "ocr_version": "unknown",
     "ocr_models": "PP-OCR ONNX (rapidocr default det/cls/rec)",
     "opencv": "5.1.0",
-    "perception_version": "perception-1.1",
-    "llm": null
+    "perception_version": "perception-1.2",
+    "llm": null,
+    "vision_assist": {
+      "mode": "off",
+      "timeout_seconds": 20,
+      "max_calls_per_unit": 6,
+      "max_output_chars": 400,
+      "crop_padding": 0.012,
+      "gated_triggers": [
+        "glyph",
+        "low_confidence",
+        "missing_key"
+      ],
+      "note": "mode: off（默认，不调用）| shadow（结论始终由本地流程给出，AI 判断只作参考写入轨迹和原因，并标记待复核）| gated（采用 AI 辅助后的结论，但只允许更谨慎，或两路读数一致时才从不可读改为可读；gated_triggers 限定哪些触发条件可以改变结论）。开启时需设置 model；端点与密钥只通过环境变量 OPENAI_BASE_URL / OPENAI_API_KEY 提供",
+      "model": null,
+      "enabled": false,
+      "prompt_version": "assist-1"
+    }
   },
-  "engine_sha256": "cb8f6ad6849ae36f52d4e4aff897ef166fce08e76c860c93a5490fed51f5875f",
+  "engine_sha256": "cfeee2af2740b5482c476aaa4d0fbf128ab27384f67f938ca321b449ada5da88",
   "nondeterministic_fields": [
     "build_state.json:seconds/runs",
     "ledger*.csv:build_seconds",

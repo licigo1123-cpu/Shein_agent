@@ -1,6 +1,17 @@
 {
   "artifact_label": "sa1",
   "model": null,
+  "vision_assist": {
+    "mode": "off",
+    "gated_triggers": [
+      "low_confidence",
+      "glyph",
+      "missing_key"
+    ],
+    "timeout_seconds": 20,
+    "max_calls_per_unit": 6,
+    "note": "mode: off（默认，不调用）| shadow（结论始终由本地流程给出，AI 判断只作参考写入轨迹和原因，并标记待复核）| gated（采用 AI 辅助后的结论，但只允许更谨慎，或两路读数一致时才从不可读改为可读；gated_triggers 限定哪些触发条件可以改变结论）。开启时需设置 model；端点与密钥只通过环境变量 OPENAI_BASE_URL / OPENAI_API_KEY 提供"
+  },
   "policy": {
     "data_requirements": [
       "公开开发集64单元（仅开发评估，不进入build/infer）",

@@ -28,6 +28,9 @@ class Artifacts:
         self.engine_sha = path_digest(self.dir / "engine")
         if meta.get("engine_sha256") and meta["engine_sha256"] != self.engine_sha:
             raise RuntimeError("engine_tampered: engine digest differs from build record")
+        self.assist_cfg = (meta.get("model_and_tool_config") or {}).get("vision_assist")
+        if not (self.assist_cfg or {}).get("enabled"):
+            self.assist_cfg = None
         self.overrides = read_json(self.dir / "policy_overrides.json") if (self.dir / "policy_overrides.json").exists() else {}
         sys.dont_write_bytecode = True
         for m in [m for m in list(sys.modules) if m == "engine" or m.startswith("engine.")]:
@@ -82,14 +85,14 @@ def infer_one(task, arts, input_dir, use_cache=True):
     if spec is None:
         return _err(task, "rule_artifact_missing", f"产物中没有{task['rule_id']}@{task['rule_version']}", None, t0, trace_id), {"trace_id": trace_id}
     try:
-        out, trace = arts.runner.run(task, spec, input_dir, use_cache=use_cache)
+        out, trace = arts.runner.run(task, spec, input_dir, use_cache=use_cache, assist_cfg=arts.assist_cfg)
     except Exception as e:  # tool failure/timeout/unreadable file -> error, never ambiguous
         code = type(e).__name__ if not str(e) else str(e).split(":")[0]
         return _err(task, code, f"执行失败：{type(e).__name__}: {e}", av, t0, trace_id), {"trace_id": trace_id, "exception": repr(e)}
     rec = {"audit_unit_id": task["audit_unit_id"], "rule_id": task["rule_id"], "rule_version": task["rule_version"],
            "execution_status": "completed", "label": out["label"], "applicability": out["applicability"],
            "reason_code": out["reason_code"], "reason": out["reason"], "evidence": out["evidence"],
-           "artifact_version": av, "trace_id": trace_id, "latency_ms": 0.0, "cost_units": None}
+           "artifact_version": av, "trace_id": trace_id, "latency_ms": 0.0, "cost_units": out.get("cost_units")}
     # public minimum: visual judgement needs at least one image reference
     if visual_evidence_required(task, rec["applicability"]) and not rec["evidence"] and task["materials"]:
         m = task["materials"][0]
@@ -126,6 +129,9 @@ def run_infer(input_path, build_dir, out_path, resume=True, use_cache=True, prog
     traces_path = out_path.with_name(out_path.name + ".trace.jsonl")
     results, seen_ids = [], set()
     stats = {"units": 0, "resumed": 0, "computed": 0, "errors": 0}
+    if arts.assist_cfg:
+        stats.update(assist_calls=0, assist_cached=0, assist_errors=0, assist_units=0,
+                     assist_differs=0, assist_review_needed=0)
     t_all = time.monotonic()
     for idx, (line, task) in enumerate(rows):
         uid = task.get("audit_unit_id") if isinstance(task, dict) else None
@@ -140,6 +146,14 @@ def run_infer(input_path, build_dir, out_path, resume=True, use_cache=True, prog
         rec, trace = infer_one(task, arts, input_dir, use_cache=use_cache)
         stats["computed"] += 1
         stats["errors"] += rec["execution_status"] == "error"
+        if arts.assist_cfg and trace.get("assist"):
+            calls = trace["assist"]["calls"]
+            stats["assist_units"] += bool(calls)
+            stats["assist_calls"] += sum(c["status"] == "ok" for c in calls)
+            stats["assist_cached"] += sum(c["status"] == "cached" for c in calls)
+            stats["assist_errors"] += sum(c["status"] == "error" for c in calls)
+            stats["assist_differs"] += bool(trace["assist"].get("differs"))
+            stats["assist_review_needed"] += bool(trace["assist"].get("review_needed"))
         append_jsonl(journal, {"key": key, "record": rec})
         append_jsonl(traces_path, trace)
         results.append(rec)
@@ -150,5 +164,10 @@ def run_infer(input_path, build_dir, out_path, resume=True, use_cache=True, prog
                 "records": len(results), "input_parse_errors": parse_errors, "stats": stats,
                 "wall_ms_monotonic": (time.monotonic() - t_all) * 1000, "cost_units": None,
                 "cost_note": "本地OCR/CV推理，无外部计费调用；费用未知记为null而非0"}
+    if arts.assist_cfg:
+        costs = [r.get("cost_units") for r in results if r.get("cost_units") is not None]
+        run_meta["vision_assist"] = {k: arts.assist_cfg.get(k) for k in ("mode", "gated_triggers", "model", "prompt_version", "max_calls_per_unit", "timeout_seconds")}
+        run_meta["cost_units"] = sum(costs) if costs else None
+        run_meta["cost_note"] = "cost_units=视觉复核实时调用的 token 合计（缓存命中不计）；无调用或供应商未返回用量时为 null"
     write_json(out_path.with_name(out_path.name + ".run.json"), run_meta)
     return results, run_meta

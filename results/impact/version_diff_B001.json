@@ -10,6 +10,7 @@
   },
   "shared_capabilities_reused": true,
   "reused_dependencies": [
+    "engine/assist.py",
     "engine/capabilities/__init__.py",
     "engine/capabilities/common.py",
     "engine/capabilities/fieldcheck.py",

@@ -218,7 +218,7 @@ def start_build(scope="all", rule=None, parent=None):
         return {"job_id": running["job_id"], "deduplicated": True}
     out = jdir / "build"
     cmd = [sys.executable, "-B", "-m", "auditor.cli", "build", "--rules", str(jdir / "rules.jsonl"),
-           "--config", str(ROOT / "config" / "build_config.json"), "--out", str(out)]
+           "--config", os.environ.get("AUDIT_BUILD_CONFIG") or str(ROOT / "config" / "build_config.json"), "--out", str(out)]
     if only:
         cmd += ["--only", rule]
     _spawn(job_id, "build", cmd, out, {"scope": scope, "rule": rule}, parent, sha + (rule or ""))
@@ -294,6 +294,21 @@ def run_results(job_id):
         jr = Path(str(out) + ".journal.jsonl")
         if jr.exists():
             preds = [json.loads(l)["record"] for l in jr.read_text(encoding="utf-8").splitlines() if l.strip()]
+    assist = {}  # trace_id -> AI reference summary (only when vision assist ran)
+    tp = Path(str(out) + ".trace.jsonl")
+    if tp.exists():
+        for l in tp.read_text(encoding="utf-8").splitlines():
+            try:
+                t = json.loads(l)
+            except ValueError:
+                continue
+            a = t.get("assist")
+            if a and t.get("trace_id"):
+                assist[t["trace_id"]] = {"mode": a.get("mode"), "differs": bool(a.get("differs")),
+                                         "review_needed": bool(a.get("review_needed")),
+                                         "local": (a.get("local_decision") or {}).get("label"),
+                                         "assisted": (a.get("assisted_decision") or {}).get("label"),
+                                         "errors": sum(c.get("status") == "error" for c in a.get("calls", []))}
     metrics = None
     refs = j["params"].get("references")
     if refs and out.exists():
@@ -305,6 +320,9 @@ def run_results(job_id):
             metrics["correct_ids"] = m["correct_ids"]
         except Exception as e:
             metrics = {"error": str(e)}
+    for p in preds:  # attached after scoring so the metric sees the protocol record only
+        if p.get("trace_id") in assist:
+            p["_assist"] = assist[p["trace_id"]]
     return {"job": j, "predictions": preds, "metrics": metrics}
 
 
@@ -314,6 +332,8 @@ def unit_detail(job_id, uid):
     task = next((json.loads(l) for l in Path(inp).read_text(encoding="utf-8").splitlines() if l.strip() and json.loads(l)["audit_unit_id"] == uid), None)
     res = run_results(job_id)
     pred = next((p for p in res["predictions"] if p["audit_unit_id"] == uid), None)
+    if pred:
+        pred = {k: v for k, v in pred.items() if not k.startswith("_")}
     trace = None
     tp = Path(str(j["out"]) + ".trace.jsonl")
     if tp.exists() and pred:
