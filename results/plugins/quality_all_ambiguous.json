@@ -536,7 +536,7 @@
   "note": "label_only_accuracy is diagnostic only; official totals come from organizer trusted code.",
   "framework": {
     "invoked": true,
-    "elapsed_ms": 63.1886669434607,
+    "elapsed_ms": 63.37991589680314,
     "timeout_seconds": 120,
     "isolation": "subprocess+serialized copies",
     "input_sha256": {

@@ -3,436 +3,436 @@
     {
       "rule_id": "B001",
       "rule_version": "3.0",
-      "artifact_version": "sa1-cd2ed9b51736",
+      "artifact_version": "sa1-d5a434dc9c71",
       "path": "rules/B001/3.0",
-      "sha256": "cd2ed9b517363945a2e6115cc4226d8506e0d534e485eb1685d79fba7200764f"
+      "sha256": "d5a434dc9c71de0d17abb4d7f98fe68a881cf7cf1a716e802237452905018f43"
     },
     {
       "rule_id": "B001",
       "rule_version": "3.1",
-      "artifact_version": "sa1-ad657cc41fcb",
+      "artifact_version": "sa1-e02bfdda958a",
       "path": "rules/B001/3.1",
-      "sha256": "ad657cc41fcb838dd6b15b8ba33a2698d1943085d7409474c62217a4f4e3e10a"
+      "sha256": "e02bfdda958a0b731f5a25f9d0619aff93104083c188fe7d58fe8b7d480629bf"
     },
     {
       "rule_id": "R001",
       "rule_version": "3.0",
-      "artifact_version": "sa1-baf46ccf4cb9",
+      "artifact_version": "sa1-ae487135b2de",
       "path": "rules/R001/3.0",
-      "sha256": "baf46ccf4cb9a83efe23f280414196d44191268018723bf5348e7abb943d864d"
+      "sha256": "ae487135b2de793c8eff34adaf49f0b3d1f001877207927976b2b810d255dded"
     },
     {
       "rule_id": "R002",
       "rule_version": "3.0",
-      "artifact_version": "sa1-e3360c637536",
+      "artifact_version": "sa1-c7c5227d1126",
       "path": "rules/R002/3.0",
-      "sha256": "e3360c637536f07f6404e18075f1de4dc535182579ca7387bb450eaefc21a3c9"
+      "sha256": "c7c5227d1126d00c63fe8968bcb339706dd4e51900869bd956dbfad87b29a6e8"
     },
     {
       "rule_id": "R003",
       "rule_version": "3.0",
-      "artifact_version": "sa1-b34b3d0d3ef1",
+      "artifact_version": "sa1-93bfde53d10f",
       "path": "rules/R003/3.0",
-      "sha256": "b34b3d0d3ef1e5c2ab9927282de05e2939a910aa50fd1d167d36783f8fdb58bc"
+      "sha256": "93bfde53d10f0d1a870698d58045b26079887784d7e4026b0d701893d9084632"
     },
     {
       "rule_id": "R004",
       "rule_version": "3.0",
-      "artifact_version": "sa1-bbf62a702dd2",
+      "artifact_version": "sa1-1fffd1866cf4",
       "path": "rules/R004/3.0",
-      "sha256": "bbf62a702dd2aacb1b9bd03d7883f004f30f68e82184c6479cad68370c7f16a3"
+      "sha256": "1fffd1866cf4ca5152315e1e0b76cc4efefd2a01b627549abf884f190313f74e"
     },
     {
       "rule_id": "R005",
       "rule_version": "3.0",
-      "artifact_version": "sa1-e807d0e04b36",
+      "artifact_version": "sa1-eb2ad6361079",
       "path": "rules/R005/3.0",
-      "sha256": "e807d0e04b364c2d6ac19f65d58cb4c8a3ade7b0eeee18a306733c1126d7098e"
+      "sha256": "eb2ad63610791150b6e32f3529c92baa9a9fc9a484889c1602bd9fcfd987c2a2"
     },
     {
       "rule_id": "R006",
       "rule_version": "3.0",
-      "artifact_version": "sa1-a70ebc4c59c3",
+      "artifact_version": "sa1-39ec0f56e35e",
       "path": "rules/R006/3.0",
-      "sha256": "a70ebc4c59c3315ce95bac42ce464df1446da5eb84e155f271f8b5cd3b79a2b3"
+      "sha256": "39ec0f56e35e8d8488407bb029f0d31418be462c906349a71a3aa757aaae2847"
     },
     {
       "rule_id": "R007",
       "rule_version": "3.0",
-      "artifact_version": "sa1-f33f8156370f",
+      "artifact_version": "sa1-50d8e2422a45",
       "path": "rules/R007/3.0",
-      "sha256": "f33f8156370fd6f1088ce361b61bcc2f7c6d06d681603bae74c235a6fede82c7"
+      "sha256": "50d8e2422a454b37b9fe3e3c27e6886605cbba7959f7392d49e4e5fcb2aa2707"
     },
     {
       "rule_id": "R008",
       "rule_version": "3.0",
-      "artifact_version": "sa1-8ce3a25c86be",
+      "artifact_version": "sa1-47dc2ba36f5c",
       "path": "rules/R008/3.0",
-      "sha256": "8ce3a25c86be819c04a9c8f5f3fc027924af87bb24b83fcfd043d2412ae74500"
+      "sha256": "47dc2ba36f5cfd206b9f9d488a1fd5fd29a912a09f4373ec5ebf479e7ef24dd0"
     },
     {
       "rule_id": "R009",
       "rule_version": "3.0",
-      "artifact_version": "sa1-e07090393722",
+      "artifact_version": "sa1-4d0407290fa3",
       "path": "rules/R009/3.0",
-      "sha256": "e070903937227a5e0ac9ec8bd464551ac56f92adfc2fcb3bbe6c3d656bd9b61c"
+      "sha256": "4d0407290fa3b7cc71de6288a3d312e3c179bcd22ebf9f3e09d144af14e6d13b"
     },
     {
       "rule_id": "R010",
       "rule_version": "3.0",
-      "artifact_version": "sa1-8fc4b5210326",
+      "artifact_version": "sa1-ade3490fb2a6",
       "path": "rules/R010/3.0",
-      "sha256": "8fc4b521032642639c66de40215dec73b619aa7e909d67b880fa3afa256edadf"
+      "sha256": "ade3490fb2a6b48ff6d8fc50e6b639f1415ae35b7c7d28745ae962cf775c67e5"
     },
     {
       "rule_id": "R011",
       "rule_version": "3.0",
-      "artifact_version": "sa1-dd12ae9bd6c3",
+      "artifact_version": "sa1-fe1a42cebf61",
       "path": "rules/R011/3.0",
-      "sha256": "dd12ae9bd6c30d9adf4359cbd6de00de6ffb5b26df3fa2821dab499b677abe1e"
+      "sha256": "fe1a42cebf61111b21c72370d83e82e8d147f060a6d1cda4b441e3c700bf043a"
     },
     {
       "rule_id": "R012",
       "rule_version": "3.0",
-      "artifact_version": "sa1-47aa69e72a14",
+      "artifact_version": "sa1-d2556c7598b5",
       "path": "rules/R012/3.0",
-      "sha256": "47aa69e72a14ceb9dfcf004092ec4bfb48aa7811c772dd8bc088df8472580162"
+      "sha256": "d2556c7598b5fc6923efce790c0ec919d3f928c42ef67ac9d2b9f20088bc9d6e"
     },
     {
       "rule_id": "R013",
       "rule_version": "3.0",
-      "artifact_version": "sa1-d307912a80e7",
+      "artifact_version": "sa1-994f3138c3e7",
       "path": "rules/R013/3.0",
-      "sha256": "d307912a80e783dec8a444dee2a019cb250cd1d881923a84a997bcb9d24084c2"
+      "sha256": "994f3138c3e71afbffaec79c2f647d3cd48ee193685afe9bc6d684407b0818df"
     },
     {
       "rule_id": "R014",
       "rule_version": "3.0",
-      "artifact_version": "sa1-3b6b9b6bff2e",
+      "artifact_version": "sa1-5b0a9a3d0d4e",
       "path": "rules/R014/3.0",
-      "sha256": "3b6b9b6bff2ecd36211eb387f71daf13f4c20d76a5b820fe76daade3a4582405"
+      "sha256": "5b0a9a3d0d4e164e82c30e01fbe91e985dc072f978fc333bd049c3fc6804a977"
     },
     {
       "rule_id": "R015",
       "rule_version": "3.0",
-      "artifact_version": "sa1-e8229a17c708",
+      "artifact_version": "sa1-92225111a327",
       "path": "rules/R015/3.0",
-      "sha256": "e8229a17c7087d0cffd145160a789435fc40808310eaf50c4193ae17d37695d1"
+      "sha256": "92225111a32754823e0290b2dd4efec83ac17a9c329555b059a590f8fdedd7c5"
     },
     {
       "rule_id": "R016",
       "rule_version": "3.0",
-      "artifact_version": "sa1-760c9f4d13aa",
+      "artifact_version": "sa1-e11ff3e076f8",
       "path": "rules/R016/3.0",
-      "sha256": "760c9f4d13aa3b7e030640b03c8c38c7ffe80473b4309ddddd6fddd4ed996361"
+      "sha256": "e11ff3e076f8543564203a56c9dcf752d6848ad660b6b979eb8b464f393ecf30"
     },
     {
       "rule_id": "R017",
       "rule_version": "3.0",
-      "artifact_version": "sa1-68b3d80bf83e",
+      "artifact_version": "sa1-14386c983dec",
       "path": "rules/R017/3.0",
-      "sha256": "68b3d80bf83eb2ca552b83c6412a6417e304ee297dc1eb41a95799d639aa9469"
+      "sha256": "14386c983decbdec2a2686509cb73cb79f4d1fd9ba1d850bf6e07ff6227b7ef1"
     },
     {
       "rule_id": "R018",
       "rule_version": "3.0",
-      "artifact_version": "sa1-227d247e8418",
+      "artifact_version": "sa1-1ca45cf428a2",
       "path": "rules/R018/3.0",
-      "sha256": "227d247e84186d87f4426e50cf10f5f6cef5c5472fed72365f7c0014c74d5d27"
+      "sha256": "1ca45cf428a2b91f73475c0b7a29181257e855875ae7c9598951c08c92c562f7"
     },
     {
       "rule_id": "R019",
       "rule_version": "3.0",
-      "artifact_version": "sa1-8dfc82bfe910",
+      "artifact_version": "sa1-8f76c8e8b04f",
       "path": "rules/R019/3.0",
-      "sha256": "8dfc82bfe91083e7ea4e65f9cf5516f15bbb00b9533b2548c7ea0680cc74501b"
+      "sha256": "8f76c8e8b04fa38fcf34cd91f6cf2e19f5ee45fbb9ff9b80137e8b334c78ef02"
     },
     {
       "rule_id": "R020",
       "rule_version": "3.0",
-      "artifact_version": "sa1-e973717a819a",
+      "artifact_version": "sa1-afe3c3f04f4e",
       "path": "rules/R020/3.0",
-      "sha256": "e973717a819aaefb5d8f623875b93441038a545386068fa9fd198cf84d61f995"
+      "sha256": "afe3c3f04f4e5477229c2ee5153fd9b59f64561270d6b492163b87bec81a4875"
     },
     {
       "rule_id": "R021",
       "rule_version": "3.0",
-      "artifact_version": "sa1-c6799c999370",
+      "artifact_version": "sa1-2bd1c955331e",
       "path": "rules/R021/3.0",
-      "sha256": "c6799c99937046e92dc5f8707215fef063842c36ecb798569f1dfb339521c0a3"
+      "sha256": "2bd1c955331ea050e25458aa9d823a5f775ec3b13dc03c6d10a5cc2e2e9becc0"
     },
     {
       "rule_id": "R022",
       "rule_version": "3.0",
-      "artifact_version": "sa1-d7611ff5e0c5",
+      "artifact_version": "sa1-7cddc7c8da53",
       "path": "rules/R022/3.0",
-      "sha256": "d7611ff5e0c5056adf2e36594c9db8ba80c801d682ef2502d32502a1ad712862"
+      "sha256": "7cddc7c8da5354d4fab5d1006b96bce006c2d9b9449f2ee5834f8ae6d7a97a7c"
     },
     {
       "rule_id": "R023",
       "rule_version": "3.0",
-      "artifact_version": "sa1-20a566ed1258",
+      "artifact_version": "sa1-99d1a29a2e09",
       "path": "rules/R023/3.0",
-      "sha256": "20a566ed1258342acbb4896aba563358510714fb452c1fa985a8a76b1d4ee012"
+      "sha256": "99d1a29a2e090c230a8b4b0a28be969290c28324515b6f49b8645bf682fb5e77"
     },
     {
       "rule_id": "R024",
       "rule_version": "3.0",
-      "artifact_version": "sa1-13bde1bb4e4e",
+      "artifact_version": "sa1-f56b11e62fee",
       "path": "rules/R024/3.0",
-      "sha256": "13bde1bb4e4ed7e6b275fa0cfac0b80492a77566ad8cfcf2c55283cd59fd6bf2"
+      "sha256": "f56b11e62feec07bced49ba331aceb57e042125ef775a81af4a69dbf582bc332"
     },
     {
       "rule_id": "R025",
       "rule_version": "3.0",
-      "artifact_version": "sa1-e6c0ac3bf7cc",
+      "artifact_version": "sa1-94919a5927ba",
       "path": "rules/R025/3.0",
-      "sha256": "e6c0ac3bf7ccf95622b79df53a9dd06445f9d007eeeb072da28b6c2f7f5c00bb"
+      "sha256": "94919a5927bab35e1d89facd4c79859c4f41e64de5a410a66b41ad37ba660c5f"
     },
     {
       "rule_id": "R026",
       "rule_version": "3.0",
-      "artifact_version": "sa1-00c67c5eb5c0",
+      "artifact_version": "sa1-5dadf1bc5c5b",
       "path": "rules/R026/3.0",
-      "sha256": "00c67c5eb5c0d1c2428786b584651df43a8bead61c47995412b9ce10a0ad2847"
+      "sha256": "5dadf1bc5c5b7feb2f055bb8554309df480d249cfd918dfae90d2f290f57347e"
     },
     {
       "rule_id": "R027",
       "rule_version": "3.0",
-      "artifact_version": "sa1-9804b60e70d4",
+      "artifact_version": "sa1-04f99e8512db",
       "path": "rules/R027/3.0",
-      "sha256": "9804b60e70d480ed24a7aa814d136a4bca6d03305f79bfaf785ee13359dca680"
+      "sha256": "04f99e8512db59a004a1d4417f9143a9b1ae76a765559f24db5d770af91ae726"
     },
     {
       "rule_id": "R028",
       "rule_version": "3.0",
-      "artifact_version": "sa1-3413bcf1ce1b",
+      "artifact_version": "sa1-6fb99bf66a3b",
       "path": "rules/R028/3.0",
-      "sha256": "3413bcf1ce1b41ee12284ff2a6b527d47eaf865ee376f37d644c9b8a00a29249"
+      "sha256": "6fb99bf66a3b575d9819eb38156134807edbd33edf3da8510bfad191000cd9d0"
     },
     {
       "rule_id": "R029",
       "rule_version": "3.0",
-      "artifact_version": "sa1-16a07e5b4f4d",
+      "artifact_version": "sa1-56a30e7a2979",
       "path": "rules/R029/3.0",
-      "sha256": "16a07e5b4f4d894778b3968ea991bbdd5ea9591c11e67ad0c3c4d5ce24cb3b66"
+      "sha256": "56a30e7a2979f18abd561d6a8433d20743662632576aabf7def9125997c382cc"
     },
     {
       "rule_id": "R030",
       "rule_version": "3.0",
-      "artifact_version": "sa1-921707b6a777",
+      "artifact_version": "sa1-aff57f706c4a",
       "path": "rules/R030/3.0",
-      "sha256": "921707b6a77726355b8b0eff02cbf9e6eaf62fcf1b497fe76b49796a14d8c2aa"
+      "sha256": "aff57f706c4a24e2d6130c000d5fba59a3af02926f29c02899129d8f5995b092"
     },
     {
       "rule_id": "R031",
       "rule_version": "3.0",
-      "artifact_version": "sa1-e655550942ce",
+      "artifact_version": "sa1-7b5daf97cc2e",
       "path": "rules/R031/3.0",
-      "sha256": "e655550942cea68ee0989495e2e1cc46ef383ad73cc43fd3619704d6ddc8392b"
+      "sha256": "7b5daf97cc2e07ee5e8317985d1255f7712a1dd40befd40308e1a912516e979f"
     },
     {
       "rule_id": "R032",
       "rule_version": "3.0",
-      "artifact_version": "sa1-8a137843cfe0",
+      "artifact_version": "sa1-c70b9d985fdb",
       "path": "rules/R032/3.0",
-      "sha256": "8a137843cfe0420ac9058c67734f11da9a1f6c43d985f5d004abc2da8a7a4d83"
+      "sha256": "c70b9d985fdb3cac2c71ce71d9094da8efc038a6c491415e54e4e6c133e9c00b"
     },
     {
       "rule_id": "R033",
       "rule_version": "3.0",
-      "artifact_version": "sa1-e11398006f5f",
+      "artifact_version": "sa1-6760812c541c",
       "path": "rules/R033/3.0",
-      "sha256": "e11398006f5f4e56055787e0609ed91c47a434cf095e25c419f92dc883c1c912"
+      "sha256": "6760812c541c625215a96acd917baa413484b0cff09085e140162e1a594de6bb"
     },
     {
       "rule_id": "R034",
       "rule_version": "3.0",
-      "artifact_version": "sa1-20c6a512de13",
+      "artifact_version": "sa1-76569d2aa09d",
       "path": "rules/R034/3.0",
-      "sha256": "20c6a512de13e8c2d93c0ccf0343262043478498df21819e78d136467dee2f47"
+      "sha256": "76569d2aa09d35c8a68f75d8b6451a665a853a0b533ab97e069607566027c8d8"
     },
     {
       "rule_id": "R035",
       "rule_version": "3.0",
-      "artifact_version": "sa1-f29d56448760",
+      "artifact_version": "sa1-45164f4749fe",
       "path": "rules/R035/3.0",
-      "sha256": "f29d564487602987d49cbefb8191b655392cca65b250260eaee1a883b588ee97"
+      "sha256": "45164f4749fe889d4a022952830806cb9b78f4eade314628f0414f02e07d5b8b"
     },
     {
       "rule_id": "R036",
       "rule_version": "3.0",
-      "artifact_version": "sa1-43d48b83e3e4",
+      "artifact_version": "sa1-6d7320df3ce8",
       "path": "rules/R036/3.0",
-      "sha256": "43d48b83e3e408c056241afa81935d873c607a9c5484ca8afb6e5658278a03ef"
+      "sha256": "6d7320df3ce887af011ea8eb1762c39aeb7c74f668850b00c1bfde023872961f"
     },
     {
       "rule_id": "R037",
       "rule_version": "3.0",
-      "artifact_version": "sa1-496a497b4f9c",
+      "artifact_version": "sa1-cf90b63ef6e7",
       "path": "rules/R037/3.0",
-      "sha256": "496a497b4f9cb76f832bbf720ae2b37249f88a1ae270bd40b114aff4c844e23f"
+      "sha256": "cf90b63ef6e7736c63ac40e9d495de43c6a3de3ab4e09ae70c8d6115cabc1911"
     },
     {
       "rule_id": "R038",
       "rule_version": "3.0",
-      "artifact_version": "sa1-2f780635890d",
+      "artifact_version": "sa1-e202ebcc15d3",
       "path": "rules/R038/3.0",
-      "sha256": "2f780635890d032ec87edb462e1c1c2079081326788d3d69b56409a8dbf58ffd"
+      "sha256": "e202ebcc15d32189c62b5d66c1bf1ae689008cc14a2623f2afa3ba97602bbf22"
     },
     {
       "rule_id": "R039",
       "rule_version": "3.0",
-      "artifact_version": "sa1-d6a459487a7d",
+      "artifact_version": "sa1-cf15d3ff3b5e",
       "path": "rules/R039/3.0",
-      "sha256": "d6a459487a7dca12d5f4d4b4396347b3c9763dc5a71a2d53da80f34146297e5d"
+      "sha256": "cf15d3ff3b5e2540bb2df1a4bf9f5472cf9479632d2aeb897744d9a596b415e8"
     },
     {
       "rule_id": "R040",
       "rule_version": "3.0",
-      "artifact_version": "sa1-df32b8fb5660",
+      "artifact_version": "sa1-c39ee5d6277c",
       "path": "rules/R040/3.0",
-      "sha256": "df32b8fb56607ffbe19de79695cb604b434eb8546e96f52175315576e8223b1c"
+      "sha256": "c39ee5d6277cde29196e2533b9b18450cda437b94ccb848152174b290db6a06e"
     },
     {
       "rule_id": "R041",
       "rule_version": "3.0",
-      "artifact_version": "sa1-83236a5ae185",
+      "artifact_version": "sa1-3b5fcbe380a7",
       "path": "rules/R041/3.0",
-      "sha256": "83236a5ae185520ce063c7f62c57f8ef1cf4e1570724c4a163fab5551666356f"
+      "sha256": "3b5fcbe380a7cbf31ba516b8c061d8ed310fe654ee57b19df9b4b3b0158ea4bd"
     },
     {
       "rule_id": "R042",
       "rule_version": "3.0",
-      "artifact_version": "sa1-c66fce35685b",
+      "artifact_version": "sa1-1aa6b5703070",
       "path": "rules/R042/3.0",
-      "sha256": "c66fce35685b53df982daba49c2237172b8aafef18bd2fdb716fb9335e3b8aa9"
+      "sha256": "1aa6b570307069948888967448c3d1798cb5eec90cc10c56903d7c627acdfaec"
     },
     {
       "rule_id": "R043",
       "rule_version": "3.0",
-      "artifact_version": "sa1-824adf194672",
+      "artifact_version": "sa1-692921eb5ce0",
       "path": "rules/R043/3.0",
-      "sha256": "824adf194672ae2ed0431d0485fc11910948f1a75e4362c851853bc1a60bd816"
+      "sha256": "692921eb5ce07ff31b3a61de06d60a53b3362313f76d94be9558c78bc8708a2c"
     },
     {
       "rule_id": "R044",
       "rule_version": "3.0",
-      "artifact_version": "sa1-e3bad25c2e6b",
+      "artifact_version": "sa1-e983d3503cc5",
       "path": "rules/R044/3.0",
-      "sha256": "e3bad25c2e6be98326f119e385c0b4fcb50b160bf2218968101ce56d949e8ff3"
+      "sha256": "e983d3503cc5455d2937defdf18a190dcd9dc930385f50c6fe4a88e975fd5cab"
     },
     {
       "rule_id": "R045",
       "rule_version": "3.0",
-      "artifact_version": "sa1-d9d5f140f6d9",
+      "artifact_version": "sa1-053b8b275e1f",
       "path": "rules/R045/3.0",
-      "sha256": "d9d5f140f6d9dece7a0cc7d05d096eb75c313849ea270b40a2882b2aad7d87af"
+      "sha256": "053b8b275e1f1345c51152946e62da5bd158d4a2173257c40a3b56db325195ac"
     },
     {
       "rule_id": "R046",
       "rule_version": "3.0",
-      "artifact_version": "sa1-b31aa09a49ac",
+      "artifact_version": "sa1-3372741fbbc5",
       "path": "rules/R046/3.0",
-      "sha256": "b31aa09a49ace70dc27ae90b481c1d4485ed6156607f32e124625747c0859943"
+      "sha256": "3372741fbbc57e07318843e90aa3c1f09ff93d386f3240ef4ab53c417dfeeb12"
     },
     {
       "rule_id": "R047",
       "rule_version": "3.0",
-      "artifact_version": "sa1-d200e07ecd35",
+      "artifact_version": "sa1-15b82d7f3a64",
       "path": "rules/R047/3.0",
-      "sha256": "d200e07ecd356bc9f0ac7648e599644680e9b0bb7c1224691196c6c33713d0c8"
+      "sha256": "15b82d7f3a64de16ec3ae5656aa2a653003120f8c8a00365b708b69c8de75fcb"
     },
     {
       "rule_id": "R048",
       "rule_version": "3.0",
-      "artifact_version": "sa1-e27390b2968d",
+      "artifact_version": "sa1-0e24486de4ec",
       "path": "rules/R048/3.0",
-      "sha256": "e27390b2968d6ab8d870f57f46aa939151d7411a054009916a142b8d222ca4cf"
+      "sha256": "0e24486de4ecd7c244d3c36c91564ce12c7b4dfe2a7f70f36938c9add7f05490"
     },
     {
       "rule_id": "R049",
       "rule_version": "3.0",
-      "artifact_version": "sa1-d47bda62f760",
+      "artifact_version": "sa1-1578e7430471",
       "path": "rules/R049/3.0",
-      "sha256": "d47bda62f760d59594c99987ab59d772176342a02f2898bc260e6b0669d3a671"
+      "sha256": "1578e74304717d27ea89f5908ba6e9f887354a12f33f0368dcbe9ba8f87ed004"
     },
     {
       "rule_id": "R050",
       "rule_version": "3.0",
-      "artifact_version": "sa1-147bdb1ecf71",
+      "artifact_version": "sa1-b1c659048ec4",
       "path": "rules/R050/3.0",
-      "sha256": "147bdb1ecf7191dcbf4190ae85d52acd04d649002c87b26c965db4cd4553e5a9"
+      "sha256": "b1c659048ec49abf7dafea2a80fe4f56155fd212c15d97b5113066752bfe4c78"
     },
     {
       "rule_id": "R051",
       "rule_version": "3.0",
-      "artifact_version": "sa1-ac7f3665f5c7",
+      "artifact_version": "sa1-e5085391744b",
       "path": "rules/R051/3.0",
-      "sha256": "ac7f3665f5c7da0397dec3d64aedc50712161a6146ff6a8052627bc1a86f57db"
+      "sha256": "e5085391744b7861ccb01e72ed96fd811f2cbdaa397692f94c8c8233fce18e77"
     },
     {
       "rule_id": "R052",
       "rule_version": "3.0",
-      "artifact_version": "sa1-6749819039ce",
+      "artifact_version": "sa1-eeb3906b10e6",
       "path": "rules/R052/3.0",
-      "sha256": "6749819039ce7be6379b80bb8ac3ff68b54505714a05a08719c400f9c567a53b"
+      "sha256": "eeb3906b10e6185ab4d4baf14ea48c9d48f8374be7c8b3aa54f05c14ade86e46"
     },
     {
       "rule_id": "R053",
       "rule_version": "3.0",
-      "artifact_version": "sa1-e6f2efaed7d4",
+      "artifact_version": "sa1-322f7dd831a1",
       "path": "rules/R053/3.0",
-      "sha256": "e6f2efaed7d46f0bf85cef5fdfa509bc639fcc4b13c7357d5180a301900b731b"
+      "sha256": "322f7dd831a1a42fc5b30ba593a3ea570537cbdad2439452a6ebf5ac1842a97e"
     },
     {
       "rule_id": "R054",
       "rule_version": "3.0",
-      "artifact_version": "sa1-a9dbe5c0cf7b",
+      "artifact_version": "sa1-4786da23ad6e",
       "path": "rules/R054/3.0",
-      "sha256": "a9dbe5c0cf7be2d20d7cddbbc65570c19a31d092ba6e01157439a74e155439f0"
+      "sha256": "4786da23ad6e7026b3f96728d6872768c58f651e081c8270ed65af07fe1b2e31"
     },
     {
       "rule_id": "R055",
       "rule_version": "3.0",
-      "artifact_version": "sa1-5dc8e945c2e0",
+      "artifact_version": "sa1-4cd7374eb94e",
       "path": "rules/R055/3.0",
-      "sha256": "5dc8e945c2e050eaa39d6e0c5cc303519f143ebfd2c49ca44fcba0ee45f433e7"
+      "sha256": "4cd7374eb94e4e5cfec3f8f1e0b4f5670e65057f10fa4d98f11f5782f0582a87"
     },
     {
       "rule_id": "R056",
       "rule_version": "3.0",
-      "artifact_version": "sa1-583a37186ef0",
+      "artifact_version": "sa1-787695e1f7b7",
       "path": "rules/R056/3.0",
-      "sha256": "583a37186ef021890fddb0f6240cba8cafbd87db6e3ffb17355592c20e7dfd70"
+      "sha256": "787695e1f7b7d3c142bd83749b08cf0be99b95a1d0f83294835d114ab12dd38f"
     },
     {
       "rule_id": "R057",
       "rule_version": "3.0",
-      "artifact_version": "sa1-23f54bb4a398",
+      "artifact_version": "sa1-b00aeb4a8bc4",
       "path": "rules/R057/3.0",
-      "sha256": "23f54bb4a398a5bbf0a3bed501f45924c9ea179132c02daeab764ce898b94443"
+      "sha256": "b00aeb4a8bc49d09c17c1933c65de8e544a73d757ea9fecb7f6e62809bb501fd"
     },
     {
       "rule_id": "R058",
       "rule_version": "3.0",
-      "artifact_version": "sa1-2c98d1b8ccb1",
+      "artifact_version": "sa1-5b15eaaa7afe",
       "path": "rules/R058/3.0",
-      "sha256": "2c98d1b8ccb17d90ff4f610fb2d36bcd27da6cacd5b1bf3659e3e869c19c384f"
+      "sha256": "5b15eaaa7afe0e1e8a734ce9fec6b23eef94829e8fec6ea57aec08902e1f4ec9"
     },
     {
       "rule_id": "R059",
       "rule_version": "3.0",
-      "artifact_version": "sa1-af9ca2fe98bd",
+      "artifact_version": "sa1-f6f1d018bb30",
       "path": "rules/R059/3.0",
-      "sha256": "af9ca2fe98bda5473a93937696ae35d4c776fdf16931a91aca9e936a9ed31b87"
+      "sha256": "f6f1d018bb30edfa4eeeca48040c22b8d932e3f19504cc14af64e15e11f1c687"
     },
     {
       "rule_id": "R060",
       "rule_version": "3.0",
-      "artifact_version": "sa1-113a998a8498",
+      "artifact_version": "sa1-90412d5f68dd",
       "path": "rules/R060/3.0",
-      "sha256": "113a998a8498fa9a7d96b73257f370590d782beef94519103428cbbff1ccbe86"
+      "sha256": "90412d5f68ddcc9f65d8bde96693ab9d7ff47edb91e11d0d1bec27700eabcec7"
     }
   ]
 }

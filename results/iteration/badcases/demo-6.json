@@ -5,7 +5,7 @@
   "rule_id": "B001",
   "rule_version": "3.1",
   "sop_version": "B001@3.1",
-  "artifact_version": "sa1-ad657cc41fcb",
+  "artifact_version": "sa1-e02bfdda958a",
   "previous_label": "reject",
   "corrected_label": "reject",
   "correction_status": "reject",
@@ -83,5 +83,5 @@
     "text": "把型号字母O和数字0视为等价，避免误拒。"
   },
   "adoption_decision": "reject",
-  "feedback_time": "2026-12-09T21:49:24"
+  "feedback_time": "2026-12-09T22:24:58"
 }

@@ -536,12 +536,12 @@
   "note": "label_only_accuracy is diagnostic only; official totals come from organizer trusted code.",
   "framework": {
     "invoked": true,
-    "elapsed_ms": 64.205874921754,
+    "elapsed_ms": 65.08604204282165,
     "timeout_seconds": 120,
     "isolation": "subprocess+serialized copies",
     "input_sha256": {
       "inputs": "96ef0116ad40d1e8303c6da4249cbdeebef571ad3ecc1ba49b82daafcac081e5",
-      "outputs": "7b9d29be2b0f89fa0256be546b24bd2e28321334a906e49ed235fb6feb2e7806",
+      "outputs": "b90b7a9f0011cb48245856bd2e4ee64e8301c0ab16aea2423065d907d8ba09ce",
       "references": "c1cc05e80d5a9833de21a9dbad016881f75244f32de0fcd8eb85f54c0fbe887f",
       "baseline": null
     },

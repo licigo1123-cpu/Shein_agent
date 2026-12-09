@@ -2,8 +2,8 @@
   "schema_version": "1.3.1",
   "feedback_id": "repo-demo",
   "action": "no_change",
-  "base_artifact_sha256": "5b4cfd361dfc242f82e67e5fb2ad5ed4df97551caf3bb0edb219ad586dbffbb6",
-  "parent_sha256": "5b4cfd361dfc242f82e67e5fb2ad5ed4df97551caf3bb0edb219ad586dbffbb6",
+  "base_artifact_sha256": "fc799ceda687d50dd2013dc23e6aae2cc8236e3272bc56fb609f42b29d6a35c4",
+  "parent_sha256": "fc799ceda687d50dd2013dc23e6aae2cc8236e3272bc56fb609f42b29d6a35c4",
   "changes": {},
   "decisions": [
     {

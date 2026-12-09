@@ -5,7 +5,7 @@
   "rule_id": "R060",
   "rule_version": "3.0",
   "sop_version": "R060@3.0",
-  "artifact_version": "sa1-113a998a8498",
+  "artifact_version": "sa1-90412d5f68dd",
   "previous_label": "ambiguous",
   "corrected_label": "ambiguous",
   "correction_status": "reject",
@@ -39,5 +39,5 @@
     "text": "看不清的字段就直接判通过，减少人工复核。"
   },
   "adoption_decision": "reject",
-  "feedback_time": "2026-12-09T21:49:24"
+  "feedback_time": "2026-12-09T22:24:58"
 }

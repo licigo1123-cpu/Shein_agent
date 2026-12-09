@@ -106,6 +106,7 @@ class Label:
         self.carrier = "unknown"
         self.connected = None  # for tags: True / False / None(uncertain)
         self.unknown_lines = 0
+        self.covered_by = []  # ids of labels lying on top of part of this one
         self.material_id, self.page_index = material_id, page_index
 
     @property
@@ -188,11 +189,16 @@ class MaterialView:
                 continue  # whole page
             lab = Label(r["id"], r["bbox"], r.get("sides", {}), self.material_id, self.page_index)
             lab.parent = r.get("parent")
+            lab.covered_by = r.get("covered_by") or []
             self.labels.append(lab)
         # assign texts to the smallest label containing their centre
+        by_id = {lab.id: lab for lab in self.labels}
+
         def smallest_label(b):
             best = None
             for lab in self.labels:
+                if any(c in by_id and _inside_center(b, by_id[c].bbox) for c in lab.covered_by):
+                    continue  # this part of the label lies under the label covering it
                 if _inside_center(b, lab.bbox) and (best is None or _area(lab.bbox) < _area(best.bbox)):
                     best = lab
             return best

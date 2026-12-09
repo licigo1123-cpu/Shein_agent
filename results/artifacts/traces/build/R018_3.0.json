@@ -13,7 +13,7 @@
     {
       "step": "seal",
       "ok": true,
-      "sha256": "227d247e84186d87f4426e50cf10f5f6cef5c5472fed72365f7c0014c74d5d27",
+      "sha256": "1ca45cf428a2b91f73475c0b7a29181257e855875ae7c9598951c08c92c562f7",
       "action": "built",
       "previous_sha256": null
     }

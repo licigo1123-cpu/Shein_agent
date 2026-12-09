@@ -21,7 +21,7 @@ from pathlib import Path
 
 import numpy as np
 
-VERSION = "perception-1.3"
+VERSION = "perception-1.4"
 
 _OCR = None
 
@@ -475,6 +475,118 @@ def _connectors(lines, rects_px, occ_px):
     return out
 
 
+# ---------------------------------------------------------------- photographed labels (perception-1.4)
+# On a light background a label's paper edge is not dark enough to be found, but labels usually carry a
+# printed frame line.  Two extensions, both narrow:
+#  * a closed frame whose interior is light, neutral and uniform, holds text and holds no other rect is a label;
+#  * a frame whose line is broken only where another (closed) label lies on top of it is still a label: the
+#    covering label's edge is itself a clear boundary.  Breaks anywhere else (occluders, image edge) do not count.
+FRAME_LABEL_MIN = 225
+FRAME_TILT_MAX = 8.0
+
+
+def _neutral_light(img, lum, mask_px=None, rect=None, poly=None, exclude=()):
+    import cv2
+    h, w = lum.shape
+    m = np.zeros((h, w), np.uint8)
+    if poly is not None:
+        cv2.fillPoly(m, [poly.astype(np.int32)], 1)
+        m = cv2.erode(m, np.ones((9, 9), np.uint8))
+    else:
+        x1, y1, x2, y2 = rect
+        m[y1 + 4:y2 - 4, x1 + 4:x2 - 4] = 1
+    for e in exclude:
+        m[max(0, e[1]):e[3], max(0, e[0]):e[2]] = 0
+    sel = m.astype(bool)
+    if sel.sum() < 2000:
+        return False
+    med = np.median(img[sel], axis=0)
+    if med.min() < FRAME_LABEL_MIN or med.max() - med.min() > PHOTO_LABEL_CHROMA:
+        return False
+    vals = lum[sel].astype(np.int16)
+    return float((np.abs(vals - np.median(vals)) <= 18).mean()) >= PHOTO_LABEL_UNIFORM
+
+
+def _promote_framed_labels(img, lum, rects, texts_px):
+    """Closed contour frames on light backgrounds -> labels (see block comment above)."""
+    h, w = lum.shape
+    for r in rects:
+        if r["fill"] == "white" or r["src"] != "contour":
+            continue
+        px = r["px"]
+        if _area(px) > 0.5 * w * h:
+            continue
+        if any(o is not r and _inside(o["px"], px, tol=2) and _area(o["px"]) < 0.95 * _area(px) for o in rects):
+            continue  # holds other rects: a panel / container, not a label
+        if any(o is not r and o["fill"] == "white" and _inside(px, o["px"], tol=2) for o in rects):
+            continue  # a frame printed on a label already recognised
+        if not any(_inside([*_center(t["px"]), *_center(t["px"])], px) for t in texts_px):
+            continue
+        if _neutral_light(img, lum, rect=px):
+            r["fill"] = "white"
+            r["src"] = "frame"
+
+
+def _covered_frames(img, lum, rects, texts_px):
+    """Frames whose line is broken only underneath another label -> labels covered by that label."""
+    import cv2
+    h, w = lum.shape
+    labels = [r for r in rects if r["fill"] == "white"]
+    if not labels:
+        return []
+    dark = (lum < 175).astype(np.uint8)
+    hit = cv2.dilate(dark, np.ones((7, 7), np.uint8))
+    cnts, _ = cv2.findContours(dark, cv2.RETR_LIST, cv2.CHAIN_APPROX_SIMPLE)
+    out = []
+    for c in cnts:
+        bx, by, bw, bh = cv2.boundingRect(c)
+        if bw < 80 or bh < 40 or bw > 0.9 * w or bh > 0.9 * h:
+            continue
+        if cv2.contourArea(c) > 0.3 * bw * bh:
+            continue  # filled shape, not a line frame
+        box_px = [bx, by, bx + bw, by + bh]
+        if any(_iou(box_px, r["px"]) > 0.8 for r in rects):
+            continue
+        (cx, cy), (rw, rh), ang = cv2.minAreaRect(c)
+        tilt = min(abs(ang) % 90, 90 - abs(ang) % 90)
+        if tilt > FRAME_TILT_MAX or min(rw, rh) < 30:
+            continue
+        box = cv2.boxPoints(((cx, cy), (rw, rh), ang))
+        covers, sides, missing = set(), [], 0
+        ok = True
+        for i in range(4):
+            p, q = box[i], box[(i + 1) % 4]
+            n = max(int(np.hypot(*(q - p)) // 4), 10)
+            pts = [p + (q - p) * t for t in np.linspace(0.02, 0.98, n)]
+            got = []
+            for x, y in pts:
+                xi, yi = int(min(max(x, 0), w - 1)), int(min(max(y, 0), h - 1))
+                if hit[yi, xi]:
+                    got.append(1)
+                    continue
+                got.append(0)
+                missing += 1
+                under = [L for L in labels if _inside([x, y, x, y], L["px"], tol=0.06 * max(L["px"][2] - L["px"][0], L["px"][3] - L["px"][1]))]
+                if not under:
+                    ok = False
+                    break
+                covers.update(L["id"] for L in under)
+            if not ok:
+                break
+            sides.append(float(np.mean(got)))
+        if not ok or not missing or min(sides) < 0.5 or sum(v >= 0.95 for v in sides) < 2:
+            continue
+        cover_px = [L["px"] for L in labels if L["id"] in covers]
+        rect = [int(max(0, box[:, 0].min())), int(max(0, box[:, 1].min())), int(min(w, box[:, 0].max())), int(min(h, box[:, 1].max()))]
+        if not any(_inside([*_center(t["px"]), *_center(t["px"])], rect) and
+                   not any(_inside([*_center(t["px"]), *_center(t["px"])], cp) for cp in cover_px) for t in texts_px):
+            continue  # must hold some text of its own
+        if not _neutral_light(img, lum, poly=box, exclude=[[int(a) for a in cp] for cp in cover_px]):
+            continue
+        out.append({"px": rect, "src": "frame_covered", "covered_by": sorted(covers)})
+    return out
+
+
 # ---------------------------------------------------------------- main
 
 def perceive(path):
@@ -508,6 +620,10 @@ def perceive(path):
         sides = _side_status(lum, sat, r["px"], occ) if r["src"] == "white" else {k: "border" for k in ("top", "bottom", "left", "right")}
         rects.append({"id": f"r{i}", "bbox": _nb(r["px"], w, h), "px": r["px"], "src": r["src"],
                       "fill": _fill_kind(img, r["px"], lum), "sides": sides})
+    _promote_framed_labels(img, lum, rects, texts_px)
+    for j, r in enumerate(_covered_frames(img, lum, rects, texts_px)):
+        rects.append({"id": f"rc{j}", "bbox": _nb(r["px"], w, h), "px": r["px"], "src": r["src"], "fill": "white",
+                      "sides": {k: "border" for k in ("top", "bottom", "left", "right")}, "covered_by": r["covered_by"]})
     # parents (smallest strictly containing rect)
     for r in rects:
         best = None
