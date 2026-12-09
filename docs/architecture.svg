@@ -1,0 +1,174 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1040" width="1600" height="1040" font-family="PingFang SC, Noto Sans SC, Microsoft YaHei, sans-serif">
+  <defs>
+    <radialGradient id="glowP" cx="85%" cy="0%" r="70%"><stop offset="0" stop-color="#f8ace1" stop-opacity=".16"/><stop offset="1" stop-color="#f8ace1" stop-opacity="0"/></radialGradient>
+    <radialGradient id="glowB" cx="0%" cy="45%" r="60%"><stop offset="0" stop-color="#72b4ee" stop-opacity=".10"/><stop offset="1" stop-color="#72b4ee" stop-opacity="0"/></radialGradient>
+    <linearGradient id="card" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1c1a28"/><stop offset=".6" stop-color="#0f1016"/></linearGradient>
+    <linearGradient id="ai" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f8ace1" stop-opacity=".22"/><stop offset="1" stop-color="#f8ace1" stop-opacity=".06"/></linearGradient>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#c9c8d6"/></marker>
+    <marker id="arP" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#f8ace1"/></marker>
+    <style>
+      .t{fill:#f5f4f8}.s{fill:#c9c8d6}.m{fill:#8d8c9e}.mono{font-family:JetBrains Mono,SF Mono,Menlo,monospace}
+      .box{fill:url(#card);stroke:rgba(255,255,255,.14);stroke-width:1.2}
+      .boxP{fill:url(#card);stroke:#f8ace1;stroke-opacity:.6;stroke-width:1.4}
+      .boxB{fill:url(#card);stroke:#72b4ee;stroke-opacity:.55;stroke-width:1.4}
+      .boxG{fill:url(#card);stroke:#f7ca74;stroke-opacity:.5;stroke-width:1.4}
+      .lane{fill:rgba(255,255,255,.015);stroke:rgba(255,255,255,.08);stroke-dasharray:4 6}
+      .ln{stroke:#c9c8d6;stroke-opacity:.6;stroke-width:1.6;fill:none}
+      .lnP{stroke:#f8ace1;stroke-width:1.8;fill:none}
+      .pill{fill:rgba(248,172,225,.10);stroke:#f8ace1;stroke-opacity:.55}
+      .pillB{fill:rgba(114,180,238,.10);stroke:#72b4ee;stroke-opacity:.55}
+      .pillG{fill:rgba(247,202,116,.10);stroke:#f7ca74;stroke-opacity:.5}
+      .pillN{fill:rgba(255,255,255,.04);stroke:rgba(255,255,255,.2)}
+    </style>
+  </defs>
+
+  <rect width="1600" height="1040" fill="#030409"/>
+  <rect width="1600" height="1040" fill="url(#glowP)"/>
+  <rect width="1600" height="1040" fill="url(#glowB)"/>
+  <g fill="#fff" opacity=".5"><circle cx="120" cy="60" r="1"/><circle cx="980" cy="38" r="1"/><circle cx="1480" cy="210" r="1.2"/><circle cx="60" cy="700" r="1"/><circle cx="1540" cy="860" r="1"/><circle cx="760" cy="1010" r="1"/></g>
+
+  <!-- title -->
+  <text x="56" y="62" class="m mono" font-size="13" letter-spacing="4">— TECHNICAL ARCHITECTURE · PROTOCOL 1.3.1</text>
+  <text x="56" y="106" class="t" font-size="38" font-weight="800">AI 商品审核官 · 技术架构</text>
+  <text x="56" y="138" class="s" font-size="17">规则编译成可审计的产物；AI 只负责「看见」，判定交给可复现的规则代码</text>
+  <g transform="translate(1120 84)">
+    <rect width="20" height="14" rx="4" fill="url(#ai)" stroke="#f8ace1"/><text x="30" y="12" class="s" font-size="14">AI 模型环节（本地 OCR）</text>
+    <rect y="26" width="20" height="14" rx="4" class="box"/><text x="30" y="38" class="s" font-size="14">确定性代码（无大模型、无付费调用）</text>
+  </g>
+
+  <!-- ================= lane 1: inputs ================= -->
+  <rect x="40" y="168" width="1520" height="118" rx="16" class="lane"/>
+  <text x="58" y="194" class="m mono" font-size="12" letter-spacing="3">INPUTS · 输入</text>
+  <g font-size="15">
+    <rect x="58" y="206" width="350" height="64" rx="12" class="box"/>
+    <text x="78" y="232" class="t" font-weight="700">规则包</text><text x="78" y="256" class="s" font-size="13">B001 3.0 / 3.1 + R001–R060（62 条）+ 总则</text>
+    <rect x="428" y="206" width="350" height="64" rx="12" class="box"/>
+    <text x="448" y="232" class="t" font-weight="700">审核任务</text><text x="448" y="256" class="s" font-size="13">包装 / 附签 / 证明文件图片 + 申报元数据</text>
+    <rect x="798" y="206" width="350" height="64" rx="12" class="box"/>
+    <text x="818" y="232" class="t" font-weight="700">标注任务</text><text x="818" y="256" class="s" font-size="13">tasks + targets（框选关键信息）</text>
+    <rect x="1168" y="206" width="374" height="64" rx="12" class="box"/>
+    <text x="1188" y="232" class="t" font-weight="700">教师反馈包</text><text x="1188" y="256" class="s" font-size="13">badcase 建议 + 基线产物哈希</text>
+  </g>
+
+  <!-- ================= lane 2: build ================= -->
+  <rect x="40" y="304" width="1520" height="150" rx="16" class="lane"/>
+  <text x="58" y="330" class="m mono" font-size="12" letter-spacing="3">BUILD · 规则编译</text>
+  <rect x="58" y="344" width="300" height="94" rx="12" class="boxG"/>
+  <text x="78" y="372" class="t" font-size="17" font-weight="700">build</text>
+  <text x="78" y="396" class="s" font-size="13">逐条解析规则原文</text>
+  <text x="78" y="418" class="s" font-size="13">坏记录隔离 · 失败可续建</text>
+  <path d="M358 391 H404" class="ln" marker-end="url(#ar)"/>
+  <rect x="408" y="344" width="760" height="94" rx="12" class="boxG"/>
+  <text x="428" y="372" class="t" font-size="17" font-weight="700">产物目录（可执行 + 可审计）</text>
+  <g font-size="13">
+    <rect x="428" y="388" width="170" height="34" rx="17" class="pillG"/><text x="513" y="410" text-anchor="middle" class="s">spec 规格 + SOP</text>
+    <rect x="608" y="388" width="138" height="34" rx="17" class="pillG"/><text x="677" y="410" text-anchor="middle" class="s">原文引用</text>
+    <rect x="756" y="388" width="186" height="34" rx="17" class="pillG"/><text x="849" y="410" text-anchor="middle" class="s">manifest 逐条哈希</text>
+    <rect x="952" y="388" width="200" height="34" rx="17" class="pillG"/><text x="1052" y="410" text-anchor="middle" class="s">engine 副本 + 依赖图</text>
+  </g>
+  <path d="M1168 391 H1214" class="ln" marker-end="url(#ar)"/>
+  <rect x="1218" y="344" width="324" height="94" rx="12" class="box"/>
+  <text x="1238" y="372" class="t" font-size="17" font-weight="700">影响分析 · 版本差异</text>
+  <text x="1238" y="396" class="s" font-size="13">改一条规则只重建这一条，其余复用</text>
+  <text x="1238" y="418" class="s" font-size="13">60 条台账 + B001 3.0→3.1 差异</text>
+
+  <!-- ================= lane 3: infer engine ================= -->
+  <rect x="40" y="472" width="1520" height="236" rx="16" class="lane"/>
+  <text x="58" y="498" class="m mono" font-size="12" letter-spacing="3">INFER · 审核引擎</text><text x="1542" y="498" text-anchor="end" class="m" font-size="12.5">只加载产物内的引擎副本，哈希不符即拒绝运行</text>
+
+  <!-- 1 perception (AI) -->
+  <rect x="58" y="514" width="340" height="176" rx="14" fill="url(#ai)" stroke="#f8ace1" stroke-width="1.6"/>
+  <text x="78" y="544" class="t" font-size="18" font-weight="800">① 感知</text>
+  <text x="378" y="544" text-anchor="end" fill="#f8ace1" font-size="12" class="mono">AI</text>
+  <text x="78" y="572" class="s" font-size="13.5">RapidOCR · PP-OCR ONNX（本地）</text>
+  <text x="78" y="596" class="s" font-size="13.5">OpenCV：标签框 / 遮挡块 / 连接线</text>
+  <text x="78" y="620" class="s" font-size="13.5">图形标记 / 页框 / 颜色</text>
+  <text x="78" y="644" class="s" font-size="13.5">字形复核 O/0、I/1（宽高比）</text>
+  <text x="78" y="672" class="m" font-size="12">按材料 sha256 + 感知版本缓存</text>
+  <path d="M398 602 H436" class="lnP" marker-end="url(#arP)"/>
+
+  <!-- 2 views -->
+  <rect x="440" y="514" width="330" height="176" rx="14" class="box"/>
+  <text x="460" y="544" class="t" font-size="18" font-weight="800">② 视图</text>
+  <text x="460" y="572" class="s" font-size="13.5">面 / 标签 / 字段 / 附签关系</text>
+  <text x="460" y="596" class="s" font-size="13.5">NFKC + 键名别名 + 异体字折叠</text>
+  <text x="460" y="620" class="s" font-size="13.5">遮挡 / 低置信 → 不可读</text>
+  <text x="460" y="644" class="s" font-size="13.5">作废标记按单张标签生效</text>
+  <path d="M770 602 H808" class="ln" marker-end="url(#ar)"/>
+
+  <!-- 3 capabilities -->
+  <rect x="812" y="514" width="330" height="176" rx="14" class="box"/>
+  <text x="832" y="544" class="t" font-size="18" font-weight="800">③ 能力函数库</text>
+  <text x="832" y="572" class="s" font-size="13.5">≈20 类检查被 62 条规则复用</text>
+  <text x="832" y="596" class="s" font-size="13.5">字段比对 · 格式 · 日期区间</text>
+  <text x="832" y="620" class="s" font-size="13.5">单位换算 · 短语 · 位置 · 图形</text>
+  <text x="832" y="644" class="s" font-size="13.5">参数来自产物 spec，不写死</text>
+  <path d="M1142 602 H1180" class="ln" marker-end="url(#ar)"/>
+
+  <!-- 4 decision -->
+  <rect x="1184" y="514" width="358" height="176" rx="14" class="boxP"/>
+  <text x="1204" y="544" class="t" font-size="18" font-weight="800">④ 统一判定顺序</text>
+  <g font-size="12.5">
+    <rect x="1204" y="558" width="62" height="26" rx="13" class="pillN"/><text x="1235" y="576" text-anchor="middle" class="s">适用性</text>
+    <rect x="1272" y="558" width="72" height="26" rx="13" class="pillN"/><text x="1308" y="576" text-anchor="middle" class="s">冲突/例外</text>
+    <rect x="1350" y="558" width="72" height="26" rx="13" class="pillN"/><text x="1386" y="576" text-anchor="middle" class="s">已证违规</text>
+    <rect x="1428" y="558" width="50" height="26" rx="13" class="pillN"/><text x="1453" y="576" text-anchor="middle" class="s">未知</text>
+    <rect x="1484" y="558" width="50" height="26" rx="13" class="pillN"/><text x="1509" y="576" text-anchor="middle" class="s">满足</text>
+  </g>
+  <text x="1204" y="612" class="s" font-size="13.5">证据不足 → 存疑，绝不猜测</text>
+  <g font-size="13" font-weight="700">
+    <rect x="1204" y="626" width="82" height="28" rx="14" fill="rgba(111,220,171,.12)" stroke="#6fdcab"/><text x="1245" y="645" text-anchor="middle" fill="#6fdcab">pass</text>
+    <rect x="1294" y="626" width="82" height="28" rx="14" fill="rgba(255,138,143,.12)" stroke="#ff8a8f"/><text x="1335" y="645" text-anchor="middle" fill="#ff8a8f">reject</text>
+    <rect x="1384" y="626" width="112" height="28" rx="14" fill="rgba(247,202,116,.12)" stroke="#f7ca74"/><text x="1440" y="645" text-anchor="middle" fill="#f7ca74">ambiguous</text>
+  </g>
+  <text x="1204" y="678" class="m" font-size="12">+ 证据坐标 · 原文引用 · 轨迹；出错记 error</text>
+
+  <!-- arrows from lanes -->
+  <path d="M452 270 V294 H383 V510" class="ln" stroke-dasharray="5 5" marker-end="url(#ar)"/>
+  <path d="M788 438 V472 H977 V514" class="ln" stroke-dasharray="5 5" marker-end="url(#ar)"/>
+
+  <!-- ================= lane 4: around the engine ================= -->
+  <rect x="40" y="726" width="1520" height="150" rx="16" class="lane"/>
+  <text x="58" y="752" class="m mono" font-size="12" letter-spacing="3">ANNOTATE · ITERATE · EVALUATE</text>
+  <rect x="58" y="766" width="360" height="94" rx="12" class="box"/>
+  <text x="78" y="794" class="t" font-size="16" font-weight="700">annotate 标注</text>
+  <text x="78" y="818" class="s" font-size="13">复用感知结果框选目标</text>
+  <text x="78" y="840" class="s" font-size="13">官方校验 score7 = 7.0</text>
+  <rect x="438" y="766" width="520" height="94" rx="12" class="boxB"/>
+  <text x="458" y="794" class="t" font-size="16" font-weight="700">iterate 反馈闸门</text>
+  <text x="458" y="818" class="s" font-size="13">违反原文的建议自动拒绝（系统日期 / O=0 / 猜测遮挡 / 按图上文字改判）</text>
+  <text x="458" y="840" class="s" font-size="13">基线哈希不符拒绝迭代 → 候选产物 + 逐条报告 + badcase</text>
+  <rect x="978" y="766" width="564" height="94" rx="12" class="boxB"/>
+  <text x="998" y="794" class="t" font-size="16" font-weight="700">evaluate 插件框架</text>
+  <g font-size="12.5">
+    <rect x="1160" y="776" width="74" height="26" rx="13" class="pillB"/><text x="1197" y="794" text-anchor="middle" class="s">quality</text>
+    <rect x="1240" y="776" width="92" height="26" rx="13" class="pillB"/><text x="1286" y="794" text-anchor="middle" class="s">grounding</text>
+    <rect x="1338" y="776" width="88" height="26" rx="13" class="pillB"/><text x="1382" y="794" text-anchor="middle" class="s">compare</text>
+  </g>
+  <text x="998" y="818" class="s" font-size="13">独立子进程 · 超时 · 只读副本；修改输入 / 非法输出给错误码</text>
+  <text x="998" y="840" class="s" font-size="13">停用即不调用；空集返回 null</text>
+
+  <!-- ================= lane 5: product + assurance ================= -->
+  <rect x="40" y="894" width="1004" height="122" rx="16" class="lane"/>
+  <text x="58" y="920" class="m mono" font-size="12" letter-spacing="3">PRODUCT · 运维控制台</text>
+  <g font-size="13">
+    <rect x="58" y="934" width="148" height="34" rx="17" class="pill"/><text x="132" y="956" text-anchor="middle" class="s">规则导入（幂等）</text>
+    <rect x="214" y="934" width="148" height="34" rx="17" class="pill"/><text x="288" y="956" text-anchor="middle" class="s">真实构建 / 续跑</text>
+    <rect x="370" y="934" width="160" height="34" rx="17" class="pill"/><text x="450" y="956" text-anchor="middle" class="s">审核 + 原图证据框</text>
+    <rect x="538" y="934" width="170" height="34" rx="17" class="pill"/><text x="623" y="956" text-anchor="middle" class="s">对比 / 激活 / 回滚</text>
+    <rect x="716" y="934" width="122" height="34" rx="17" class="pill"/><text x="777" y="956" text-anchor="middle" class="s">插件开关</text>
+    <rect x="846" y="934" width="180" height="34" rx="17" class="pill"/><text x="936" y="956" text-anchor="middle" class="s">导出 CSV / JSONL</text>
+  </g>
+  <text x="58" y="996" class="m" font-size="12.5">stdlib HTTP + SQLite · 任务为真实子进程 · 重启 ID 不变 · 令牌 / Host·Origin 校验 / 路径白名单（防 CSRF、越权读文件）</text>
+
+  <rect x="1062" y="894" width="498" height="122" rx="16" class="lane"/>
+  <text x="1080" y="920" class="m mono" font-size="12" letter-spacing="3">ASSURANCE · 可复现与验证</text>
+  <text x="1080" y="948" class="t" font-size="14" font-weight="700">scripts/reproduce.sh 一键重建全部结果</text>
+  <g font-size="12.5">
+    <rect x="1080" y="962" width="112" height="26" rx="13" class="pillN"/><text x="1136" y="980" text-anchor="middle" class="s">开发集 64/64</text>
+    <rect x="1198" y="962" width="104" height="26" rx="13" class="pillN"/><text x="1250" y="980" text-anchor="middle" class="s">合成 20/20</text>
+    <rect x="1308" y="962" width="104" height="26" rx="13" class="pillN"/><text x="1360" y="980" text-anchor="middle" class="s">压力 81/81</text>
+    <rect x="1418" y="962" width="124" height="26" rx="13" class="pillN"/><text x="1480" y="980" text-anchor="middle" class="s">pytest 38 通过</text>
+  </g>
+  <text x="1080" y="1006" class="m" font-size="12">cost_units = null（无付费调用）· 无需 GPU / API Key</text>
+</svg>

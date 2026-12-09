@@ -9,6 +9,10 @@
 
 感知全部在本地完成：RapidOCR（PP-OCR ONNX）负责文字，OpenCV 负责标签框、遮挡、标记和连接线。**不需要任何 API Key 或 GPU。**
 
+![技术架构](docs/architecture.png)
+
+> 架构图源文件：[docs/architecture.svg](docs/architecture.svg)
+
 | 公开开发集（64 单元） | 结果 |
 |---|---|
 | 官方 `validate_submission.py` | correct 64/64，invalid 0，quality 1.0 |

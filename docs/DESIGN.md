@@ -2,6 +2,8 @@
 
 ## 1. 总体结构
 
+![技术架构](architecture.png)
+
 ```
 rules.jsonl ──build──▶ 产物目录（manifest + 逐规则 spec/SOP/原文 + engine 副本 + 依赖图 + 台账 + 轨迹）
                          │  推理只从这里加载代码与参数
