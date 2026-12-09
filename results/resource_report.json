@@ -33,9 +33,9 @@
     "gpu": null
   },
   "wall_seconds": {
-    "build_62_rules": 0.42,
-    "infer_64_units": 74.84,
-    "annotate_3_targets": 0.37
+    "build_62_rules": 0.41,
+    "infer_64_units": 0.3,
+    "annotate_3_targets": 0.3
   },
   "infer_stats": {
     "units": 64,

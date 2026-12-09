@@ -225,14 +225,67 @@ def start_build(scope="all", rule=None, parent=None):
     return {"job_id": job_id, "deduplicated": False}
 
 
-def start_infer(build_dir, input_path, refs=None, parent=None, resume_of=None, no_cache=False, version=None):
+# ---------------------------------------------------------------- AI switch (vision second reading)
+ASSIST_MODES = ("off", "shadow", "gated")
+ASSIST_TRIGGERS = ("low_confidence", "glyph", "missing_key")
+MODEL_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._:/@+-]{0,99}$")
+
+
+def assist_env():
+    """Whether the endpoint/key are configured in the server environment.  Never returns the key."""
+    base = os.environ.get("OPENAI_BASE_URL", "")
+    host = urlparse(base).hostname if base else None
+    return {"base_url_set": bool(base), "base_url_host": host, "api_key_set": bool(os.environ.get("OPENAI_API_KEY"))}
+
+
+def assist_settings():
+    f = home() / "assist_settings.json"
+    st = {"mode": "off", "model": "", "gated_triggers": list(ASSIST_TRIGGERS)}
+    if f.exists():
+        try:
+            st.update(read_json(f))
+        except Exception:
+            pass
+    return st
+
+
+def save_assist_settings(b):
+    mode = b.get("mode", "off")
+    if mode not in ASSIST_MODES:
+        raise Forbidden("invalid_assist_mode", 400)
+    model = (b.get("model") or "").strip()
+    if model and not MODEL_RE.match(model):
+        raise Forbidden("invalid_model_name", 400)
+    trig = b.get("gated_triggers", list(ASSIST_TRIGGERS))
+    if not isinstance(trig, list) or any(t not in ASSIST_TRIGGERS for t in trig):
+        raise Forbidden("invalid_gated_triggers", 400)
+    if mode != "off" and not model:
+        raise Forbidden("开启 AI 视觉复核需要填写模型名", 400)
+    if mode != "off" and not assist_env()["base_url_set"]:
+        raise Forbidden("服务端未设置 OPENAI_BASE_URL：请在启动控制台的终端里设置端点和密钥后重启控制台", 400)
+    st = {"mode": mode, "model": model, "gated_triggers": [t for t in ASSIST_TRIGGERS if t in trig]}
+    write_json(home() / "assist_settings.json", st)
+    return {"settings": st, "env": assist_env()}
+
+
+def start_infer(build_dir, input_path, refs=None, parent=None, resume_of=None, no_cache=False, version=None, assist=None):
     job_id = resume_of or ("infer-" + uuid.uuid4().hex[:10])
     jdir = home() / "jobs" / job_id
     out = jdir / "predictions.jsonl"
     cmd = [sys.executable, "-B", "-m", "auditor.cli", "infer", "--input", input_path, "--artifacts", build_dir, "--out", str(out)]
     if no_cache:
         cmd.append("--no-cache")
-    params = {"build_dir": build_dir, "input": input_path, "references": refs, "no_cache": bool(no_cache), "version": version}
+    if assist is None:  # new run: take the console switch; retries/resumes keep the run's own setting
+        st = assist_settings()
+        assist = {"mode": st["mode"], "model": st["model"] if st["mode"] != "off" else None,
+                  "gated_triggers": st["gated_triggers"]}
+    if assist["mode"] != "off" and not assist_env()["base_url_set"]:
+        raise Forbidden("AI 视觉复核已开启，但服务端未设置 OPENAI_BASE_URL", 400)
+    cmd += ["--assist-mode", assist["mode"]]
+    if assist["mode"] != "off":
+        cmd += ["--assist-model", assist["model"], "--assist-triggers", ",".join(assist["gated_triggers"])]
+    params = {"build_dir": build_dir, "input": input_path, "references": refs, "no_cache": bool(no_cache), "version": version,
+              "assist": assist}
     if resume_of:
         with LOCK, db() as c:
             c.execute("DELETE FROM jobs WHERE job_id=?", (job_id,))
@@ -558,6 +611,9 @@ class H(BaseHTTPRequestHandler):
                 return self._send(200, f.read_bytes(), mimetypes.guess_type(str(f))[0] or "application/octet-stream")
             if u.path == "/api/state":
                 return self._send(200, state())
+            if u.path == "/api/assist":
+                return self._send(200, {"settings": assist_settings(), "env": assist_env(), "modes": ASSIST_MODES,
+                                        "triggers": ASSIST_TRIGGERS})
             if u.path == "/api/rules":
                 with db() as c:
                     rows = [dict(r) for r in c.execute("SELECT rule_id, version, title, family, content_sha, imported_at, import_id FROM rules ORDER BY rule_id, version")]
@@ -633,6 +689,8 @@ class H(BaseHTTPRequestHandler):
                 return self._send(200, import_rules(b.get("name", "pasted.jsonl"), b.get("content", "")))
             if u.path == "/api/builds":
                 return self._send(200, start_build(b.get("scope", "all"), b.get("rule")))
+            if u.path == "/api/assist":
+                return self._send(200, save_assist_settings(b))
             if parts[:2] == ["api", "jobs"] and len(parts) == 4 and parts[3] == "retry":
                 j = job(parts[2])
                 with db() as c:
@@ -641,7 +699,7 @@ class H(BaseHTTPRequestHandler):
                     return self._send(200, {"job_id": live["job_id"], "deduplicated": True})
                 if j["kind"] == "build":
                     return self._send(200, start_build(j["params"]["scope"], j["params"].get("rule"), parent=parts[2]))
-                return self._send(200, start_infer(j["params"]["build_dir"], j["params"]["input"], j["params"].get("references"), parent=parts[2], version=j["params"].get("version")))
+                return self._send(200, start_infer(j["params"]["build_dir"], j["params"]["input"], j["params"].get("references"), parent=parts[2], version=j["params"].get("version"), assist=j["params"].get("assist")))
             if parts[:2] == ["api", "jobs"] and len(parts) == 4 and parts[3] == "stop":
                 j = job(parts[2])
                 if j and _alive(j["pid"]):
@@ -651,7 +709,7 @@ class H(BaseHTTPRequestHandler):
                 j = job(parts[2])
                 if j["status"] not in ("interrupted", "failed"):
                     return self._send(409, {"error": "only interrupted/failed runs can resume", "status": j["status"]})
-                return self._send(200, start_infer(j["params"]["build_dir"], j["params"]["input"], j["params"].get("references"), resume_of=parts[2], no_cache=j["params"].get("no_cache", False), version=j["params"].get("version")))
+                return self._send(200, start_infer(j["params"]["build_dir"], j["params"]["input"], j["params"].get("references"), resume_of=parts[2], no_cache=j["params"].get("no_cache", False), version=j["params"].get("version"), assist=j["params"].get("assist")))
             if u.path == "/api/runs":
                 bdir = b.get("build_dir")
                 if not bdir and b.get("build_job"):

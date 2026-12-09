@@ -5,7 +5,7 @@
   "rule_id": "B001",
   "rule_version": "3.1",
   "sop_version": "B001@3.1",
-  "artifact_version": "sa1-24bb75fbc25b",
+  "artifact_version": "sa1-9bc66a6bf3ca",
   "previous_label": "reject",
   "corrected_label": "reject",
   "correction_status": "reject",
@@ -83,5 +83,5 @@
     "text": "两份证明文件有冲突时，选择最新上传的文件即可。"
   },
   "adoption_decision": "reject",
-  "feedback_time": "2026-12-09T18:58:50"
+  "feedback_time": "2026-12-09T19:21:52"
 }

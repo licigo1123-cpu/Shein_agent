@@ -264,3 +264,120 @@ def test_assist_report_gates_triggers_on_reference_outcome(shadow, tmp_path, tru
     assert rep["verdict"]["missing_key"]["promote"] is promote
     assert ("missing_key" in rep["recommended_gated_triggers"]) is promote
     assert rep["verdict"]["glyph"]["promote"] is False  # never triggered -> no evidence, no promotion
+
+
+# ---------------------------------------------------------------------- console AI switch
+
+def _console(tmp_path, extra_env):
+    import os
+    import subprocess
+    import sys
+    import time
+    import urllib.request
+    import test_console as tc
+    port, home = tc._port(), tmp_path / "home"
+    env = dict(os.environ, AUDIT_HOME=str(home), PYTHONPATH=str(ROOT / "src"), AUDIT_ALLOWED_DIRS=str(tmp_path),
+               AUDIT_CACHE_DIR=str(tmp_path / "cache"))
+    env.pop("OPENAI_BASE_URL", None)
+    env.pop("OPENAI_API_KEY", None)
+    env.update(extra_env)
+    p = subprocess.Popen([sys.executable, "-B", "-m", "auditor.cli", "serve", "--port", str(port)], cwd=ROOT, env=env,
+                         stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    for _ in range(50):
+        try:
+            urllib.request.urlopen(f"http://127.0.0.1:{port}/", timeout=1)
+            tc.TOKENS[port] = (home / "console_token").read_text().strip()
+            return p, port, home
+        except Exception:
+            time.sleep(0.2)
+    p.kill()
+    raise RuntimeError("console did not start")
+
+
+def _post_err(port, path, body):
+    import urllib.error
+    import test_console as tc
+    try:
+        tc._api(port, path, body)
+    except urllib.error.HTTPError as e:
+        return e.code, json.loads(e.read())["error"]
+    return 200, None
+
+
+def _wait(port, job):
+    import time
+    import test_console as tc
+    for _ in range(300):
+        j = [x for x in tc._api(port, "/api/jobs")["jobs"] if x["job_id"] == job][0]
+        if j["status"] != "running":
+            return j
+        time.sleep(0.2)
+    raise AssertionError("job did not finish")
+
+
+def test_console_switch_refuses_without_endpoint(tmp_path):
+    import test_console as tc
+    p, port, home = _console(tmp_path, {})
+    try:
+        r = tc._api(port, "/api/assist")
+        assert r["settings"]["mode"] == "off" and r["env"] == {"base_url_set": False, "base_url_host": None, "api_key_set": False}
+        code, err = _post_err(port, "/api/assist", {"mode": "shadow", "model": "fake-vl"})
+        assert code == 400 and "OPENAI_BASE_URL" in err
+        assert tc._api(port, "/api/assist")["settings"]["mode"] == "off"
+    finally:
+        p.terminate()
+        p.wait()
+
+
+def test_console_switch_controls_runs(tmp_path):
+    import test_console as tc
+    if synth.font_path() is None:
+        pytest.skip("no CJK font")
+    fake = Fake("件数：2件")
+    p, port, home = _console(tmp_path, {"OPENAI_BASE_URL": fake.url, "OPENAI_API_KEY": KEY})
+    try:
+        st = tc._api(port, "/api/assist")
+        assert st["env"]["base_url_set"] and st["env"]["api_key_set"] and KEY not in json.dumps(st)
+        assert _post_err(port, "/api/assist", {"mode": "shadow", "model": ""})[0] == 400          # model required
+        assert _post_err(port, "/api/assist", {"mode": "shadow", "model": "bad name;rm"})[0] == 400
+        assert _post_err(port, "/api/assist", {"mode": "auto", "model": "fake-vl"})[0] == 400
+        assert _post_err(port, "/api/assist", {"mode": "gated", "model": "fake-vl", "gated_triggers": ["x"]})[0] == 400
+
+        tc._api(port, "/api/rules/import", {"path": str(ROOT / "rules/rules.jsonl")})
+        build = _wait(port, tc._api(port, "/api/builds", {"scope": "rule", "rule": "R015"})["job_id"])
+        inp = str(_unit(tmp_path, "R015", ["提示：请妥善保管"]))
+
+        r = tc._api(port, "/api/assist", {"mode": "shadow", "model": "fake-vl"})
+        assert r["settings"] == {"mode": "shadow", "model": "fake-vl", "gated_triggers": ["low_confidence", "glyph", "missing_key"]}
+        assert json.loads((home / "assist_settings.json").read_text())["mode"] == "shadow"  # persisted
+        j1 = _wait(port, tc._api(port, "/api/runs", {"build_job": build["job_id"], "input": inp})["job_id"])
+        res = tc._api(port, f"/api/runs/{j1['job_id']}")
+        pred = res["predictions"][0]
+        assert j1["params"]["assist"]["mode"] == "shadow" and pred["label"] == "reject"
+        assert pred["_assist"]["differs"] and pred["_assist"]["assisted"] == "ambiguous"
+
+        tc._api(port, "/api/assist", {"mode": "gated", "model": "fake-vl", "gated_triggers": []})  # gated, nothing allowed
+        j2 = _wait(port, tc._api(port, "/api/runs", {"build_job": build["job_id"], "input": inp})["job_id"])
+        assert tc._api(port, f"/api/runs/{j2['job_id']}")["predictions"][0]["label"] == "reject"
+
+        tc._api(port, "/api/assist", {"mode": "gated", "model": "fake-vl"})
+        j3 = _wait(port, tc._api(port, "/api/runs", {"build_job": build["job_id"], "input": inp})["job_id"])
+        assert tc._api(port, f"/api/runs/{j3['job_id']}")["predictions"][0]["label"] == "ambiguous"
+
+        tc._api(port, "/api/assist", {"mode": "off", "model": "fake-vl"})
+        j4 = _wait(port, tc._api(port, "/api/runs", {"build_job": build["job_id"], "input": inp})["job_id"])
+        r4 = tc._api(port, f"/api/runs/{j4['job_id']}")
+        assert r4["predictions"][0]["label"] == "reject" and "_assist" not in r4["predictions"][0]
+        run_meta = json.loads((home / "jobs" / j4["job_id"] / "predictions.jsonl.run.json").read_text())
+        assert run_meta["vision_assist_source"] == "run_override" and "vision_assist" not in run_meta
+
+        # a retry keeps the setting of the run it retries, not the current switch
+        j5 = _wait(port, tc._api(port, f"/api/jobs/{j1['job_id']}/retry", {})["job_id"])
+        assert j5["params"]["assist"]["mode"] == "shadow"
+        for f in home.rglob("*"):
+            if f.is_file() and f.suffix in (".json", ".jsonl", ".log", ".txt"):
+                assert KEY not in f.read_text(encoding="utf-8", errors="ignore"), f
+    finally:
+        p.terminate()
+        p.wait()
+        fake.close()

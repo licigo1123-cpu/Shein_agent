@@ -20,7 +20,7 @@ from .io import append_jsonl, read_json, read_jsonl_lenient, write_json, write_j
 
 
 class Artifacts:
-    def __init__(self, build_dir):
+    def __init__(self, build_dir, assist_override=None):
         self.dir = Path(build_dir).resolve()
         man = read_json(self.dir / "artifact_manifest.json")
         self.entries = {(e["rule_id"], e["rule_version"]): e for e in man["entries"]}
@@ -28,9 +28,6 @@ class Artifacts:
         self.engine_sha = path_digest(self.dir / "engine")
         if meta.get("engine_sha256") and meta["engine_sha256"] != self.engine_sha:
             raise RuntimeError("engine_tampered: engine digest differs from build record")
-        self.assist_cfg = (meta.get("model_and_tool_config") or {}).get("vision_assist")
-        if not (self.assist_cfg or {}).get("enabled"):
-            self.assist_cfg = None
         self.overrides = read_json(self.dir / "policy_overrides.json") if (self.dir / "policy_overrides.json").exists() else {}
         sys.dont_write_bytecode = True
         for m in [m for m in list(sys.modules) if m == "engine" or m.startswith("engine.")]:
@@ -41,6 +38,25 @@ class Artifacts:
         loaded = Path(self.runner.__file__).resolve()
         if not str(loaded).startswith(str(self.dir)):
             raise RuntimeError("engine_not_loaded_from_artifacts")
+        self.assist_cfg = (meta.get("model_and_tool_config") or {}).get("vision_assist")
+        self.assist_source = "artifact"
+        if assist_override:  # run-level switch (console / CLI); recorded in run.json, artifacts stay untouched
+            try:
+                resolve_config = importlib.import_module("engine.assist").resolve_config  # the sealed engine's copy
+            except ModuleNotFoundError:
+                raise RuntimeError("assist_not_in_artifact: 该构建产物的引擎不含视觉复核模块，请重新构建后再开启") from None
+            base = dict(self.assist_cfg or {})
+            base.update({k: v for k, v in assist_override.items() if v is not None and k != "model"})
+            model = assist_override.get("model") or base.get("model")
+            base.pop("enabled", None)
+            if base.get("mode") == "off":
+                model = None
+            self.assist_cfg = resolve_config({"model": model, "vision_assist": base})
+            if assist_override.get("mode") in ("shadow", "gated") and not model:
+                raise RuntimeError("assist_model_missing: 开启视觉复核需要提供模型名")
+            self.assist_source = "run_override"
+        if not (self.assist_cfg or {}).get("enabled"):
+            self.assist_cfg = None
         for alias, key in (self.overrides.get("key_aliases") or {}).items():
             if alias not in self.views.KNOWN_KEYS:
                 self.views.KNOWN_KEYS.append(alias)
@@ -114,8 +130,8 @@ def infer_one(task, arts, input_dir, use_cache=True):
     return rec, trace
 
 
-def run_infer(input_path, build_dir, out_path, resume=True, use_cache=True, progress=None):
-    arts = Artifacts(build_dir)
+def run_infer(input_path, build_dir, out_path, resume=True, use_cache=True, progress=None, assist_override=None):
+    arts = Artifacts(build_dir, assist_override)
     input_dir = Path(input_path).resolve().parent
     rows, parse_errors = read_jsonl_lenient(input_path)
     out_path = Path(out_path)
@@ -164,6 +180,7 @@ def run_infer(input_path, build_dir, out_path, resume=True, use_cache=True, prog
                 "records": len(results), "input_parse_errors": parse_errors, "stats": stats,
                 "wall_ms_monotonic": (time.monotonic() - t_all) * 1000, "cost_units": None,
                 "cost_note": "本地OCR/CV推理，无外部计费调用；费用未知记为null而非0"}
+    run_meta["vision_assist_source"] = arts.assist_source
     if arts.assist_cfg:
         costs = [r.get("cost_units") for r in results if r.get("cost_units") is not None]
         run_meta["vision_assist"] = {k: arts.assist_cfg.get(k) for k in ("mode", "gated_triggers", "model", "prompt_version", "max_calls_per_unit", "timeout_seconds")}

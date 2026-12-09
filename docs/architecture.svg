@@ -168,7 +168,7 @@
     <rect x="1080" y="962" width="112" height="26" rx="13" class="pillN"/><text x="1136" y="980" text-anchor="middle" class="s">开发集 64/64</text>
     <rect x="1198" y="962" width="104" height="26" rx="13" class="pillN"/><text x="1250" y="980" text-anchor="middle" class="s">合成 20/20</text>
     <rect x="1308" y="962" width="104" height="26" rx="13" class="pillN"/><text x="1360" y="980" text-anchor="middle" class="s">压力 81/81</text>
-    <rect x="1418" y="962" width="124" height="26" rx="13" class="pillN"/><text x="1480" y="980" text-anchor="middle" class="s">pytest 57 通过</text>
+    <rect x="1418" y="962" width="124" height="26" rx="13" class="pillN"/><text x="1480" y="980" text-anchor="middle" class="s">pytest 59 通过</text>
   </g>
   <text x="1080" y="1006" class="m" font-size="12">cost_units = null（无付费调用）· 无需 GPU / API Key</text>
 </svg>

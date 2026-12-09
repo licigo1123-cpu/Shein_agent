@@ -1,3 +1,3 @@
 rule_id,rule_version,build_status,artifact_version,artifact_sha256,trace_path,shared_capabilities,build_seconds,manual_edit_count,accuracy,machine_review_rate
-B001,3.0,built,sa1-219bbcb3ecfa,219bbcb3ecfae05e046864d2e1af5be9f4b091aa06f458bd68efeb753c6337d3,traces/build/B001_3.0.json,assist;common;dates;decision;fieldcheck;layout;perception;runner;text;units;views,0.0018,0,1.0,0.9
-B001,3.1,built,sa1-24bb75fbc25b,24bb75fbc25b9a5c7e7532ee73981e40ea940c915cdf24336dfe8f5d93617d3d,traces/build/B001_3.1.json,assist;common;dates;decision;fieldcheck;layout;perception;runner;text;units;views,0.001,0,1.0,0.9
+B001,3.0,built,sa1-336ce866fcac,336ce866fcacf5c7afc3ed4889bfaa1c892878ad50e9b4f48f21c4a3d70a9533,traces/build/B001_3.0.json,assist;common;dates;decision;fieldcheck;layout;perception;runner;text;units;views,0.0019,0,1.0,0.9
+B001,3.1,built,sa1-9bc66a6bf3ca,9bc66a6bf3ca13738e0bba5bfef8503222a38c54778c1e2b13e84966eb70a322,traces/build/B001_3.1.json,assist;common;dates;decision;fieldcheck;layout;perception;runner;text;units;views,0.001,0,1.0,0.9

@@ -28,7 +28,7 @@
       "prompt_version": "assist-1"
     }
   },
-  "engine_sha256": "cfeee2af2740b5482c476aaa4d0fbf128ab27384f67f938ca321b449ada5da88",
+  "engine_sha256": "7c9de1c88c132db1e103de1eba5f7df478e4f63dbc37acf805cb4adf58b14c1a",
   "nondeterministic_fields": [
     "build_state.json:seconds/runs",
     "ledger*.csv:build_seconds",

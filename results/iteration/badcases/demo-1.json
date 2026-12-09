@@ -5,7 +5,7 @@
   "rule_id": "B001",
   "rule_version": "3.0",
   "sop_version": "B001@3.0",
-  "artifact_version": "sa1-219bbcb3ecfa",
+  "artifact_version": "sa1-336ce866fcac",
   "previous_label": "pass",
   "corrected_label": "pass",
   "correction_status": "defer",
@@ -83,5 +83,5 @@
     "text": "示范建议：请核查指定规则的型号归一化约定。此建议仅用于接口演示。"
   },
   "adoption_decision": "defer",
-  "feedback_time": "2026-12-09T18:58:50"
+  "feedback_time": "2026-12-09T19:21:52"
 }

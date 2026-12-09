@@ -1,7 +1,7 @@
 {
   "input": "audit_inputs.jsonl",
   "build_dir": "results/artifacts",
-  "engine_sha256": "cfeee2af2740b5482c476aaa4d0fbf128ab27384f67f938ca321b449ada5da88",
+  "engine_sha256": "7c9de1c88c132db1e103de1eba5f7df478e4f63dbc37acf805cb4adf58b14c1a",
   "records": 64,
   "input_parse_errors": [],
   "stats": {
@@ -10,7 +10,8 @@
     "computed": 64,
     "errors": 0
   },
-  "wall_ms_monotonic": 74509.09987499472,
+  "wall_ms_monotonic": 81.95829205214977,
   "cost_units": null,
-  "cost_note": "本地OCR/CV推理，无外部计费调用；费用未知记为null而非0"
+  "cost_note": "本地OCR/CV推理，无外部计费调用；费用未知记为null而非0",
+  "vision_assist_source": "artifact"
 }

@@ -41,6 +41,23 @@ nav button:hover{color:var(--ink);background:rgba(255,255,255,.04)}
 nav button.on{color:var(--ink);font-weight:600}
 nav button.on::after{content:"";position:absolute;left:50%;bottom:0;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--pink);box-shadow:0 0 8px var(--pink)}
 
+/* AI switch */
+.aipill{display:inline-flex;align-items:center;gap:9px;border:1px solid var(--line2);border-radius:999px;padding:6px 8px 6px 14px;background:rgba(255,255,255,.03);color:var(--ink2);font:600 12px var(--sans);letter-spacing:.06em;cursor:pointer;white-space:nowrap;transition:border-color .2s,box-shadow .2s}
+.aipill:hover{border-color:rgba(255,255,255,.4)}
+.aipill .sw{position:relative;width:34px;height:18px;border-radius:99px;background:rgba(255,255,255,.12);transition:background .25s}
+.aipill .sw::after{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:#cfcbd8;transition:transform .25s,background .25s}
+.aipill.shadow{border-color:var(--blue-l);color:var(--ink);box-shadow:0 0 18px -8px var(--blue)}
+.aipill.shadow .sw{background:rgba(114,180,238,.45)}.aipill.shadow .sw::after{transform:translateX(16px);background:#e6f2ff}
+.aipill.gated{border-color:var(--gold-l);color:var(--ink);box-shadow:0 0 18px -8px var(--gold)}
+.aipill.gated .sw{background:rgba(247,202,116,.5)}.aipill.gated .sw::after{transform:translateX(16px);background:#fff4df}
+.seg{display:inline-flex;padding:4px;gap:4px;border:1px solid var(--line2);border-radius:999px;background:rgba(255,255,255,.03)}
+.seg button{border:0;background:none;color:var(--ink2);padding:8px 20px;border-radius:999px;font:600 13px var(--sans);cursor:pointer;transition:background .2s,color .2s}
+.seg button:hover:not(:disabled){color:var(--ink);background:rgba(255,255,255,.05)}
+.seg button.on[data-m=off]{background:rgba(255,255,255,.14);color:var(--ink)}
+.seg button.on[data-m=shadow]{background:linear-gradient(rgba(114,180,238,.5),rgba(114,180,238,.25));color:#fff;box-shadow:0 0 18px -6px var(--blue)}
+.seg button.on[data-m=gated]{background:linear-gradient(rgba(247,202,116,.55),rgba(247,202,116,.28));color:#fff;box-shadow:0 0 18px -6px var(--gold)}
+.aidesc{color:var(--ink2);font-size:13px;line-height:1.7;margin:4px 0 12px;max-width:920px}
+
 /* hero */
 .hero{padding:56px 40px 28px;max-width:1440px;margin:0 auto}
 .hero{display:flex;align-items:center;gap:24px}
@@ -196,6 +213,7 @@ footer{max-width:1440px;margin:0 auto;padding:22px 40px 40px;border-top:1px soli
     <button data-t="versions">版本对比与发布</button>
     <button data-t="plugins">插件配置</button>
   </nav>
+  <button id="aipill" class="aipill" onclick="aiPillClick()" title="AI 视觉复核开关：点击切换开/关，详细设置在「审核运行与证据」">AI 复核 <span id="aipilltxt">关闭</span><span class="sw"></span></button>
 </header>
 <div class="hero">
  <div class="hero-l">
@@ -294,6 +312,15 @@ footer{max-width:1440px;margin:0 auto;padding:22px 40px 40px;border-top:1px soli
 <!-- 审核运行与证据 -->
 <section id="runs">
   <div class="eb">Runs · Evidence</div><div class="sh"><h2>审核运行与证据</h2><span>结论、原因码与原图证据框</span></div>
+  <div class="card bl" id="aicard"><h2>AI 视觉复核 <span class="mute" style="font-weight:400;font-size:12px">本地 OCR 拿不准时，请视觉模型逐字转写复核；模型不判结论</span></h2>
+    <div class="row"><div class="seg" id="aiseg"><button data-m="off" onclick="setAI({mode:'off'})">关闭</button><button data-m="shadow" onclick="setAI({mode:'shadow'})">参考模式</button><button data-m="gated" onclick="setAI({mode:'gated'})">门控模式</button></div>
+      <span id="aienv"></span></div>
+    <div class="aidesc" id="aidesc"></div>
+    <div class="row"><span>模型名</span><input type="text" id="aimodel" placeholder="视觉模型名，如 your-vl-model" onchange="setAI({model:this.value.trim()},true)" style="min-width:320px">
+      <span class="mute" style="font-size:12px">端点与密钥只从服务端环境变量 OPENAI_BASE_URL / OPENAI_API_KEY 读取，页面不接收密钥</span></div>
+    <div class="row" id="aitrig"></div>
+    <div id="aimsg"></div>
+  </div>
   <div class="card hl"><h2>发起审核运行</h2>
     <div class="row"><span>构建产物</span><select id="rbuild"></select></div>
     <div class="row"><span>输入 tasks.jsonl</span><input type="text" id="rinput" style="min-width:520px"></div>
@@ -353,8 +380,34 @@ async function api(p,body){const r=await fetch(p,body===undefined?{credentials:'
   const t=await r.text();let j;try{j=JSON.parse(t)}catch(e){j={error:t}};if(!r.ok||j.error)throw new Error(j.error||('HTTP '+r.status));return j}
 function msg(el,text,ok){$(el).innerHTML=`<div class="msg ${ok?'o':'e'}">${esc(text)}</div>`}
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button,section').forEach(x=>x.classList.remove('on'));b.classList.add('on');$('#'+b.dataset.t).classList.add('on');refresh()});
+// AI switch (vision second reading) -------------------------------------------------------
+let AI=null;
+const AI_MODE_TXT={off:'关闭',shadow:'参考',gated:'门控'};
+const AI_MODE_DESC={off:'当前<b>关闭</b>：不调用任何模型，结论完全由本地流程给出（官方评测的默认状态）。',
+ shadow:'当前<b>参考模式</b>：结论仍由本地流程给出；AI 辅助后的判断只作参考，写进轨迹和原因备注，两者不同时标记「待复核」。<b>不影响结论与分数。</b>',
+ gated:'当前<b>门控模式</b>：采用 AI 辅助后的结论，但只能更谨慎，或在两路读数一致时把「读不清」改为「读得清」；只有下面勾选的触发条件可以改变结论。建议先用参考模式跑一遍 <code>assist-report</code>，按它的建议勾选。'};
+const AI_TRIG_TXT={low_confidence:'低置信文字',glyph:'相似字形 O/0、I/1',missing_key:'必需字段未读到'};
+async function loadAI(){try{AI=await api('/api/assist');renderAI()}catch(e){}}
+function renderAI(){if(!AI)return;const st=AI.settings,env=AI.env,ready=env.base_url_set&&env.api_key_set;
+ document.querySelectorAll('#aiseg button').forEach(b=>{b.classList.toggle('on',b.dataset.m===st.mode);b.disabled=b.dataset.m!=='off'&&!env.base_url_set});
+ $('#aienv').innerHTML=(env.base_url_set?`<span class="tag pass">端点 ${esc(env.base_url_host||'已设置')}</span>`:'<span class="tag reject">未设置 OPENAI_BASE_URL</span>')+' '+(env.api_key_set?'<span class="tag pass">密钥已设置</span>':'<span class="tag ambiguous">未设置 OPENAI_API_KEY</span>');
+ $('#aidesc').innerHTML=AI_MODE_DESC[st.mode]+(env.base_url_set?'':'<br><span class="mute">要开启，请在启动控制台的终端里设置 OPENAI_BASE_URL 和 OPENAI_API_KEY 后重启控制台。</span>');
+ if(document.activeElement!==$('#aimodel'))$('#aimodel').value=st.model||'';
+ $('#aitrig').style.display=st.mode==='gated'?'flex':'none';
+ $('#aitrig').innerHTML='<span>允许改变结论的触发条件</span>'+AI.triggers.map(t=>`<label><input type="checkbox" ${st.gated_triggers.includes(t)?'checked':''} onchange="aiTrig()" data-t="${t}"> ${AI_TRIG_TXT[t]}</label>`).join('');
+ const p=$('#aipill');p.className='aipill '+st.mode;$('#aipilltxt').textContent=AI_MODE_TXT[st.mode];}
+async function setAI(patch,quiet){if(!AI)return;const body={...AI.settings,...patch};
+ try{const r=await api('/api/assist',body);AI.settings=r.settings;AI.env=r.env;if(r.settings.mode!=='off')localStorage.setItem('aiLastMode',r.settings.mode);
+  if(!quiet)msg('#aimsg',r.settings.mode==='off'?'已关闭 AI 视觉复核：之后发起的运行只用本地流程':`已切换到${AI_MODE_TXT[r.settings.mode]}模式（模型 ${r.settings.model}）：对之后发起的运行生效，已完成的运行不变`,true)}
+ catch(e){msg('#aimsg',e.message)}renderAI()}
+function aiTrig(){setAI({gated_triggers:[...document.querySelectorAll('#aitrig input:checked')].map(x=>x.dataset.t)},true)}
+function aiPillClick(){if(!AI)return;
+ if(AI.settings.mode!=='off')return setAI({mode:'off'});
+ if(!AI.env.base_url_set||!AI.settings.model){document.querySelector('nav button[data-t=runs]').click();setTimeout(()=>{$('#aicard').scrollIntoView({behavior:'smooth',block:'center'});msg('#aimsg',!AI.env.base_url_set?'服务端未设置 OPENAI_BASE_URL，暂时不能开启：请在启动控制台的终端里设置端点和密钥后重启':'请先填写模型名，再选择参考模式或门控模式')},250);return}
+ setAI({mode:localStorage.getItem('aiLastMode')||'shadow'})}
+function aiTag(j){const a=j.params&&j.params.assist;return a&&a.mode&&a.mode!=='off'?` [AI ${AI_MODE_TXT[a.mode]}]`:''}
 async function refresh(){try{const s=await api('/api/state');if(s.package_dir&&!$('#rinput').value){$('#rinput').value=s.package_dir+'/03_公开开发集/inputs/audit_inputs.jsonl';$('#rrefs').value=s.package_dir+'/03_公开开发集/references/audit_gold.jsonl'}$('#st').textContent=`规则 ${s.rules} 条 · 当前激活版本 ${s.active||'无'} · 任务 ${Object.entries(s.jobs).map(([k,v])=>k+':'+v).join(' ')||'0'}`;window.botState&&botState(s);
- await Promise.all([loadRules(),loadJobs(),loadVersions(),loadPlugins()])}catch(e){$('#st').textContent='错误：'+e.message}}
+ await Promise.all([loadRules(),loadJobs(),loadVersions(),loadPlugins(),loadAI()])}catch(e){$('#st').textContent='错误：'+e.message}}
 // rules
 async function loadRules(){const r=await api('/api/rules');RULES=r.rules;const adv=new Set(r.rules.filter(x=>x.rule_id!=='B001').map(x=>x.rule_id));const base=r.rules.filter(x=>x.rule_id==='B001').map(x=>x.version);$('#rcount').textContent=`进阶规则唯一 ID ${adv.size} 个 · 基础规则 B001 版本 ${base.join(' / ')||'无'} · 共 ${r.count} 条规则×版本记录`;
  $('#brule').innerHTML=[...new Set(RULES.map(x=>x.rule_id))].map(x=>`<option>${x}</option>`).join('');renderRules();
@@ -374,7 +427,7 @@ async function loadJobs(){JOBS=(await api('/api/jobs')).jobs;renderJobs();
  const builds=JOBS.filter(j=>j.kind==='build'&&j.status==='succeeded');const opt=builds.map(j=>`<option value="${j.job_id}">${j.job_id} (${j.params.scope}${j.params.rule?':'+j.params.rule:''}, ${j.finished_at})</option>`).join('');
  const keep=(id,html)=>{const v=$(id).value;$(id).innerHTML=html;if(v)$(id).value=v};
  keep('#rbuild','<option value="">（当前激活版本）</option>'+opt);keep('#vbuild',opt);keep('#vdbuild',opt);
- const runs=JOBS.filter(j=>j.kind==='infer');const ro=runs.map(j=>`<option value="${j.job_id}">${j.job_id} [${j.status}] ${j.created_at}</option>`).join('');keep('#rsel',ro);keep('#ca',ro);keep('#cb',ro);
+ const runs=JOBS.filter(j=>j.kind==='infer');const ro=runs.map(j=>`<option value="${j.job_id}">${j.job_id} [${j.status}]${aiTag(j)} ${j.created_at}</option>`).join('');keep('#rsel',ro);keep('#ca',ro);keep('#cb',ro);
  if(JOBS.some(j=>j.status==='running')){clearTimeout(TIMER);TIMER=setTimeout(refresh,2500)}}
 function renderJobs(){const of=$('#onlyfail').checked,k=$('#jkind').value;$('#jtbody').innerHTML=JOBS.filter(j=>(!of||['failed','interrupted'].includes(j.status))&&(!k||j.kind===k)).map(j=>{
  const res=j.result?(j.result.meta?`built ${j.result.meta.built} / error ${j.result.meta.error} / 输入错误 ${j.result.meta.input_errors}`+(j.result.manifest_sha256?`<div class="mute">manifest ${j.result.manifest_sha256.slice(0,12)}</div>`:''):j.result.run?`单元 ${j.result.run.units} / 计算 ${j.result.run.computed} / 续跑复用 ${j.result.run.resumed} / 执行错误 ${j.result.run.errors}`:'rc='+j.result.returncode):'';
@@ -393,7 +446,7 @@ async function buildDetail(id,onlyFail){const d=await api('/api/builds/'+id);con
  <div class="scroll"><table><thead><tr><th>规则@版本</th><th>状态</th><th>能力</th><th>动作</th><th>sha256</th><th>错误</th></tr></thead><tbody>${(onlyFail?d.input_errors.map(e=>[`第${e.line}行 ${e.rule_id||'(无ID)'}`,{status:'error',failed_step:e.stage||'input',error_code:e.error_code}]).concat(d.missing.map(m=>[m.rule_id,{status:'not_built',failed_step:'import'+(m.line?' 第'+m.line+'行':''),error_code:m.error_code}])):[]).concat(rs.filter(([k,v])=>!onlyFail||v.status==='error')).map(([k,v])=>`<tr><td>${k}</td><td><span class="tag ${v.status}">${v.status}</span></td><td>${v.capability||''}</td><td>${v.action||''}</td><td class="mute">${(v.sha256||'').slice(0,12)}</td><td class="err">${esc(v.error_code?v.failed_step+': '+v.error_code:'')}</td></tr>`).join('')}</tbody></table></div>
  <details><summary>日志</summary><pre>${esc(d.log_tail)}</pre></details>`;el.scrollIntoView({behavior:'smooth'})}
 // runs
-async function startRun(){try{const b=$('#rbuild').value;const r=await api('/api/runs',{build_job:b||null,input:$('#rinput').value,references:$('#rrefs').value||null,no_cache:$('#rnocache').checked});msg('#runmsg','已创建审核任务 '+r.job_id,true);await refresh();$('#rsel').value=r.job_id;loadRun()}catch(e){msg('#runmsg','运行失败：'+e.message)}}
+async function startRun(){try{const b=$('#rbuild').value;const r=await api('/api/runs',{build_job:b||null,input:$('#rinput').value,references:$('#rrefs').value||null,no_cache:$('#rnocache').checked});msg('#runmsg','已创建审核任务 '+r.job_id+(AI&&AI.settings.mode!=='off'?`（AI 视觉复核：${AI_MODE_TXT[AI.settings.mode]}模式）`:'（AI 视觉复核：关闭）'),true);await refresh();$('#rsel').value=r.job_id;loadRun()}catch(e){msg('#runmsg','运行失败：'+e.message)}}
 function openRun(id){document.querySelector('nav button[data-t=runs]').click();setTimeout(()=>{$('#rsel').value=id;loadRun()},300)}
 async function loadRun(){const id=$('#rsel').value;if(!id)return;RUN=await api('/api/runs/'+id);const m=RUN.metrics;
  const st={};RUN.predictions.forEach(p=>{const k=p.label??'error';st[k]=(st[k]||0)+1});

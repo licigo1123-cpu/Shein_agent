@@ -18,7 +18,7 @@
   "dependencies": [
     {
       "path": "engine/assist.py",
-      "sha256": "3e309cd8cb964d3388350a75e41890fd45745634587be444204b0b3a5ce83074"
+      "sha256": "c9329814575cf45a46a46cf904c4f24db76a8728a0d6fde05e422319d740cecc"
     },
     {
       "path": "engine/capabilities/__init__.py",

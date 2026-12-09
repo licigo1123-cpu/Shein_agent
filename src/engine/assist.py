@@ -61,7 +61,8 @@ def resolve_config(build_cfg):
     va["model"] = (build_cfg or {}).get("model")
     va["mode"] = mode if va["model"] else "off"
     va["enabled"] = va["mode"] != "off"
-    va["gated_triggers"] = sorted(set(va.get("gated_triggers") or TRIGGERS))
+    trig = va.get("gated_triggers")
+    va["gated_triggers"] = sorted(set(TRIGGERS if trig is None else [t for t in trig if t in TRIGGERS]))
     va["prompt_version"] = PROMPT_VERSION
     return va
 

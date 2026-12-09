@@ -22,6 +22,10 @@ def main(argv=None):
     i.add_argument("--out", required=True)
     i.add_argument("--no-resume", action="store_true")
     i.add_argument("--no-cache", action="store_true")
+    i.add_argument("--assist-mode", choices=["artifact", "off", "shadow", "gated"], default="artifact",
+                   help="vision second reading: use the build's setting (default) or override it for this run")
+    i.add_argument("--assist-model", default=None, help="model name for the override (endpoint/key come from the environment)")
+    i.add_argument("--assist-triggers", default=None, help="comma list of triggers allowed to change labels in gated mode")
     a = sp.add_parser("annotate")
     a.add_argument("--input", required=True)
     a.add_argument("--targets", required=True)
@@ -71,7 +75,12 @@ def main(argv=None):
         return 0 if meta["counts"]["error"] == 0 else 2
     if args.command == "infer":
         from .infer import run_infer
-        res, meta = run_infer(args.input, args.artifacts, args.out, resume=not args.no_resume, use_cache=not args.no_cache)
+        override = None
+        if args.assist_mode != "artifact":
+            override = {"mode": args.assist_mode, "model": args.assist_model,
+                        "gated_triggers": [t for t in args.assist_triggers.split(",") if t] if args.assist_triggers is not None else None}
+        res, meta = run_infer(args.input, args.artifacts, args.out, resume=not args.no_resume, use_cache=not args.no_cache,
+                              assist_override=override)
         print(json.dumps(meta["stats"], ensure_ascii=False))
         return 0
     if args.command == "annotate":
